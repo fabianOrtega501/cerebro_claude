@@ -20,8 +20,18 @@ import { copyScreenshots, imagesRoot, resolveManualRoot } from "./lib/manual.mjs
 import { MAPPINGS as censo } from "./modules/censo/mappings.mjs";
 import { MAPPINGS as settings } from "./modules/settings/mappings.mjs";
 import { MAPPINGS as respelServiceProvision } from "./modules/respel/service-provision/mappings.mjs";
+import { MAPPINGS as appUpdate } from "./modules/app-update/mappings.mjs";
+import { MAPPINGS as respelProspects } from "./modules/respel/prospectos/mappings.mjs";
+import { MAPPINGS as routeCompliance } from "./modules/supervision/route-compliance/mappings.mjs";
 
-const MAPPINGS_BY_MODULE = { ...censo, ...settings, ...respelServiceProvision };
+const MAPPINGS_BY_MODULE = {
+	...censo,
+	...settings,
+	...respelServiceProvision,
+	...appUpdate,
+	...respelProspects,
+	...routeCompliance,
+};
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {

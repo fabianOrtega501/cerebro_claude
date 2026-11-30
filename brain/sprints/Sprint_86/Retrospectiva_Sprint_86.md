@@ -76,7 +76,7 @@
 - ✅ Aprendizaje clave: Ante un error de validación, lo primero es comparar lo que envía el front con lo que espera la API.
 - 🚀 Mejora futura: No requiere.
 
-### 12016 — Error en Reversiones · No pasó: solo desa
+### 12016 — Error en Reversiones · Pasó: desa y QA
 - 🛠️ Problema abordado: En Reversiones, «Calcular Campos» fallaba con un error de base de datos y el combo «Tipo Reversión» no cargaba.
 - ❇️ Valor generado: «Calcular Campos» vuelve a funcionar en todos los formularios que lo usan, y el combo «Tipo Reversión» carga sus opciones.
 - 📚 Decisión técnica relevante: Se corrigió en la API cómo se arma el periodo de la consulta, sin tocar las consultas guardadas en la base de cada ambiente.

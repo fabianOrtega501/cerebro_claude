@@ -37,7 +37,7 @@ export async function withRetries(fn, { attempts = 6, delay = 2000, label = "ope
 		}
 		catch (error) {
 			lastError = error;
-			const transient = /Database closed|no such table|database is locked|reading 'open'|GetVersion/i.test(error.message);
+			const transient = /Database closed|no such table|database is locked|reading 'open'|GetVersion|jeep-sqlite/i.test(error.message);
 			if (!transient) throw error;
 			if (attempt < attempts) await wait(delay);
 		}
@@ -62,7 +62,7 @@ export async function sql(cdp, query, params = []) {
 			evaluate(
 				cdp,
 				`(async () => {
-      const mod = await import('/src/services/app/DatabaseService.ts');
+      const mod = await import('/src/services/app/LocalDatabaseService.ts');
       const db = new mod.default();
       await db.init();
       const r = await db.runQuery(${JSON.stringify(query)}, ${JSON.stringify(params)});
@@ -89,7 +89,7 @@ export async function countRows(cdp, query, options = {}) {
 			evaluate(
 				cdp,
 				`(async () => {
-        const mod = await import('/src/services/app/DatabaseService.ts');
+        const mod = await import('/src/services/app/LocalDatabaseService.ts');
         const db = new mod.default();
         await db.init();
         const r = await db.executeQuery(${JSON.stringify(query)});
@@ -122,7 +122,7 @@ export async function selectRows(cdp, query, params = []) {
 			evaluate(
 				cdp,
 				`(async () => {
-        const mod = await import('/src/services/app/DatabaseService.ts');
+        const mod = await import('/src/services/app/LocalDatabaseService.ts');
         const db = new mod.default();
         await db.init();
         const r = await db.executeQuery(${JSON.stringify(query)}, ${JSON.stringify(params)});
@@ -134,6 +134,48 @@ export async function selectRows(cdp, query, params = []) {
 	);
 
 	return JSON.parse(rows ?? "[]");
+}
+
+/**
+ * Espera a que la base local del navegador esté disponible.
+ *
+ * En web el plugin de SQLite necesita el elemento `jeep-sqlite`, que monta `main.ts` al arrancar.
+ * Consultar antes de eso no falla con un error de base sino con uno del plugin, así que hay que
+ * esperarlo explícitamente en vez de confiar en los reintentos.
+ *
+ * @param {object} cdp - Conexión devuelta por `connectPage`
+ * @returns {Promise<void>} Espera hasta 45 s
+ * @throws {Error} Si el elemento no aparece en ese tiempo
+ */
+export async function waitForLocalDatabase(cdp) {
+	let previous = -1;
+
+	for (let attempt = 0; attempt < 40; attempt++) {
+		const tables = await evaluate(
+			cdp,
+			`(async () => {
+        if (!document.querySelector('jeep-sqlite')) return -1;
+        try {
+          const mod = await import('/src/services/app/LocalDatabaseService.ts');
+          const db = new mod.default();
+          await db.init();
+          const filas = await db.executeQuery("SELECT COUNT(*) AS total FROM sqlite_master WHERE type='table'");
+          return Number(filas?.[0]?.total ?? 0);
+        } catch (error) { return -1; }
+      })()`,
+			{ awaitPromise: true },
+		);
+
+		// El arranque va creando tablas; el esquema está listo cuando la cuenta deja de crecer.
+		if (tables > 50 && tables === previous) {
+			return;
+		}
+
+		previous = tables;
+		await wait(2000);
+	}
+
+	throw new Error("la base local del navegador no terminó de crearse");
 }
 
 /**
@@ -156,8 +198,9 @@ export async function waitForTable(cdp, table) {
 /**
  * Crea las tablas de la base local.
  *
- * La app corre las migraciones dentro de `LoginPage`, y los flujos de captura que entran por
- * cookie no pasan por el formulario, así que hay que dispararlas a mano. Son idempotentes.
+ * Desde el aviso de actualización la app corre las migraciones en el arranque (`main.ts` →
+ * `SchemaService`), así que normalmente ya están puestas y basta con `waitForTable`. Esta
+ * función queda para el flujo que entra por cookie sin pasar por el arranque. Son idempotentes.
  *
  * OJO: a propósito no se llama a `runSeeders()` ni a `runNewSeeders()`. En el entorno web
  * (jeep-sqlite sobre IndexedDB) `runSeeders` deja la base en dos tablas y se pierde todo lo
@@ -174,7 +217,7 @@ export async function runLocalMigrations(cdp) {
 			evaluate(
 				cdp,
 				`(async () => {
-      const mod = await import('/src/services/app/DatabaseService.ts');
+      const mod = await import('/src/services/app/LocalDatabaseService.ts');
       const db = new mod.default();
       await db.init();
       await db.runMigrations();

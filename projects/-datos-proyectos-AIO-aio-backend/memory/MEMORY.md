@@ -1,6 +1,5 @@
 # Memory Index
 
-**TAREA PENDIENTE — recordarla al arrancar:** [pendiente-perfil-tech-docs](pendiente-perfil-tech-docs.md) — `.claude/tech-docs.json` ya creado sin commit en la rama del 11629: incluirlo en su commit (2026-11-27)
 
 Dos origenes, y la diferencia importa al escribir uno nuevo.
 

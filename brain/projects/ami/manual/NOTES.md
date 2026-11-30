@@ -42,3 +42,25 @@ Lo aprendido en el 11687 (2026-11-26):
   capturar, porque en producción dice AMI.
 - **Cerrar sesión con `router.push('/logout')` deja montadas las páginas anteriores** y sus alertas se
   ven encima del ingreso. El menú real usa `href="/logout"`, que recarga: recargar antes de capturar.
+
+Lo aprendido en el set de pruebas del 11687 contra desa (2026-11-30):
+
+- **El diálogo de huella no se captura**: Android lo protege y `screencap` sale negro. Se ve con
+  `dumpsys window | grep BiometricPrompt`; en el informe se describe, no se adjunta.
+- **Las notificaciones de AMI pueden venir apagadas** en una instalación (la app no pide
+  `POST_NOTIFICATIONS`): para capturar la del rastreo, `pm grant <paquete> android.permission.POST_NOTIFICATIONS`.
+- **Esperar 2 s después de `cmd statusbar collapse`** antes de tocar la pantalla: el panel aún cerrándose
+  se lleva el toque y abre la notificación que haya debajo.
+- **No matar la app justo después de cerrar sesión**: Android guarda las cookies en disco cada ~30 s y,
+  si se mata antes, al reabrir vuelve la sesión. Esperar 40 s antes de `am force-stop`.
+- **Una API distinta se elige con el código de empresa**, no solo con `Preferences.API_URL`: sin fila
+  por defecto en `company_endpoints`, el ingreso pide el código, y «Buscar» consulta el backend con que
+  se compiló la APK (`123456789-0` es API DESA en el backend local).
+
+## Módulos
+
+`censo`, `settings`, `respel/service-provision` y, desde el 2026-11-30, `app-update`,
+`respel/prospectos` y `supervision/route-compliance`, tomados del `.claude/manual/flows/` de app-movil
+con las importaciones cambiadas a `lib/`. Sus README traen los comandos del plugin `manuals`
+(`node <runner> run <flujo>`); en el cerebro se corren con `node modules/<flujo>/capture.mjs` y se
+copian con `node copy-to-manual.mjs --modulo <vista>`.
