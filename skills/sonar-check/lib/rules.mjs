@@ -102,8 +102,8 @@ export function readEntry(path, entry) {
 	}
 }
 
-/** Carpeta `analyzers` de la versión más reciente instalada de SonarQube for IDE. */
-function analyzersDir() {
+/** Carpeta de la versión más reciente instalada de SonarQube for IDE; la usa también `analyze.mjs`. */
+export function extensionDir() {
 	const installed = EXTENSION_DIRS.filter((dir) => existsSync(dir)).flatMap((dir) =>
 		readdirSync(dir)
 			.filter((name) => name.startsWith("sonarsource.sonarlint-vscode-"))
@@ -113,7 +113,7 @@ function analyzersDir() {
 	const latest = installed.at(-1);
 	if (!latest) throw new Error("No está instalada la extensión SonarQube for IDE en VS Code.");
 
-	return join(latest.dir, latest.name, "analyzers");
+	return join(latest.dir, latest.name);
 }
 
 /**
@@ -165,7 +165,7 @@ function main() {
 		process.exit(2);
 	}
 
-	const index = indexRules(analyzersDir());
+	const index = indexRules(join(extensionDir(), "analyzers"));
 	process.stdout.write(`${JSON.stringify(rules.map((rule) => describe(index, rule)), null, 2)}\n`);
 }
 

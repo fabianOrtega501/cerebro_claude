@@ -24,6 +24,14 @@ def _url():
     return secret("GLPI_URL").rstrip("/")
 
 
+def _find(pattern, text, what, flags=0):
+    """Required match on the login page; if GLPI changed its HTML, fails as a rejected login (code 7)."""
+    m = re.search(pattern, text, flags)
+    if not m:
+        raise LoginFailed(f"La pagina de login de GLPI cambio: no se encontro {what}.")
+    return m
+
+
 def session():
     """Opener con la sesion web iniciada. GLPI 10 ofusca los names del formulario en cada carga,
     por eso los campos se ubican por su type y no por nombre."""
@@ -32,15 +40,15 @@ def session():
                                      urllib.request.HTTPSHandler(context=_CTX))
     op.addheaders = [("User-Agent", "Mozilla/5.0")]
     html = op.open(_url() + "/index.php", timeout=25).read().decode("utf-8", "replace")
-    form = re.search(r'<form[^>]*action="[^"]*login\.php".*?</form>', html, re.S).group(0)
+    form = _find(r'<form[^>]*action="[^"]*login\.php".*?</form>', html, "el formulario", re.S).group(0)
 
     def field(kind):
-        m = re.search(rf'<input[^>]*type="{kind}"[^>]*name="(field[^"]+)"'
-                      rf'|<input[^>]*name="(field[^"]+)"[^>]*type="{kind}"', form)
+        m = _find(rf'<input[^>]*type="{kind}"[^>]*name="(field[^"]+)"'
+                  rf'|<input[^>]*name="(field[^"]+)"[^>]*type="{kind}"', form, f"el campo {kind}")
         return next(g for g in m.groups() if g)
 
     data = {"noAUTO": "1", "redirect": "", "submit": "",
-            "_glpi_csrf_token": re.search(r'name="_glpi_csrf_token"\s+value="([^"]+)"', form).group(1),
+            "_glpi_csrf_token": _find(r'name="_glpi_csrf_token"\s+value="([^"]+)"', form, "el token CSRF").group(1),
             field("text"): secret("GLPI_USER"), field("password"): secret("GLPI_PASSWORD")}
     r = op.open(urllib.request.Request(
         _url() + "/front/login.php", data=urllib.parse.urlencode(data).encode(),
@@ -77,8 +85,8 @@ def attachments(op, code):
     return _links(_tab(op, code, "Ticket$main")) or _links(_tab(op, code, "Document_Item$1"))
 
 
-TIMELINE_TYPES = {"ITILFollowup": "Seguimiento", "TicketTask": "Tarea", "ITILSolution": "Solución",
-                  "ITILValidation": "Validación"}
+TIMELINE_TYPES = {"Ticket": "Descripción del caso", "ITILFollowup": "Seguimiento", "TicketTask": "Tarea",
+                  "ITILSolution": "Solución", "ITILValidation": "Validación"}
 
 
 def _plain_text(fragment):

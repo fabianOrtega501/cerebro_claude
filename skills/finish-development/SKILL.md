@@ -18,6 +18,7 @@ finish-development»), el cierre corre entero y en este orden, **sin pedir confi
 
 1. Revisión de sobreingeniería (Fase 1).
 2. Revisión de pares propia (Fase 1b).
+2b. Alertas de SonarQube, `sonar-check` en modo corrección (Fase 1c).
 3. Verificación: build, lint, pruebas y prueba integral (Fases 2 y 2b).
 4. Documentación técnica, `update-tech-docs` (Fase 7a).
 5. Actualización de manuales, `update-manual` (Fase 7a).
@@ -26,9 +27,14 @@ finish-development»), el cierre corre entero y en este orden, **sin pedir confi
 7. Control de cambios con `gen-changes-controls`, contra lo que se subió (Fase 8b). Sin él no se
    puede pasar el ticket a desa. Lo pidió Fabian el 2026-11-25.
 
-El cierre termina con el control de cambios y una línea: «Set de pruebas y comentarios para QA:
-pendientes hasta que el ticket esté en desa». Esos dos van en la Fase 9, cuando Fabian avise
-«Ticket en desa».
+El cierre termina con el control de cambios, un **resumen del cierre** y una línea: «Set de pruebas y
+comentarios para QA: pendientes hasta que el ticket esté en desa». Esos dos van en la Fase 9, cuando
+Fabian avise «Ticket en desa».
+
+El resumen del cierre lleva una línea por fase con su resultado, para que ninguna quede enterrada en
+la conversación: «Revisión de pares propia: 0 impiden aprobar, 3 debían corregirse (corregidos)»,
+«Sonar: 2 nuevas corregidas, 4 heredadas», «Prueba integral: 41 archivos, 3 sin probar». Lo pidió
+Fabian el 2026-11-27: en el 11629 la revisión de pares se corrió y no la vio.
 
 Lo que sí se detiene, aunque esté en la lista: un hallazgo que «Impide aprobar» o «Debe corregirse»,
 un check que falla, un conflicto del merge o un archivo dudoso en el `git add`. Eso se dice y se espera.
@@ -127,6 +133,17 @@ pregunta.
 Lo pidió Fabian el 2026-10-19, tras un MR devuelto con 9 hallazgos y un commit que llevó cambios
 ajenos sin que se notara.
 
+## Fase 1c — Alertas de SonarQube
+
+Después de la revisión de pares, **correr siempre** la skill `sonar-check` en **modo corrección** sobre
+los archivos de código de la rama, en cada repo del ticket, con la base del proyecto como base. Las
+alertas en líneas que agregó o cambió la rama se corrigen; las heredadas se reportan sin tocarlas. **No se
+pasa a la Fase 2 mientras quede una alerta nueva**, salvo un falso positivo que Fabian acepte de forma
+explícita. Si el editor no está conectado, se dice y Sonar queda pendiente antes del commit.
+
+Lo pidió Fabian el 2026-11-25: `sonar-check` solo corría en la revisión de pares, en modo reporte, y las
+alertas de la rama llegaban al MR.
+
 ## Fase 2 — Verificar
 
 ```bash
@@ -212,13 +229,23 @@ git add <ruta> <ruta> ...
 
 ## Fase 4 — Commit
 
-El mensaje lo propone la skill y **lo aprueba el usuario**. Formato: el `ticketPrefix` del
-proyecto con el número que el preflight sacó de la rama, y una descripción de **cinco palabras
-como mucho**.
+El mensaje lo propone la skill y **lo aprueba el usuario**, completo: título y cuerpo.
+
+- **Título:** el `ticketPrefix` del proyecto con el número que el preflight sacó de la rama, y una
+  descripción de **cinco palabras como mucho**.
+- **Cuerpo**, después de una línea en blanco: qué cambia y las piezas principales, en pocas líneas.
 
 ```
 0010842: SOFTWARE - AIO: Filtro por tipo vehiculo
+
+El listado de vehículos se puede filtrar por tipo, también en la exportación.
+
+- CustomVehicleService aplica el filtro sobre vehicle_type_id.
+- VehicleModel.json agrega el campo al buscador.
 ```
+
+Se commitea con `git commit -F - <<'EOF'`, para que el cuerpo salga con sus saltos de línea. El hook
+`commit-message-guard` niega un commit sin cuerpo o con el título largo. Lo pidió Fabian el 2026-11-27.
 
 Si el preflight no encontró ticket, preguntarlo. **No inventarlo ni poner un genérico**: el
 historial de este equipo ya tiene commits llamados `.` y `Ajustes`, y no hay que sumar otro.
@@ -291,6 +318,19 @@ El preflight dice cuál de los dos con `hasUpstream`.
 
 Después del push, recordar lo que queda fuera de esta skill: **abrir el MR** hacia la rama base.
 Esta skill sube la rama, no la mezcla.
+
+**Título y descripción del MR, para pegar.** Por cada repo subido se entregan como texto normal:
+
+- **Título:** el prefijo de commit del proyecto con el número del ticket y una frase que diga qué
+  cambia para el usuario, sin el límite de cinco palabras del commit. Por ejemplo:
+  `0011629: SOFTWARE - AIO: Estado de las notificaciones de procesos en segundo plano`.
+- **Descripción:** qué cambia y las piezas principales; las decisiones que se apartan de la HU, con su
+  origen; lo que requiere el despliegue (migraciones, `ObjectsSeeder`, parámetros, permisos); y, si el
+  ticket toca otro repo, con cuál MR se despliega junto.
+
+GitLab pone por defecto el nombre de la rama cuando hay más de un commit, y la descripción vacía. Lo
+pidió Fabian el 2026-11-27, tras un comentario en el MR del 11629. En el resumen del cierre, la línea
+del push dice «Título y descripción del MR: entregados».
 
 ## Fase 8b — Control de cambios
 

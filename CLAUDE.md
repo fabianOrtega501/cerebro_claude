@@ -112,6 +112,13 @@ trabajando en el cerebro**: main-brain no lo reemplaza. Modelo mixto, lo decidio
   otra firma de la herramienta, en ningun repo: ni los de trabajo ni el cerebro. El historial es
   del equipo y una atribucion a la herramienta ahi no le sirve a nadie; ademas ensucia el
   `git log` y los MR. El mensaje termina en su ultima linea util. Lo pidio Fabian el 2026-09-07.
+- **Commit con titulo corto y cuerpo, en todos los repos de trabajo.** Titulo: el prefijo del
+  proyecto con el ticket y **cinco palabras como maximo**. Despues, una linea en blanco y un
+  **cuerpo** con que cambia y sus piezas principales. Un commit sin cuerpo no dice nada a quien lo
+  lee en el `git log` ni en el MR. El cerebro y main-brain siguen su propia convencion. Lo hace
+  cumplir el hook `commit-message-guard`. **El MR**, ademas, se entrega siempre con su titulo y su
+  descripcion para pegar (`finish-development`, Fase 8). Lo pidio Fabian el 2026-11-27, tras el
+  commit del ajuste del 11687.
 - Nombres de codigo (funciones, variables, archivos) en ingles; comentarios y documentacion en espanol.
 - **Nombres de funciones, metodos y pruebas: maximo 5 palabras.** `test_approval_requires_advantage_items`
   si; `test_agreement_without_advantage_items_cannot_be_approved` no. En las pruebas el prefijo
@@ -351,6 +358,14 @@ Un dato puede pasar uno de estos casos y fallar otro: no se salta ninguno por ha
 anterior. El set de pruebas (`gen-test-set`) los incluye como casos, y antes de dar un desarrollo por
 terminado se corren yo mismo en pantalla.
 
+## Alertas de Sonar: se corrigen al escribir, no al cerrar
+
+Toda alerta de SonarQube (`php:S…`, `typescript:S…`) que aparezca en los diagnósticos después de un Edit,
+sobre una línea escrita en esa edición, se corrige en el mismo momento, sin esperar al cierre. Las de
+líneas que no se tocaron se anotan para el reporte, no se corrigen: tocarlas ensucia el diff. Al cerrar,
+`finish-development` corre `sonar-check` en modo corrección (Fase 1c) y no sigue con alertas nuevas. Lo
+pidió Fabian el 2026-11-25, tras ver alertas de una prueba recién escrita.
+
 ## Probar es cubrir el cambio entero, no lo que se me ocurra mirar
 
 Antes de commitear se corre la skill **`prueba-integral`**, que deriva del diff todo lo que el
@@ -391,12 +406,21 @@ Lo pidio Fabian el 2026-11-25.
 
 ## Antes de finish-development: pantalla, set propio y confirmacion
 
-Terminado el desarrollo, y antes de correr `finish-development`, siempre: (1) se prueba en pantalla
-web todo lo que el cambio toca, con datos propios o con el estado de lo existente respaldado y
-restaurado al final; (2) se entrega un set de pruebas para Fabian, distinto del de Mantis, con cada
-caso marcado como «lo vi en pantalla», «lo cubre la prueba automatica» o «no lo probe»; (3) se espera
-su confirmacion. Solo con ese si se pasa a `finish-development`. Lo pidio Fabian el 2026-11-04 (ticket
-11549), despues de que la prueba en pantalla destapo un auto-import roto que el typecheck no vio.
+Terminado el desarrollo, y antes de correr `finish-development`, siempre:
+
+1. Se prueba en pantalla web todo lo que el cambio toca, con datos propios o con el estado de lo
+   existente respaldado y restaurado al final.
+2. **Informe de lo probado**: cada caso marcado como «lo vi en pantalla», «lo cubre la prueba
+   automatica» o «no lo probe», con su evidencia.
+3. **Set propio para que Fabian lo ejecute en pantalla antes del commit**, distinto del de Mantis. Por
+   cada caso: la ruta completa del menu, los pasos, el resultado esperado y una explicacion corta de
+   que se hizo, como se hizo y por que, con el origen de cada decision (la HU, una nota del ticket o una
+   decision de Fabian). Es lo que le permite explicar el cambio si se lo piden.
+4. Se espera su confirmacion de que ejecuto el set. Solo con ese si se pasa a `finish-development`.
+
+Lo pidio Fabian el 2026-11-04 (ticket 11549), despues de que la prueba en pantalla destapo un
+auto-import roto que el typecheck no vio. El 2026-11-27 separo el informe (2) del set que ejecuta el
+(3): en el 11629 solo se entrego el informe.
 
 **Con ese si, el cierre corre entero sin preguntar entre pasos**, en el orden fijo de
 `finish-development` («El orden del cierre»): sobreingenieria, revision de pares propia,

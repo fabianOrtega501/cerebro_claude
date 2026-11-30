@@ -23,18 +23,12 @@ git diff --name-only --diff-filter=ACMR origin/desa...HEAD -- '*.ts' '*.js' '*.v
   | grep -v '\.d\.ts$' | xargs -r pnpm exec eslint --no-fix --rulesdir eslint-internal-rules/
 ```
 
-Back (`aio-backend`). En esta máquina el `php` del host no tiene la extensión `xml` y pint no
-arranca: va por Sail, con el contenedor arriba.
+Back (`aio-backend`): **Pint no se corre ni se tiene en cuenta**, tampoco en archivos nuevos ni
+cuando un revisor lo pide en el MR. El formato lo pone el editor y mandan las reglas del AIO (por
+ejemplo, el `@return void` que Pint quita). Lo decidió Fabian el 2026-11-27 (ticket 11787).
 
-```bash
-git diff --name-only --diff-filter=ACMR origin/desa...HEAD -- '*.php' \
-  | xargs -r ./vendor/bin/sail php vendor/bin/pint --test
-```
-
-En los dos repos el código existente **no cumple** su propio estilo: un fallo no significa que la
-rama lo trajo. Se compara contra la versión de la base del mismo archivo
-(`git show origin/desa:<archivo>`). Pint solo se aplica (sin `--test`) a los archivos **nuevos**; en
-los modificados se respeta el formato que ya tenían.
+En aio-app el código existente **no cumple** su propio estilo: un fallo no significa que la rama lo
+trajo. Se compara contra la versión de la base del mismo archivo (`git show origin/desa:<archivo>`).
 
 ## Herramientas
 

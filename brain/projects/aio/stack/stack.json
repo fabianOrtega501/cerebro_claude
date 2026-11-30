@@ -16,7 +16,7 @@
       "role": "back",
       "path": "/datos/proyectos/AIO/aio-backend",
       "stack": "Laravel + PostgreSQL/PostGIS",
-      "checks": ["./vendor/bin/pint", "./vendor/bin/phpstan analyse app"],
+      "checks": ["./vendor/bin/phpstan analyse app"],
       "tests": "./vendor/bin/sail artisan test tests/Feature/Modules/<Modulo>"
     }
   ],

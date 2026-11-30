@@ -40,14 +40,15 @@ READ_PREFERENCE = [".docx", ".pdf"]
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 
 BRANCH_TICKET = re.compile(r"^(?:feature|hotfix)/(\d+)-")
+CACHE_KEY = re.compile(r"(?:glpi-)?\d+")
 
 
 class Stop(Exception):
-    """Fin controlado con codigo y datos para el JSON de salida."""
+    """Controlled stop with code and data for the JSON output; `op` keeps the GLPI session already open."""
 
-    def __init__(self, code, message, **data):
+    def __init__(self, code, message, op=None, **data):
         super().__init__(message)
-        self.code, self.data = code, {"message": message, **data}
+        self.code, self.op, self.data = code, op, {"message": message, **data}
 
 
 def emit(code, **data):
@@ -118,10 +119,10 @@ def _candidates(mantis_id, issue, glpi_code, pick=None):
         all_docs += [_doc("mantis", d, n, mantis_id) for d, n in mantis.attachments(issue)]
     if not all_docs:
         raise Stop(3, "El ticket no tiene adjuntos. La HU puede estar en un caso relacionado o el requerimiento "
-                      "vive solo en la descripcion: pide la HU al usuario si la descripcion no alcanza.")
+                      "vive solo en la descripcion: pide la HU al usuario si la descripcion no alcanza.", op=op)
     found = all_docs if pick else [d for d in all_docs if HU_PATTERN.search(d["name"])]
     if not found:
-        raise Stop(4, "Hay adjuntos pero ninguno parece una HU (TI-PR-0005-F02).", attachments=all_docs)
+        raise Stop(4, "Hay adjuntos pero ninguno parece una HU (TI-PR-0005-F02).", op=op, attachments=all_docs)
     return found, op, case_title
 
 
@@ -143,8 +144,11 @@ FETCHED_FILES = ("ticket.md", "hu.md", "meta.json")
 
 
 def _reset_folder(folder):
-    """Deletes only the files a fetch writes; keeps the rest (e.g. explicacion.*)."""
-    folder.mkdir(parents=True, mode=0o700, exist_ok=True)
+    """Deletes only the files a fetch writes; keeps the rest (e.g. explicacion.*). Cache stays owner-only."""
+    CACHE.mkdir(parents=True, mode=0o700, exist_ok=True)
+    CACHE.chmod(0o700)
+    folder.mkdir(mode=0o700, exist_ok=True)
+    folder.chmod(0o700)
     for path in folder.iterdir():
         if path.name in FETCHED_FILES or path.name.startswith("hu-"):
             shutil.rmtree(path) if path.is_dir() else path.unlink()
@@ -161,7 +165,7 @@ def fetch(mantis_id, glpi_code, pick):
     except Stop as stop:
         if issue and stop.code in (3, 4):
             _reset_folder(folder)
-            followups = _followups(None, glpi_code)
+            followups = _followups(stop.op, glpi_code)
             (folder / "ticket.md").write_text(_ticket_md(issue, glpi_code, followups), encoding="utf-8")
             stop.data["ticket_md"] = str(folder / "ticket.md")
         raise
@@ -212,6 +216,8 @@ def fetch(mantis_id, glpi_code, pick):
 
 
 def check(key):
+    if not CACHE_KEY.fullmatch(key):
+        emit(1, message="La clave es el numero de Mantis o glpi-<codigo>.")
     meta_path = CACHE / key / "meta.json"
     if not meta_path.exists():
         emit(0, key=key, status="sin-cache", message="No hay HU descargada para este ticket: corre fetch.")

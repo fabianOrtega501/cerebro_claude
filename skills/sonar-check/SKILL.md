@@ -1,41 +1,47 @@
 ---
 name: sonar-check
 description: >-
-  Revisa las alertas de SonarQube for IDE (bugs, vulnerabilidades, code smells, puntos críticos de
-  seguridad) de los archivos de código que tocó una rama. Lee los diagnósticos del editor, clasifica cada
-  regla con los analizadores de la extensión, corrige las alertas de las líneas que agregó o cambió la rama
-  y reporta las heredadas sin tocarlas. La corren `develop-ticket` al cerrar y `peer-review` al revisar
-  (en modo de solo reporte), y también se usa a mano. Palabras gatillo: sonar, sonarqube, sonarlint,
+  Revisa las alertas de SonarQube (bugs, vulnerabilidades, code smells, puntos críticos de seguridad) de
+  los archivos de código que tocó una rama. En Linux los analiza sin editor, aislado y sin red, con las
+  reglas del perfil del proyecto en el servidor más Sonar way; si eso no se puede, lee los diagnósticos
+  del editor. Clasifica cada regla, corrige las alertas de las líneas que agregó o cambió la rama y
+  reporta las heredadas sin tocarlas. La corren `finish-development` antes del commit (Fase 1c, modo
+  corrección) y `peer-review` al revisar (modo de solo reporte), y también se usa a mano. Palabras gatillo: sonar, sonarqube, sonarlint,
   code smell, alertas de calidad, vulnerabilidad.
 argument-hint: "[archivo …]"
 ---
 
 # Revisión de alertas de SonarQube
 
-SonarQube for IDE analiza el código en VS Code y publica sus alertas como diagnósticos del editor. Esta
-skill las lee, las clasifica y corrige las que son de la rama **antes** de que lleguen al análisis del
-servidor en el pipeline.
+Esta skill analiza el código con los analizadores de SonarQube for IDE, clasifica las alertas y corrige las
+que son de la rama **antes** de que lleguen al análisis del servidor en el pipeline.
 
 La regla es: **se corrige lo nuevo y se reporta lo heredado**. Las alertas de las líneas que agregó o
 cambió la rama se corrigen; las que ya estaban en el archivo solo se reportan, para no ensuciar el diff con
 cambios que nadie pidió.
 
+**SonarQube es de solo lectura.** Nunca se corre un escáner (`sonar-scanner`, `mvn sonar:sonar`, la tarea
+`sonar` de Gradle…) ni se hace una petición que escriba en el servidor: publicaría un análisis o cambiaría
+su configuración. El hook `sonar-read-only-guard` lo niega, y las consultas van por `lib/server.mjs`, que
+solo hace GET a una lista cerrada de rutas.
+
 ## Requisitos
 
-- **VS Code con la extensión SonarQube for IDE** (`sonarsource.sonarlint-vscode`).
-- **Claude Code conectado al editor**: sin esa conexión no existe la herramienta `getDiagnostics`. Según la
-  versión se llama `mcp__ide__getDiagnostics` o `mcp__claude-vscode__getDiagnostics`. Si es diferida,
-  búscala con ToolSearch por la palabra `getDiagnostics` (nunca por un nombre fijo) y cárgala con
-  `select:<nombre que devuelva>`.
-  - La sesión abierta desde la terminal integrada de VS Code se conecta sola; desde otra terminal, con
-    `/ide`.
-  - La conexión se puede caer a mitad de la sesión, y entonces `/ide` puede responder sin que la
-    herramienta vuelva. En ese caso, el desarrollador cierra la sesión y la retoma con `claude --continue`
-    desde la terminal integrada de la ventana de VS Code que tiene abierto el repo.
+- **La extensión SonarQube for IDE** (`sonarsource.sonarlint-vscode`) instalada en VS Code: de ella salen
+  el servidor de lenguaje, el JRE y los analizadores.
+- **`bwrap`** (paquete `bubblewrap`) para el análisis sin editor.
+- **Node `^20.12` o `≥ 22.11`** en la terminal de Claude Code, para JS, TS, Vue y CSS.
+- **Opcional, para las reglas del servidor:** `SONAR_URL` y `SONAR_TOKEN` en `~/.claude/secrets.env`. El
+  token es de usuario y su usuario no debe tener permisos globales (administrar, ejecutar análisis, crear
+  proyectos…). Se crea en SonarQube en *Mi cuenta > Seguridad*, y Fabian lo escribe a mano. Se comprueba con:
 
-Si falta cualquiera de los dos, la skill no corre: dilo en una línea («SonarQube no se corrió: <motivo>»)
-y explica cómo activarlo. Sonar queda **pendiente** y se recuerda antes del commit y del merge request.
-**Nunca se da un archivo por limpio sin haberlo leído.**
+  ```bash
+  node ~/.claude/skills/sonar-check/lib/server.mjs verify [<proyecto>…]
+  ```
+
+  Dice de quién es el token, sus permisos y los perfiles de cada proyecto (por defecto, el del repo
+  actual). Sale con 0 si es de solo lectura y con 1 si tiene permisos de escritura: en ese caso, avísalo
+  y no lo uses. Sin token, el análisis corre igual, pero solo con Sonar way.
 
 ## 1. Qué archivos revisar
 
@@ -49,6 +55,49 @@ Solo archivos de código: `php, js, cjs, mjs, jsx, ts, tsx, vue, css, scss, less
 ignoran `.d.ts`, `vendor/`, `node_modules/` y `dist/`.
 
 ## 2. Leer las alertas
+
+### Primero: análisis sin editor
+
+```bash
+node ~/.claude/skills/sonar-check/lib/analyze.mjs <archivo> [<archivo> …]
+```
+
+- Arranca el servidor de lenguaje de la extensión con su JRE dentro de `bwrap`: **sin red**, con el disco
+  en solo lectura salvo una carpeta temporal en `~/.claude/cache/sonar-check`, y con un proxy en un puerto
+  local cerrado como segunda capa. No toca `~/.sonarlint` ni la configuración de VS Code, no recibe el
+  token y sirve con o sin ventana abierta. Tarda unos 20 s.
+- **Reglas:** las del perfil del proyecto en el servidor (por el `sonar.projectKey` del
+  `sonar-project.properties` del repo), con sus parámetros, más las de Sonar way de la extensión. Las del
+  servidor se bajan con `server.mjs` y quedan un día en caché.
+  - Si el proyecto aún no existe en el servidor, usa los perfiles por defecto.
+  - Si el servidor no responde o falta el token, usa la caché vencida; sin caché, analiza solo con Sonar
+    way y lo dice en `profiles[repo].notice`.
+- **Salida JSON:** `alerts` (`file`, `line` desde 1, `column`, `rule`, `message`, `origin`), `profiles`
+  por repo con el origen de las reglas y `notAnalyzed`.
+- **`origin`:**
+  - `server`: la regla está en el perfil del servidor y el pipeline la cobra. Se corrige.
+  - `sonar-way`: solo la trae la extensión. Se reporta aparte como «no lo cobra el pipeline»; se corrige
+    si es nueva y barata, y si no, decide el desarrollador.
+- Sale con 1 si algún archivo quedó en `notAnalyzed` y con 2 si no es Linux, falta `bwrap` o falta la
+  extensión. En esos casos se pasa a los diagnósticos del editor.
+- `--no-server` analiza solo con Sonar way, sin consultar el servidor.
+- **Diferencias con el pipeline:** la extensión trae analizadores más nuevos que el servidor 9.9, así que
+  el pipeline puede cobrar alguna alerta que el análisis local no ve, y al revés.
+
+### Respaldo: diagnósticos del editor (si el análisis sin editor no pudo)
+
+Necesita **Claude Code conectado al editor**: sin esa conexión no existe la herramienta `getDiagnostics`.
+Según la versión se llama `mcp__ide__getDiagnostics` o `mcp__claude-vscode__getDiagnostics`. Si es
+diferida, búscala con ToolSearch por la palabra `getDiagnostics` (nunca por un nombre fijo) y cárgala con
+`select:<nombre que devuelva>`.
+- La sesión abierta desde la terminal integrada de VS Code se conecta sola; desde otra terminal, con `/ide`.
+- La conexión se puede caer a mitad de la sesión, y entonces `/ide` puede responder sin que la herramienta
+  vuelva. En ese caso, el desarrollador cierra la sesión y la retoma con `claude --continue` desde la
+  terminal integrada de la ventana de VS Code que tiene abierto el repo.
+
+**Sin análisis ni herramienta no hay Sonar:** dilo en una línea («SonarQube no se corrió: <motivo>») y
+explica cómo activarlo. Sonar queda **pendiente** y se recuerda antes del commit y del merge request.
+**Nunca se da un archivo por limpio sin haberlo leído.**
 
 Una llamada a `getDiagnostics` por archivo, con `uri` del archivo. Sin `uri` la respuesta trae todo el
 workspace y puede pasar de 1 MB. La `uri` es `file://` seguida de la ruta absoluta con barras `/`:
@@ -90,8 +139,9 @@ Devuelve las líneas que la rama agregó o cambió contra su punto de salida de 
 commiteado (`"ranges": "all"` si el archivo no está en git). La base es siempre la rama base del
 proyecto, o la rama destino del merge request en una revisión de pares.
 
-Ojo con los números de línea: los diagnósticos vienen **desde 0** (`range.start.line`) y los rangos de
-git **desde 1**. Una alerta es **nueva** si `start.line + 1` cae dentro de un rango; si no, es **heredada**.
+Ojo con los números de línea: `line` de `analyze.mjs` y los rangos de git van **desde 1**; los
+diagnósticos del editor, **desde 0** (`range.start.line`). Una alerta es **nueva** si su línea (en el
+editor, `start.line + 1`) cae dentro de un rango; si no, es **heredada**.
 
 ## 4. Corregir lo nuevo
 
@@ -105,26 +155,32 @@ heredadas solo si su cambio las empeoró.
   se corrige: se reporta con el motivo y decide el desarrollador.
 - Las **vulnerabilidades** y los **puntos críticos de seguridad** se muestran siempre, aunque sean
   heredados, y antes que todo lo demás.
-- Después de corregir, vuelve a leer los diagnósticos del archivo: una corrección puede destapar otra
-  alerta. Repite hasta que no quede ninguna nueva.
+- Después de corregir, vuelve a analizar el archivo (o a leer sus diagnósticos): una corrección puede
+  destapar otra alerta. Repite hasta que no quede ninguna nueva.
 
 ## 5. Reportar
 
 Un bloque corto, ordenado por tipo y severidad:
 
 ```
-SonarQube — <n> archivos revisados
+SonarQube — <n> archivos revisados (<sin editor | editor>; reglas: <origen de los perfiles>)
 Corregidas (nuevas): <n>
   - <archivo>:<línea> <regla> <tipo>/<severidad> — <qué se hizo>
 Heredadas (sin tocar): <n>
   - <archivo>:<línea> <regla> <tipo>/<severidad> — <título>
+Solo Sonar way, no lo cobra el pipeline: <n>
+  - <archivo>:<línea> <regla> — <título>
 Sin analizar: <archivos, si hubo>
 ```
+
+La línea de Sonar way solo aplica al análisis sin editor, que es el único que distingue el origen.
 
 Si no hay alertas, basta una línea: «SonarQube: sin alertas en los archivos tocados». Si las heredadas
 de un archivo ya se reportaron en la sesión, se mencionan solo por la cantidad.
 
-## Modo conectado
+## Modo conectado (diagnósticos del editor)
+
+El análisis sin editor no lo necesita: toma las reglas del servidor con `server.mjs`.
 
 El servidor del equipo es **SonarQube 9.9 LTS**. SonarQube for IDE 6.0 en adelante exige 2025.1, así que
 la extensión se fija en la **5.10.0**, la última compatible. Con la 6.x el modo conectado deja de
@@ -143,6 +199,7 @@ funcionar (el log de la extensión dice «Your SonarQube Server instance has ver
 
 ## Límites
 
-- Solo lectura sobre el servidor: no se corre `sonar-scanner`, porque publicaría un análisis.
+- Solo lectura sobre el servidor: ni escáneres ni peticiones que escriban (los niega el hook
+  `sonar-read-only-guard`), y el token nunca se muestra ni se pasa por la línea de comandos.
 - No cambia la configuración de Sonar de los repos ni sus reglas.
 - No commitea: las correcciones quedan en el árbol de trabajo con el resto del desarrollo.

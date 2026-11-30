@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: a3aa6fbf-6bb2-456a-984b-2fe9fe8169f1
-  modified: 2026-11-25T14:40:38.924Z
+  modified: 2026-11-27T16:15:28.783Z
 ---
 
 Después de resolver los comentarios de revisión de un MR (de Andrés, Steveen o quien sea), **siempre**
@@ -20,6 +20,12 @@ se pida:
 
 Después se pasan las reglas nuevas sobre todo el diff de la rama, para encontrar otros casos que el
 revisor no marcó.
+
+Aplica a todo comentario de Git que proceda, de cualquier revisor y en cualquier ronda, también cuando
+solo se atiende una parte de los comentarios. Fabian lo reiteró el 2026-11-27 (ticket 11787): lo que se
+corrige y no queda en las reglas o memorias de la aplicación vuelve a aparecer en el siguiente MR. Un
+comentario que choca con una regla del AIO no se vuelve regla: predomina la del AIO
+([[no-usar-pint-en-aio]]).
 
 **Why:** Fabian lo pidió el 2026-11-25, con los comentarios de los MR 3004 y 2403 del ticket 11934: los
 mismos comentarios no deben volver en otro MR.

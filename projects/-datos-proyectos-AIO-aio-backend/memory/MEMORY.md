@@ -1,5 +1,7 @@
 # Memory Index
 
+**TAREA PENDIENTE — recordarla al arrancar:** [pendiente-perfil-tech-docs](pendiente-perfil-tech-docs.md) — `.claude/tech-docs.json` ya creado sin commit en la rama del 11629: incluirlo en su commit (2026-11-27)
+
 Dos origenes, y la diferencia importa al escribir uno nuevo.
 
 **Del equipo** — viven en `/datos/proyectos/AIO/aio-backend/.claude/memory/`, versionadas y visibles para todos. Aqui solo
@@ -23,7 +25,7 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [env-testing-skip-worktree](env-testing-skip-worktree.md) — .env.testing está marcado con skip-worktree en este clon; sus cambios locales no entran a commits
 - [lint-del-aio-reformatea-todo](lint-del-aio-reformatea-todo.md) — En aio-app `pnpm lint` lleva --fix y reformatea todo el repo; nunca usarlo para verificar
 - [navegador-para-cdp-es-brave](navegador-para-cdp-es-brave.md) — Manejar el navegador por CDP en esta maquina exige CHROME_PATH=/snap/bin/brave; no hay Chrome ni Chromium instalados
-- [no-usar-pint-en-aio](no-usar-pint-en-aio.md) — No correr pint en aio-backend: el formato lo pone Intelephense y sus defaults contradicen el CLAUDE.md
+- [no-usar-pint-en-aio](no-usar-pint-en-aio.md) — No correr pint en aio-backend: el formato lo pone Intelephense y sus defaults contradicen el CLAUDE.md; los comentarios de revisión que vienen de Pint no se atienden; si una herramienta o un revisor choca con una regla del AIO, predomina la del AIO y se avisa
 - [no-usar-stash-para-comparar-con-la-base](no-usar-stash-para-comparar-con-la-base.md) — No usar git stash para comparar la rama contra su base; aplica stashes ajenos y deja conflictos en archivos de otros tickets
 - [solo-lo-pedido](solo-lo-pedido.md) — No agregar trabajo, validaciones ni protecciones que no se pidieron; lo que parezca necesario se propone, no se agrega
 - [repetir-revision-tras-corregir](repetir-revision-tras-corregir.md) — Si la revisión de pares propia lleva a corregir algo, se vuelve a correr completa antes de seguir
@@ -37,7 +39,6 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [rutas-de-menu-completas](rutas-de-menu-completas.md) — Al indicar dónde está algo en el AIO, dar la ruta completa del menú verificada contra la tabla menus
 - [conteos-del-set-con-sql](conteos-del-set-con-sql.md) — Si un caso del set de pruebas obliga a contar datos de varias pantallas, se entrega el SQL para tomar la evidencia de la base
 - [sin-actions-van-como-servicios](sin-actions-van-como-servicios.md) — En el AIO no se crean clases nuevas en app/Actions; una operación de negocio con nombre propio va como servicio en la carpeta de su entidad
-- [demo-google-11433](demo-google-11433.md) — Demo de Google del 11433 en la copia aio-app-google, rama local de experimento; se borra al decidir
 - [worker-sail-sigue-vivo](worker-sail-sigue-vivo.md) — Detener sail artisan queue:work no mata el worker del contenedor; matar los viejos por PID y dejar uno solo
 - [congelamiento-de-desa](congelamiento-de-desa.md) — Desde el día 8 del sprint no se sube nada a desa ni se abren MR hacia desa; la reapertura varía y se pregunta
 - [dblink-local-apunta-a-desa](dblink-local-apunta-a-desa.md) — En local, database_connections puede tener filas hacia desa (el ETL lee desa sin avisar); la contraseña se cifra con el database_name de la fila
@@ -47,4 +48,5 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [practica-por-partes](practica-por-partes.md) — Modo práctica por partes funcionales de a una; docs/ la escribe Claude, Swagger y docblocks guiados
 - [parametros-en-parameters-json](parametros-en-parameters-json.md) — Un parámetro nuevo del AIO va en database/initialData/parameters.json, no en una migración, aunque la HU la pida
 - [ventana-gps-con-tope](ventana-gps-con-tope.md) — Toda ventana de tiempo que se cruza con tramas GPS lleva tope, también la de un despacho que sigue abierto
+- [grep-es-ugrep](grep-es-ugrep.md) — En esta maquina grep es ugrep: un patron con - inicial se lee como opcion y, en una tuberia, corta el push sin aviso
 - [rama-del-ticket-antes-del-cierre](rama-del-ticket-antes-del-cierre.md) — Antes del cierre, confirmar que cada repo sigue en la rama del ticket; otra sesión puede haber hecho checkout en el mismo clon
