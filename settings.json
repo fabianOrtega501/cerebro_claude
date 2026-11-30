@@ -48,26 +48,6 @@
         ]
       },
       {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/docs-on-push.mjs\"",
-            "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/bash-change-audit.mjs\" --after",
-            "timeout": 30
-          }
-        ]
-      },
-      {
         "matcher": "Edit|MultiEdit|Write",
         "hooks": [
           {
@@ -133,16 +113,6 @@
           },
           {
             "type": "command",
-            "command": "node \"$HOME/.claude/hooks/bash-change-audit.mjs\" --before",
-            "timeout": 20
-          },
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/co-author-guard.mjs\"",
-            "timeout": 15
-          },
-          {
-            "type": "command",
             "command": "node \"$HOME/.claude/hooks/commit-message-guard.mjs\"",
             "timeout": 10
           }
@@ -157,59 +127,9 @@
             "timeout": 10
           }
         ]
-      },
-      {
-        "matcher": "Bash|WebFetch|Write|Edit|MultiEdit|NotebookEdit|Skill|mcp__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/environment-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Bash|Read|Grep|Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/secrets-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/sonar-read-only-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/environment-activation.mjs\"",
-            "timeout": 10
-          }
-        ]
       }
     ],
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/environment-start.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -225,6 +145,21 @@
     "type": "command",
     "command": "node \"$HOME/.claude/statusline.mjs\"",
     "padding": 0
+  },
+  "enabledPlugins": {
+    "core@main-brain": true,
+    "development@main-brain": true,
+    "manuals@main-brain": true,
+    "aio@main-brain": true
+  },
+  "extraKnownMarketplaces": {
+    "main-brain": {
+      "source": {
+        "source": "git",
+        "url": "git@192.168.100.34:devops/main-brain.git",
+        "ref": "qa"
+      }
+    }
   },
   "effortLevel": "medium",
   "modelSettings": {

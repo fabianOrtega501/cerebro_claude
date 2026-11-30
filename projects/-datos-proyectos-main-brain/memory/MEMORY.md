@@ -1,1 +1,2 @@
 - [main-brain independiente del cerebro](main-brain-independent-of-brain.md) — ningún plugin lee ~/.claude/brain; reemplaza al modelo mixto al terminar la migración
+- [Próximo MR: claves del setup](next-mr-setup-keys.md) — setup con opcionales, quitar claves muertas, MANUAL_WEB transversal
