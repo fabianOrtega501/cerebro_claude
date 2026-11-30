@@ -27,14 +27,14 @@ const put = (path, content) => {
 };
 
 put("brain/environments.json", JSON.stringify(REGISTRY));
-put("cache/environment/state.json", JSON.stringify({ environment: "desa", mode: "lectura" }));
+put("cache/environment/sessions/test-session.json", JSON.stringify({ environment: "desa", mode: "lectura" }));
 put("tns/tnsnames.ora", "# comment\nARQPROD.WORLD, ARQPROD =\n  (DESCRIPTION =\n    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.20.0.5)(PORT = 1521))\n    (CONNECT_DATA = (SERVICE_NAME = ARQPROD)))\n");
 put("work/read.sql", "select * from dual;\n");
 put("work/block.sql", "BEGIN\n  pkg_cartera.recalcular;\nEND;\n/\n");
 
 /** Guard decision for a Bash command: `allow`, `ask` or `deny`. */
-const decide = (command) => {
-	const event = { tool_name: "Bash", tool_input: { command }, cwd: join(ROOT, "work") };
+const decide = (command, session = "test-session") => {
+	const event = { session_id: session, tool_name: "Bash", tool_input: { command }, cwd: join(ROOT, "work") };
 	const run = spawnSync("node", [GUARD], {
 		input: JSON.stringify(event),
 		encoding: "utf8",
@@ -94,5 +94,21 @@ describe("environment-guard with Oracle", () => {
 	it("allows a local container and unrelated commands", () => {
 		assert.equal(decide("docker exec oracle-xe sqlplus app/secret@localhost:1521/XEPDB1 @block.sql"), "allow");
 		assert.equal(decide("npm i @types/node && grep -r sql src"), "allow");
+	});
+});
+
+describe("environment-guard per session", () => {
+	const read = "psql -h 10.20.0.4 -p 1521 -d ARQDESA -c 'select 1'";
+
+	it("allows desa in the session that activated it", () => {
+		assert.equal(decide(read), "allow");
+	});
+
+	it("starts another session in local, so desa is denied there", () => {
+		assert.equal(decide(read, "other-session"), "deny");
+	});
+
+	it("treats a missing session as local", () => {
+		assert.equal(decide(read, null), "deny");
 	});
 });

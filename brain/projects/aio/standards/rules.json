@@ -123,9 +123,9 @@
     },
     {
       "id": "import-of-auto-imported",
-      "pattern": "^import\\s+\\{(?![^}]*\\b(render|type)\\b)[^}]*\\}\\s+from\\s+'(vue|vue-i18n|pinia|@vueuse/core|@/composables/[^'/]+|@/utils/[^'/]+)'",
+      "pattern": "^import\\s+\\{(?![^}]*\\b(render|type|useStorage|useCookies)\\b)[^}]*\\}\\s+from\\s+'(vue|vue-i18n|pinia|@vueuse/core|@/composables/[^'/]+|@/utils/[^'/]+)'",
       "files": "^src/",
-      "message": "Eso ya se auto-importa (vue, vue-i18n, pinia, @vueuse/core, src/composables/ y src/utils/): sobra el import. render de vue y los tipos (import type) si se importan.",
+      "message": "Eso ya se auto-importa (vue, vue-i18n, pinia, @vueuse/core, src/composables/ y src/utils/): sobra el import. render de vue, los tipos (import type) y useStorage y useCookies de @vueuse/core (excluidos en vite.config.ts) si se importan.",
       "source": "Revision de pares del ticket 11934 (Steveen, MR 2403); vite.config.ts, AutoImport",
       "exceptions": []
     },

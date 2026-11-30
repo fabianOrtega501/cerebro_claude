@@ -1,0 +1,1 @@
+- [main-brain independiente del cerebro](main-brain-independent-of-brain.md) — ningún plugin lee ~/.claude/brain; reemplaza al modelo mixto al terminar la migración

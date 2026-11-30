@@ -1,10 +1,11 @@
 /**
  * Registro, estado y evaluacion del ambiente de trabajo (local, desa, qa, pre, prod).
  * El registro sale de `brain/environments.json` mas las credenciales `<PROY>_<AMB>_DB_*` de
- * secrets.env; el estado y la bitacora viven en `cache/environment/`, fuera del repo.
+ * secrets.env; el estado es por sesion, en `cache/environment/sessions/`, y la bitacora en
+ * `cache/environment/`, fuera del repo.
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -15,9 +16,12 @@ export const PATHS = {
 	base: BASE,
 	registry: join(BASE, "brain", "environments.json"),
 	secrets: join(BASE, "secrets.env"),
-	state: join(BASE, "cache", "environment", "state.json"),
+	states: join(BASE, "cache", "environment", "sessions"),
+	legacyState: join(BASE, "cache", "environment", "state.json"),
 	log: join(BASE, "cache", "environment", "log.jsonl"),
 };
+
+const STATE_MAX_AGE_DAYS = 15;
 
 export const ENVIRONMENTS = ["local", "desa", "qa", "pre", "prod"];
 
@@ -175,10 +179,17 @@ export function readRegistry() {
 	return { environments, alwaysAllowed: { hosts: allowedHosts, paths: file.alwaysAllowed?.paths ?? [] } };
 }
 
-/** Ambiente activo; local si no hay estado o esta danado, que es el lado seguro. */
-export function readState() {
+/** State file of a session, with the id sanitized; `null` without a session. */
+export function stateFile(session) {
+	const id = String(session ?? "").replace(/[^A-Za-z0-9_-]/g, "");
+
+	return id ? join(PATHS.states, `${id}.json`) : null;
+}
+
+/** Active environment of the session (scripts use CLAUDE_CODE_SESSION_ID); local without session or valid state. */
+export function readState(session = process.env.CLAUDE_CODE_SESSION_ID) {
 	try {
-		const state = JSON.parse(readFileSync(PATHS.state, "utf8"));
+		const state = JSON.parse(readFileSync(stateFile(session), "utf8"));
 
 		if (ENVIRONMENTS.includes(state?.environment))
 			return state;
@@ -190,10 +201,36 @@ export function readState() {
 	return { environment: "local", mode: "escritura" };
 }
 
-/** Guarda el ambiente activo. Solo lo llaman los hooks de activacion. */
-export function saveState(state) {
-	mkdirSync(dirname(PATHS.state), { recursive: true, mode: 0o700 });
-	writeFileSync(PATHS.state, JSON.stringify({ ...state, updated: new Date().toISOString() }, null, 2), { mode: 0o600 });
+/** Saves the session's active environment; `false` without a session. Only the activation hook calls it. */
+export function saveState(state, session) {
+	const file = stateFile(session);
+
+	if (!file)
+		return false;
+
+	mkdirSync(PATHS.states, { recursive: true, mode: 0o700 });
+	writeFileSync(file, JSON.stringify({ ...state, session, updated: new Date().toISOString() }, null, 2), { mode: 0o600 });
+
+	return true;
+}
+
+/** Deletes session states unused for 15 days and the old shared state file. Never throws. */
+export function cleanOldStates() {
+	const limit = Date.now() - STATE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+
+	rmSync(PATHS.legacyState, { force: true });
+
+	try {
+		for (const name of readdirSync(PATHS.states)) {
+			const file = join(PATHS.states, name);
+
+			if (name.endsWith(".json") && statSync(file).mtimeMs < limit)
+				rmSync(file, { force: true });
+		}
+	}
+	catch {
+		return;
+	}
 }
 
 /** Texto sin contrasenas ni tokens: valores de secrets.env, `X_PASSWORD=`, `user:pass@` y `mysql -p`. */

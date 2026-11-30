@@ -11,7 +11,7 @@ import { allRepos } from "../brain/lib/projects.mjs";
 
 const SETTINGS = join(PATHS.base, "settings.json");
 const OWN_FILES = ["hooks/environment-guard.mjs", "hooks/environment-activation.mjs", "hooks/environment-start.mjs",
-	"brain/lib/environments.mjs"].map(f => join(PATHS.base, f));
+	"hooks/secrets-guard.mjs", "brain/lib/environments.mjs"].map(f => join(PATHS.base, f));
 
 /** Sentencias SQL que modifican datos o estructura. */
 const SQL_WRITE = /\b(insert|update|delete|merge|upsert|alter|drop|create|truncate|grant|revoke|reindex|vacuum|cluster|call|refresh\s+materialized|comment\s+on|copy\s+\S+\s+from)\b/i;
@@ -20,7 +20,7 @@ const SQL_WRITE = /\b(insert|update|delete|merge|upsert|alter|drop|create|trunca
 const HTTP_WRITE = /(?:\s-X\s*|--request[=\s]+)['"]?(?:POST|PUT|PATCH|DELETE)\b|\s(?:-d|--data(?:-raw|-binary|-urlencode)?|-F|--form|-T|--upload-file|--json)[\s=]|--post-(?:data|file)|--method=(?:POST|PUT|PATCH|DELETE)|\s(?:POST|PUT|PATCH|DELETE)\s/i;
 
 /** Piezas de la guarda que no se modifican por Bash. */
-const OWN_PIECES = /cache\/environment\/|brain\/environments\.json|\.claude\/settings\.json|hooks\/environment-|brain\/lib\/environments\.mjs/;
+const OWN_PIECES = /cache\/environment\/|brain\/environments\.json|\.claude\/settings\.json|hooks\/environment-|hooks\/secrets-guard|brain\/lib\/environments\.mjs/;
 
 /** Llamadas que, dentro de un script en linea, escriben o borran un archivo. */
 const SCRIPT_WRITE = /\bopen\([^)]*,\s*['"][wax]|\.write_(?:text|bytes)\s*\(|\b(?:writeFileSync|writeFile|appendFileSync|appendFile|renameSync|unlinkSync|rmSync)\s*\(|\bfile_put_contents\s*\(/;
@@ -478,7 +478,7 @@ function protectOwnPieces(event) {
 	if (["Write", "Edit", "MultiEdit", "NotebookEdit"].includes(tool)) {
 		const path = resolve(input.file_path ?? input.notebook_path ?? "");
 
-		if (path === PATHS.state || path === PATHS.log)
+		if (path.startsWith(`${PATHS.states}/`) || path === PATHS.legacyState || path === PATHS.log)
 			return decision("deny", "Ese archivo lo manejan solo los hooks de ambiente: el estado lo cambia el usuario y la bitacora solo crece. No lo modifiques.");
 		if (path === PATHS.registry)
 			return decision("ask", "Claude propone un cambio en el registro de ambientes. Revisa que host o base asigna a que ambiente antes de aprobarlo.");
@@ -517,7 +517,7 @@ if (!event)
 	process.exit(0);
 
 const registry = readRegistry();
-const state = readState();
+const state = readState(event.session_id);
 const decisions = [];
 const own = protectOwnPieces(event);
 
@@ -537,7 +537,7 @@ if (event.tool_name === "Bash" && isGitPush(event.tool_input?.command ?? ""))
 const summary = String(event.tool_input?.command ?? event.tool_input?.url ?? event.tool_input?.file_path ?? "").slice(0, 300);
 
 for (const d of decisions.filter(d => d.environment))
-	log({ environment: d.environment, mode: state.mode, tool: event.tool_name, target: d.where,
+	log({ session: event.session_id, environment: d.environment, mode: state.mode, tool: event.tool_name, target: d.where,
 		decision: { allow: "permitido", ask: "consultado al usuario", deny: "negado" }[d.type], command: summary });
 
 const worst = decisions.reduce((max, d) => (RANK[d.type] > RANK[max] ? d.type : max), "allow");

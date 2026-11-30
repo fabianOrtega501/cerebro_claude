@@ -104,13 +104,16 @@ Con el si para cada uno:
 ```bash
 git -C /datos/proyectos/main-brain add <archivos del aporte>
 git -C /datos/proyectos/main-brain commit -m "<que aporta, en español, sin numero de ticket>"
+git -C /datos/proyectos/main-brain fetch origin
+git -C /datos/proyectos/main-brain merge origin/qa
 git -C /datos/proyectos/main-brain push -u origin feature/<slug>
 ```
 
 - Solo los archivos del aporte; nunca `git add -A`.
 - Mensaje en español, como los demas commits del repo, y **sin trailer de coautoria**.
-- Si mientras tanto `origin/qa` avanzo y toca lo mismo: `fetch` y `merge origin/qa` en la rama antes
-  del push. **Los conflictos los resuelve el usuario**; se le muestra que trae cada lado.
+- **Antes de cada push, siempre**: `fetch` y `merge origin/qa` en la rama, aunque parezca que `qa` no
+  avanzo. Si trae cambios, se vuelve a correr `validate` antes del push. **Los conflictos los resuelve
+  el usuario**; se le muestra que trae cada lado. Lo pidio Fabian el 2026-11-27.
 - Si el push da timeout de SSH, se pregunta por la VPN. No se pide por adelantado.
 
 ### 7. Merge request y registro

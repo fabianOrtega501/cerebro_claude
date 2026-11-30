@@ -418,6 +418,13 @@ solo cuentan los centros operativos asignados al usuario, y en local los días c
 centros que él no tiene. `modules/operations/dispatches-overview/seed.sql` arma el 28/09/2026 de
 Empresa Demo con seis despachos sobre las rutas del plan del lunes; la captura usa ese día.
 
+**La campana no recibe eventos en tiempo real en local.** Al `.env` de `aio-app` le falta
+`VITE_WEP_SOCKETS_SCHEME`, y `src/utils/echo.ts` arranca Echo con `enabledTransports: [undefined]`:
+no conecta y no avisa. Para probar el cierre en vivo de una notificación, se inyecta antes de cargar
+la app (`injectOnLoad`) un `window.__APP_CONFIG__` con `VITE_WEP_SOCKETS_SCHEME: 'ws'`: `getEnv` lo lee
+primero. Además hacen falta Reverb y un worker de la cola `notifications`; uno que escuche también
+`default` se queda con el atraso local (miles de jobs viejos) y el evento no sale. Pasó el 2026-11-27.
+
 ## Al terminar, en este repo
 
 **Levantar el dev server reescribe `components.d.ts`**, que regenera `unplugin-vue-components` al
@@ -488,6 +495,7 @@ grep -o "[a-z0-9_-]*\.png" docs/AIO/<ruta>/<Documento>.md | sort -u
 | Respel > Fidelización | `modules/respel/client-loyalties/capture-signature-audit.mjs` | `signature-audit` (acción de auditoría en el listado de acuerdos y la pantalla del quórum con la tabla de firmantes: `Comercial/Fidelizacion/auditoria-firmas.md`). Con `--cliente`, `--acuerdo` y `--solo acciones\|auditoria\|todo`. Saca la auditoría normal y **expandida**, y falla si abre a pantalla completa o sin el botón Ampliar. Espera las 102 de 120 firmas del acuerdo #5 de la base local, que se cargaron con un `seed.sql` que **nunca se commiteó**: sin él la barra sale casi vacía. Absorbido del repo, con `runSql` asíncrono |
 | Reportes > Generar | `modules/reports/generate/capture.mjs` | `reports-generate` (lista múltiple, filtros que dependen de otros, calendario con tope de días y avisos: `Reportes/Generar/Generar.md`) y `reports-dispatches-by-vehicle` (`Reportes/Operaciones/DespachosDescarguesVehiculo.md`, que además usa imágenes del PDF: se generan con `pdftoppm -r 120` sobre un PDF real del reporte y se recortan con PIL). Istmo Green, del 1 al 3 de agosto de 2026. `--generar` programa el reporte de verdad; **después de generar, la pantalla limpia los filtros** y hay que volver a elegir la empresa. Las fechas se fijan con `_flatpickr.setDate`, que **respeta el `minDate`/`maxDate` del tope**: para pasar a un periodo lejano hay que borrar antes la otra fecha |
 | Configuración > Maestros > Reportes | `modules/settings/reports/capture.mjs` | `settings-reports` (reporte de tipo PDF con **Formato PDF**, el asistente de dos pasos y el filtro **Lista múltiple**: `Maestros/Reportes/Reportes.md`). Con `--reporte` y `--filtro`. **No guarda nada** |
+| Campana de notificaciones | `modules/settings/notifications-bell/capture.mjs` | `notifications-bell` (un aviso en cada estado: `Notificaciones/Campana/Campana.md`). Siembra seis notificaciones del usuario de pruebas y las borra al terminar |
 | Respel > Reportes > Dashboard | `modules/respel/dashboards/capture.mjs` | `respel-dashboards` (menú Dashboard › Operaciones y Comercial, permisos de los dashboards en Agregar Rol y aviso sin dashboards: `Respel/Maestros/General/dashboard.md`). Con `--escena completo\|sin-dashboards`; cada escena necesita un usuario propio pasado por `AIO_TEST_EMAIL` / `AIO_TEST_PASSWORD` (ver su cabecera). No guarda nada. Para capturar las gráficas de Prospectos con datos, aplicar `seed-prospects.sql` (180 prospectos de la empresa 7, idempotente, absorbido del repo) y capturar en esa empresa |
 
 La navegación del wizard —abrir la pestaña Planes, abrir el wizard de una fila, saltar entre

@@ -1,11 +1,26 @@
 #!/usr/bin/env node
 /**
- * SessionStart: el ambiente sobrevive entre sesiones, asi que si una arranca fuera de local el
- * usuario lo ve de inmediato y Claude lo sabe desde el primer mensaje.
+ * SessionStart: cada sesion tiene su ambiente (una nueva arranca en local y al reanudar vuelve el
+ * suyo); si arranca fuera de local, el usuario lo ve de inmediato. Borra los estados viejos.
  */
-import { describeState, isProduction, readRegistry, readState } from "../brain/lib/environments.mjs";
+import { readFileSync } from "node:fs";
+import { cleanOldStates, describeState, isProduction, readRegistry, readState } from "../brain/lib/environments.mjs";
 
-const state = readState();
+/** Hook event, or `{}` if none arrives. */
+function readEvent() {
+	try {
+		return JSON.parse(readFileSync(0, "utf8") || "{}");
+	}
+	catch {
+		return {};
+	}
+}
+
+const event = readEvent();
+
+cleanOldStates();
+
+const state = readState(event.session_id);
 const text = describeState(state);
 const out = {
 	hookSpecificOutput: {

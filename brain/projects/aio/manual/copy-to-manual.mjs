@@ -43,8 +43,9 @@ import { MAPPINGS as publicCitizenPortal } from "./modules/public/citizen-portal
 import { MAPPINGS as settingsCompanies } from "./modules/settings/companies/mappings.mjs";
 import { MAPPINGS as settingsReports } from "./modules/settings/reports/mappings.mjs";
 import { MAPPINGS as reportsGenerate } from "./modules/reports/generate/mappings.mjs";
+import { MAPPINGS as settingsNotificationsBell } from "./modules/settings/notifications-bell/mappings.mjs";
 
-const MAPPINGS_BY_VIEW = { ...authLogin, ...avl, ...avlRouteSearch, ...maintenanceIssues, ...maintenanceLogbook, ...maintenanceSystems, ...maintenanceWorkOrders, ...mobileVisits, ...operationsDispatches, ...operationsDispatchesOverview, ...operationsCheckpointCompliance,...operationsIssues, ...operationsPqrs, ...operationsRoutes, ...operationsTraining, ...respelBranches, ...respelClients, ...respelClientLoyalties, ...respelClientOperationCosts, ...respelServiceProvisions, ...respelDashboards, ...respelProgrammings, ...publicCitizenPortal, ...settingsCompanies, ...settingsReports, ...reportsGenerate };
+const MAPPINGS_BY_VIEW = { ...authLogin, ...avl, ...avlRouteSearch, ...maintenanceIssues, ...maintenanceLogbook, ...maintenanceSystems, ...maintenanceWorkOrders, ...mobileVisits, ...operationsDispatches, ...operationsDispatchesOverview, ...operationsCheckpointCompliance,...operationsIssues, ...operationsPqrs, ...operationsRoutes, ...operationsTraining, ...respelBranches, ...respelClients, ...respelClientLoyalties, ...respelClientOperationCosts, ...respelServiceProvisions, ...respelDashboards, ...respelProgrammings, ...publicCitizenPortal, ...settingsCompanies, ...settingsReports, ...reportsGenerate, ...settingsNotificationsBell };
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {

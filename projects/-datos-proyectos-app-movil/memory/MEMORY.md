@@ -1,5 +1,7 @@
 # Memory Index
 
+**TAREA PENDIENTE — recordarla al arrancar:** [pendiente-perfil-tech-docs](pendiente-perfil-tech-docs.md) — `.claude/tech-docs.json` ya creado sin commit en la rama del 11687: incluirlo en su commit (2026-11-27)
+
 ## Del equipo (enlaces al repo)
 
 - [Versión nueva requiere sembrarla en el backend](version-nueva-requiere-seeder-backend.md) — Code:0001 al ingresar = falta la versión en `mobile.app_versions`; correr `AppVersionSeeder`

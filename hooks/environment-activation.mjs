@@ -44,7 +44,8 @@ if (!event)
 
 const message = String(event.prompt ?? "");
 const registry = readRegistry();
-const previous = readState();
+const session = event.session_id;
+const previous = readState(session);
 const notices = [];
 const instructions = [];
 let state = previous;
@@ -59,8 +60,12 @@ function change(environment, mode, origin) {
 		return;
 	}
 
-	saveState({ ...next, origin });
-	log({ event: "cambio de ambiente", from: describeState(previous), to: describeState(next), origin });
+	if (!saveState({ ...next, origin }, session)) {
+		instructions.push("No se pudo identificar la sesion: el ambiente sigue en local. Pidele al usuario que repita el cambio.");
+		return;
+	}
+
+	log({ event: "cambio de ambiente", session, from: describeState(previous), to: describeState(next), origin });
 	state = next;
 	notices.push(`Ambiente activo: ${describeState(next)}.`);
 
