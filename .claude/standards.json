@@ -1,0 +1,4 @@
+{
+  "//commit": "El cerebro usa su propia convención de commits (mensajes en inglés, sin prefijo de ticket): commit-message-guard de development no aplica aquí.",
+  "commit": false
+}

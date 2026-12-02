@@ -34,6 +34,11 @@
 !/brain/
 # Manuales de instalacion y configuracion del computador, aparte de los desarrollos.
 !/pc-linux/
+# Solo `standards.json`: saca al cerebro de commit-message-guard de development. El resto de
+# `.claude/` (settings.local.json) es de esta maquina y no viaja.
+!/.claude/
+/.claude/*
+!/.claude/standards.json
 
 # 2c) El snapshot del `.claude/` de cada repo es una foto del trabajo del EQUIPO, no del
 #     cerebro: skills que escribieron ellos. `upstream.mjs` lo regenera cuando hace falta y
