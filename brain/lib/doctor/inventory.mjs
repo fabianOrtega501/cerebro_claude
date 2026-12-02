@@ -28,7 +28,7 @@ export function run(ctx) {
 	const out = [];
 	const skills = list(join(ctx.root, "skills")).filter(s => ctx.isFile(join(ctx.root, "skills", s, "SKILL.md")));
 	const agents = list(join(ctx.root, "agents")).filter(a => a.endsWith(".md")).map(a => a.slice(0, -3));
-	const hooks = list(join(ctx.root, "hooks")).filter(h => h.endsWith(".mjs")).map(h => h.slice(0, -4));
+	const hooks = list(join(ctx.root, "hooks")).filter(h => h.endsWith(".mjs") && !h.endsWith(".test.mjs")).map(h => h.slice(0, -4));
 
 	for (const skill of skills) {
 		const fm = frontmatter(read(join(ctx.root, "skills", skill, "SKILL.md")));

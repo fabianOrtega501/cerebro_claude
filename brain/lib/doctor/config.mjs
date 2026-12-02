@@ -60,7 +60,7 @@ export function run(ctx) {
 		}
 	}
 
-	for (const name of list(join(ctx.root, "hooks")).filter(n => n.endsWith(".mjs"))) {
+	for (const name of list(join(ctx.root, "hooks")).filter(n => n.endsWith(".mjs") && !n.endsWith(".test.mjs"))) {
 		if (!registered.has(join(ctx.root, "hooks", name)))
 			out.push(finding("aviso", AREA, `hooks/${name} existe pero no esta registrado en settings.json: no corre nunca.`,
 				"Registralo o borralo."));

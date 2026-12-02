@@ -95,23 +95,17 @@ tres `gen-*` son **manuales**: no se disparan solas nunca.
 | Hook | Cuando | Que hace |
 |---|---|---|
 | `claude-upstream-notice` | Despues de `git pull`/`merge`/`rebase`, y de `fetch` en main-brain | Si el `.claude/` del repo, o la rama vigilada de main-brain, cambio, lo avisa y arranca `sync-brain` |
-| `docs-on-push` | Despues de `git push` | Avisa si quedo documentacion sin actualizar, tecnica o de manual |
 | `brain-unpushed-notice` | Al terminar una respuesta | Avisa si el cerebro tiene algo sin commitear o sin subir a `backup`/`github`; calla si esa respuesta ya ofrecio el commit |
 | `i18n-keys-guard` | Antes y despues de editar un locale | **Deniega** la clave intercalada y la que repite un texto que ya existe; avisa de JSON roto y de paridad |
 | `practice-unrecorded-notice` | Al terminar una respuesta | Avisa si un ticket de practica se cerro sin registrar sus temas en el temario |
 | `bash-write-guard` | Antes de cada comando Bash | **Deniega** `sed -i`, `>`, `tee`, `cp`/`mv` y scripts en linea que escriben codigo de un repo registrado. Se apaga con `CLAUDE_ALLOW_BASH_WRITES=1` en `settings.local.json` |
-| `co-author-guard` | Antes de cada comando Bash | **Deniega** el `git commit` cuyo mensaje trae `Co-Authored-By` y el `git push` de commits propios que lo traen. Absorbido de main-brain `development` |
 | `commit-message-guard` | Antes de cada comando Bash | **Deniega** el `git commit` de un repo de trabajo cuyo mensaje no trae cuerpo o cuyo título pasa de cinco palabras después del prefijo. No revisa el cerebro ni main-brain |
-| `bash-change-audit` | Antes y despues de cada comando Bash | Detecta lo que el comando cambio en los repos y lo pasa por las guardas de Edit; avisa si lo rechazan |
-| `environment-guard` | Antes de Bash, WebFetch, Edit/Write, Skill y MCP | Mira a que host o base apunta y **permite, pregunta o niega** segun el ambiente activo; `git push` siempre pregunta |
-| `environment-activation` | Cada mensaje tuyo | Cambia el ambiente **de esta sesion** solo si tu lo pides (`/ambiente qa lectura` o una frase); recuerda el activo cuando cambia o si no es local |
-| `environment-start` | Al abrir la sesion | Cada sesion tiene su ambiente: una nueva arranca en local y una reanudada vuelve al suyo. Avisa si arranca fuera de local y borra los estados de mas de 15 dias. Absorbido de main-brain `core` 0.2.2 |
-| `secrets-guard` | Antes de Bash, Read, Grep, Edit/Write | **Deniega** leer o editar `secrets.env`, volcar el entorno y expandir una variable secreta. Deja pasar la lectura de prod en `PGPASSWORD` que pide `CLAUDE.md`. Absorbido de main-brain `core` 0.2.2 |
-| `sonar-read-only-guard` | Antes de cada comando Bash | **Deniega** los escaneres de SonarQube y las peticiones que escriben en su servidor. Absorbido de main-brain `development` 0.7.0 |
 | `hu-pdf-guard` | Antes de Read y de Bash | **Deniega** leer una HU en PDF/DOCX entera y remite a su `hu.md`; deja pasar Read con `pages` |
 | `code-standards-guard` | Antes de Edit / MultiEdit / Write | **Deniega** la edicion cuyas lineas **agregadas** rompen una regla: las comunes de `brain/standards/common.json` (comentario suelto, docblock de mas de 3 renglones, PHPDoc junto a `@OA`, nombre de mas de 5 palabras) y las del proyecto en `brain/projects/<p>/standards/rules.json`. No mira el cerebro ni el codigo heredado que no se toca. Un falso positivo se resuelve agregando el archivo a `exceptions` de la regla, con aprobacion |
 | `standards-context` | Al abrir la sesion | Si el repo es de un proyecto con inventario (`brain/projects/<p>/standards/reuse.md`), pone en contexto su seccion **No se hace** y la ruta del inventario, para planear reutilizando. Si hay `standards/format.md` (herramientas de formato, que no se corre y como verificar solo la rama), tambien lo senala |
 | `overengineering-notice` | Al terminar una respuesta | Avisa una vez si hay codigo sin commitear en un repo del proyecto que no paso por `review-overengineering`; calla hasta que se registre la revision (`brain/lib/review-state.mjs mark`) o el codigo cambie despues de ella. Ignora los `.d.ts` y lockfiles regenerados |
+
+Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push` y `sonar-read-only-guard`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
 
 Casi todos detectan y se apartan. **`i18n-keys-guard`, `bash-write-guard`, `hu-pdf-guard`,
 `secrets-guard`, `sonar-read-only-guard` y `code-standards-guard` si deniegan**; la ultima, porque una regla del estandar que solo avisa se
