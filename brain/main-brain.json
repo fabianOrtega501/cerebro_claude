@@ -98,6 +98,8 @@
     { "branch": "feature/fabian-setup-keys", "commit": "2d6405b", "plugin": "core", "version": "0.4.0", "piece": "secrets.example.env (setup con claves opcionales, MANUAL_WEB, BASH_WRITES_GUARD, STATUS_WEB_URL), lib/browser.mjs como original del motor de Chrome, hooks/secrets-guard.mjs (excepcion PGPASSWORD de lectura a prod)", "status": "merged" },
     { "branch": "feature/fabian-setup-keys", "commit": "9e2ebcd", "plugin": "manuals", "version": "0.5.0", "piece": "skills/update-manual (MANUAL_WEB, browser.mjs como copia de core, adaptador en .claude/app/)", "status": "merged" },
     { "branch": "feature/fabian-setup-keys", "commit": "9e2ebcd", "plugin": "aio", "version": "0.5.0", "piece": "hooks/i18n-keys-guard.mjs (duplicados pasan a development)", "status": "merged" },
-    { "branch": "feature/fabian-i18n-parity", "commit": "97ec6ce", "plugin": "development", "version": "0.16.0", "piece": "hooks/i18n-keys-guard.mjs (paridad entre idiomas y aviso de JSON en resources/lang, como i18n-review-notice); aio pasa a 0.5.1", "status": "pending" }
+    { "branch": "feature/fabian-i18n-parity", "commit": "97ec6ce", "plugin": "development", "version": "0.16.0", "piece": "hooks/i18n-keys-guard.mjs (paridad entre idiomas y aviso de JSON en resources/lang, como i18n-review-notice); aio pasa a 0.5.1", "status": "merged" },
+    { "branch": "feature/fabian-sprint-watermark", "commit": "1776fa9", "plugin": "development", "version": "0.16.1", "piece": "skills/gen-sprint-summary (logo como marca de agua)", "status": "merged" },
+    { "branch": "feature/fabian-sonar-check-notice-clear", "commit": "e51a769", "plugin": "development", "version": "0.16.2", "piece": "hooks/sonar-check-notice.mjs (correccion del plugin: modo --clear tras sonar-check o analyze.mjs, rutas relativas despues de cd)", "status": "pending" }
   ]
 }
