@@ -1,62 +1,6 @@
 {
-  "description": "Reglas de AIO que code-standards-guard aplica sobre las lineas que agrega cada edicion. Los casos que un patron no distingue estan en reuse.md, seccion No se hace.",
+  "description": "Reglas de AIO que code-standards-guard aplica sobre las lineas que agrega cada edicion. Las reglas por patron pasaron al .claude/standards.json de aio-backend y aio-app, donde las aplica standards-guard de main-brain; aqui queda solo la que el plugin no sabe evaluar. Los casos que un patron no distingue estan en reuse.md, seccion No se hace.",
   "rules": [
-    {
-      "id": "rule-exists",
-      "pattern": "Rule::exists\\(",
-      "files": "^app/Http/Requests/",
-      "message": "Llaves foraneas con $this->mergeRules([new ForeignKeyExists(...)]), no con Rule::exists.",
-      "source": "aio-backend/.claude/memory/validaciones-con-el-estandar.md",
-      "exceptions": []
-    },
-    {
-      "id": "env-outside-config",
-      "pattern": "(^|[^>\\w])env\\(",
-      "files": "^app/",
-      "message": "env() fuera de config/ devuelve null con la configuracion cacheada. Declarar la variable en config/aio.php y leerla con config().",
-      "source": "aio-backend/CLAUDE.md, seccion Que evitar",
-      "exceptions": []
-    },
-    {
-      "id": "job-public-queue",
-      "pattern": "public\\s+(string\\s+)?\\$queue",
-      "files": "^app/Jobs/",
-      "message": "public $queue en un Job es un error fatal con Queueable. Asignar la cola con $this->onQueue(QueueNames::X) en el constructor.",
-      "source": "aio-backend/CLAUDE.md, seccion Que evitar",
-      "exceptions": []
-    },
-    {
-      "id": "soft-deletes",
-      "pattern": "use\\s+SoftDeletes",
-      "files": "^app/Models/",
-      "message": "El proyecto no usa SoftDeletes: la baja logica es la columna active.",
-      "source": "aio-backend/CLAUDE.md, seccion Dos decisiones transversales",
-      "exceptions": []
-    },
-    {
-      "id": "user-find-auth",
-      "pattern": "User::find\\(\\s*Auth::(id\\(\\)|user\\(\\)->id)\\s*\\)",
-      "files": "^app/",
-      "message": "El usuario autenticado ya es el modelo User: Auth::user()?->staff, sin volver a consultarlo con User::find.",
-      "source": "brain/projects/aio/standards/reuse.md, seccion Empresa, fechas, usuario y parametros",
-      "exceptions": []
-    },
-    {
-      "id": "service-from-container",
-      "pattern": "\\bapp\\(\\s*\\\\?[A-Z][\\w\\\\]*(Service|Repository)::class",
-      "files": "^app/(Services|Http/Controllers)/",
-      "message": "Las dependencias de un servicio o controlador van por el constructor, no con app(X::class) dentro de un metodo. Si es la Custom* de un <Entidad>Service, el constructor del estandar solo reenvia el parametro.",
-      "source": "Revisiones de pares de los tickets 11385 y 11857",
-      "exceptions": []
-    },
-    {
-      "id": "redundant-boolean-cast",
-      "pattern": "=>\\s*'(bool|boolean)'",
-      "files": "^app/Models/",
-      "message": "PostgreSQL ya entrega la columna booleana como true/false: el cast repite el tipo. Basta con dejarla en $fillable.",
-      "source": "Revision de pares del ticket 11857",
-      "exceptions": []
-    },
     {
       "id": "standard-service-method",
       "kind": "standard-service-method",
@@ -66,75 +10,11 @@
       "exceptions": []
     },
     {
-      "id": "api-in-component",
-      "pattern": "\\$api\\(",
-      "files": "^src/(views|components|pages)/",
-      "message": "La API no se llama desde un componente: siempre a traves de una clase de src/services/.",
-      "source": "aio-app/CLAUDE.md, seccion Reglas para agregar codigo nuevo",
-      "exceptions": []
-    },
-    {
-      "id": "define-model",
-      "pattern": "defineModel\\s*[<(]",
-      "files": "^src/",
-      "message": "defineModel no esta activado en la configuracion de Vite (Vue 3.3): usar la prop modelValue y el evento update:modelValue.",
+      "id": "docblock-void-return",
+      "kind": "docblock-void-return",
+      "files": "\\.php$",
+      "message": "En AIO todo metodo void lleva @return void en su docblock, tambien test_*, setUp(), up() y down(); predomina sobre Pint.",
       "source": "brain/projects/aio/standards/reuse.md, seccion No se hace",
-      "exceptions": []
-    },
-    {
-      "id": "use-api-or-fake-imports",
-      "pattern": "useApi\\(|from\\s+['\"]@(db|api-utils)/",
-      "files": "^src/",
-      "message": "useApi y los imports de @db/ o @api-utils/ son restos del template: usar $api desde un service.",
-      "source": "aio-app/CLAUDE.md, seccion Que evitar",
-      "exceptions": []
-    },
-    {
-      "id": "console-log",
-      "pattern": "console\\.log\\(",
-      "files": "^src/",
-      "message": "Sin console.log: los errores se muestran con handleResponseErrors y notify.",
-      "source": "aio-app/CLAUDE.md, seccion Que evitar",
-      "exceptions": []
-    },
-    {
-      "id": "db-raw-in-select",
-      "pattern": "^\\s*DB::raw\\(",
-      "files": "^app/",
-      "message": "Columnas calculadas con selectRaw(), no con DB::raw dentro de select([...]), como en DispatchOverviewQueryBuilder.",
-      "source": "Revision de pares del ticket 11934 (Steveen, MR 3004)",
-      "exceptions": []
-    },
-    {
-      "id": "dispatch-status-literal",
-      "pattern": "dispatch_status['\"]?\\s*(={1,3}\\s*\\d|,\\s*\\[\\s*\\d)",
-      "files": "^(app|src)/",
-      "message": "Estado del despacho con numero suelto. En el back, DispatchOverviewQueryBuilder::STATUS_OPERATING / STATUS_CLOSED; en el front, DISPATCH_STATUS_META.",
-      "source": "Revision de pares del ticket 11934 (Steveen, MR 3004 y 2403)",
-      "exceptions": []
-    },
-    {
-      "id": "controller-without-return-type",
-      "pattern": "^\\s*public\\s+function\\s+(?!__construct)\\w+\\(.*\\)\\s*$",
-      "files": "^app/Http/Controllers/",
-      "message": "Metodo de controlador sin tipo de retorno: declarar ': JsonResponse' (use Illuminate\\Http\\JsonResponse).",
-      "source": "Revision de pares del ticket 11934 (Steveen, MR 3004)",
-      "exceptions": []
-    },
-    {
-      "id": "import-of-auto-imported",
-      "pattern": "^import\\s+\\{(?![^}]*\\b(render|type|useStorage|useCookies)\\b)[^}]*\\}\\s+from\\s+'(vue|vue-i18n|pinia|@vueuse/core|@/composables/[^'/]+|@/utils/[^'/]+)'",
-      "files": "^src/",
-      "message": "Eso ya se auto-importa (vue, vue-i18n, pinia, @vueuse/core, src/composables/ y src/utils/): sobra el import. render de vue, los tipos (import type) y useStorage y useCookies de @vueuse/core (excluidos en vite.config.ts) si se importan.",
-      "source": "Revision de pares del ticket 11934 (Steveen, MR 2403); vite.config.ts, AutoImport",
-      "exceptions": []
-    },
-    {
-      "id": "typescript-any",
-      "pattern": "(:\\s*any\\b|<any(\\[\\])?>|\\bas\\s+any\\b)",
-      "files": "^src/.*\\.(ts|vue)$",
-      "message": "any en codigo nuevo: usar la interfaz que ya existe en src/interfaces/ (IVehicle, IDispatch...) o crear la que falte.",
-      "source": "Revision de pares del ticket 11934 (Steveen, MR 2403)",
       "exceptions": []
     }
   ]

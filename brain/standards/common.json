@@ -44,6 +44,14 @@
       "message": "Funcion con mas de 3 parametros (no cuentan los constructores). Se agrupan en un arreglo o DTO, o se reutiliza lo que ya resuelve una parte.",
       "source": "team-rules.md de peer-review, punto 3, y ~/.claude/CLAUDE.md, preferencias de trabajo",
       "exceptions": []
+    },
+    {
+      "id": "docblock-params",
+      "kind": "docblock-params",
+      "files": "\\.(php|ts|js|mjs|vue)$",
+      "message": "Docblock sin el @param de cada parametro (no cuentan los constructores ni el metodo con @OA). Un @param por parametro, con su significado si la firma no lo dice.",
+      "source": "~/.claude/CLAUDE.md, seccion Documentar funciones",
+      "exceptions": []
     }
   ]
 }

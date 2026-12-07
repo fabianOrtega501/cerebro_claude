@@ -94,10 +94,11 @@ function words(name) {
 	return parts[0]?.toLowerCase() === "test" ? parts.slice(1) : parts;
 }
 
-/** Number of top-level parameters in a parameter list; nested (), [], {} and <> are skipped. */
-function countParams(list) {
+/** Top-level parameters of a parameter list; nested (), [], {} and <> are kept inside their parameter. */
+function splitParams(list) {
+	const parts = [];
 	let depth = 0;
-	let count = list.trim() ? 1 : 0;
+	let current = "";
 
 	for (let i = 0; i < list.length; i++) {
 		const char = list[i];
@@ -106,11 +107,23 @@ function countParams(list) {
 			depth++;
 		else if (")]}".includes(char) || (char === ">" && list[i - 1] !== "="))
 			depth = Math.max(0, depth - 1);
-		else if (char === "," && depth === 0 && list.slice(i + 1).trim())
-			count++;
+
+		if (char === "," && depth === 0) {
+			parts.push(current);
+			current = "";
+		}
+		else
+			current += char;
 	}
 
-	return count;
+	return [...parts, current].map(part => part.trim()).filter(Boolean);
+}
+
+/** Names of the parameters (PHP `$name` or JS/TS `name`); destructured ones are skipped. */
+function paramNames(list) {
+	return splitParams(list)
+		.map(part => /\$(\w+)/.exec(part)?.[1] ?? /^(?:(?:public|private|protected|readonly)\s+)*(?:\.\.\.)?([A-Za-z_]\w*)/.exec(part)?.[1])
+		.filter(Boolean);
 }
 
 /** Functions of `after` whose declaration line was added, with their name and parameter list. */
@@ -135,13 +148,27 @@ function declaredFunctions(after, added) {
 					depth--;
 			}
 
-			found.push({ text: line, name: match[1], params: after.slice(start, end - 1) });
+			found.push({ text: line, name: match[1], params: after.slice(start, end - 1), start: offset, rest: after.slice(end, end + 40) });
 		}
 
 		offset += line.length + 1;
 	}
 
 	return found;
+}
+
+/** Added functions whose docblock is inside the edit, with that docblock in `doc`; PHP attributes in between are skipped. */
+function documentedFunctions({ after, added }) {
+	return declaredFunctions(after, added).flatMap(fn => {
+		const lines = after.slice(0, fn.start).trimEnd().split("\n");
+
+		while (lines.length && /^\s*#\[.*\]$/.test(lines.at(-1)))
+			lines.pop();
+
+		const head = lines.join("\n").trimEnd();
+
+		return head.endsWith("*/") ? [{ ...fn, doc: head.slice(head.lastIndexOf("/**")) }] : [];
+	});
 }
 
 /** Findings of the rules that need context, not a single regex. */
@@ -186,7 +213,14 @@ const KINDS = {
 	}),
 
 	"function-params": (rule, { added, after }) => declaredFunctions(after, added)
-		.filter(({ name, params }) => !name.startsWith("__") && countParams(params) > rule.max),
+		.filter(({ name, params }) => !name.startsWith("__") && splitParams(params).length > rule.max),
+
+	"docblock-params": (rule, ctx) => documentedFunctions(ctx)
+		.filter(({ name, doc }) => !name.startsWith("__") && !doc.includes("@OA\\"))
+		.filter(({ params, doc }) => paramNames(params).some(name => !new RegExp(String.raw`@param\b[^\n]*[\s$\[]${name}\b`).test(doc))),
+
+	"docblock-void-return": (rule, ctx) => documentedFunctions(ctx)
+		.filter(({ rest, doc }) => /^\s*:\s*void\b/.test(rest) && !/@return\s+void\b/.test(doc)),
 
 	"standard-service-method": (rule, { added, path }) => {
 		const match = path.match(/^app\/Services\/Modules\/[^/]+\/([^/]+)\/([^/]+)Service\.php$/);

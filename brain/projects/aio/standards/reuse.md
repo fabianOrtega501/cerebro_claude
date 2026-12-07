@@ -26,9 +26,12 @@ Fuentes: el `CLAUDE.md` de cada repo, sus memorias de estándar (`buscar-antes-d
   - Funciones de más de 3 parámetros (los constructores no cuentan): se reutiliza lo que ya resuelve una parte o se agrupa en un arreglo o DTO. Lo niega `code-standards-guard` (11934).
   - Armar otro `whereExists` o `join` sobre `user_operational_centers` para acotar por los centros del usuario: se piden a `DispatchOverviewService::getUserCenterIds($companyId)` y se filtra con `whereIn` (11934).
   - Estados como número suelto (`dispatch_status = 2`, `[1, 2]`): la constante con nombre que ya exista (`DispatchOverviewQueryBuilder::STATUS_OPERATING` / `STATUS_CLOSED`); `DB::raw` dentro de `select([...])`: columnas calculadas con `selectRaw()`; método de controlador sin `: JsonResponse`. Los tres los niega `code-standards-guard` (11934).
-  - Docblock de un método `void` sin `@return void`, también en `up()`/`down()` de una migración, `setUp()` y cada `test_*`: en AIO es obligatorio aunque Pint lo quite y aunque la regla general del cerebro lo deje opcional; predomina la regla del AIO (11787).
+  - Docblock de un método `void` sin `@return void`, también en `up()`/`down()` de una migración, `setUp()` y cada `test_*`: en AIO es obligatorio aunque Pint lo quite y aunque la regla general del cerebro lo deje opcional; predomina la regla del AIO (11787). Lo niega `code-standards-guard` (`docblock-void-return`), y el `@param` que falta, `docblock-params` (12027).
+  - `(bool)` o un `map` que rearma la fila solo para forzar booleanos en el resultado de una consulta: PostgreSQL ya entrega `boolean`, `exists()` y `coalesce(..., false)` como `bool` de PHP; basta `(array) $fila` (12027).
   - Atender un comentario de revisión que viene de Pint (orden de imports, alineación de `@param`, constructor vacío en una línea, espacios en concatenaciones): no se corre Pint ni se corrige; el formato lo pone el editor (decisión de Fabian, 11787).
   - Consultar el mismo registro dos veces en un Form Request (`rules()` y `withValidator()`): se guarda en una propiedad la primera vez, también cuando es nulo (`array_key_exists`) (11787).
+  - Un `catch` genérico (trait, middleware, clase base) que atrapa sin relanzar y repite por su cuenta lo que hace el gancho de la clase: llama a ese gancho (`$this->failed($e)`), para que corra la limpieza de las clases que lo sobrescriben (11629).
+  - La misma constante de texto copiada en dos clases: va una sola vez, pública, en la clase dueña de ese mensaje (`CustomNotificationService::EMPTY_FILE_MESSAGE`) (11629).
 - **Frontend**
   - Skeleton, loader o estado de carga hechos desde cero (barras con `@keyframes` propios): `VSkeletonLoader` (`type="list-item-avatar-two-line"`, como en `views/home/modulos.vue`) o `components/Standard/Loader` (11934). En Vuetify 3.3 está en labs: se importa con `import { VSkeletonLoader } from 'vuetify/lib/labs/components.mjs'`; sin eso el build pasa y en pantalla no aparece.
   - `import` de lo que se auto-importa (`vue` salvo `render`, `vue-i18n`, `pinia`, `@vueuse/core`, `src/composables/`, `src/utils/`), `any` en código nuevo (se usa la interfaz de `src/interfaces/`, y si le falta un campo real se agrega opcional) y estados como número suelto (`DISPATCH_STATUS_META`). Los niega `code-standards-guard` (11934).
@@ -38,6 +41,8 @@ Fuentes: el `CLAUDE.md` de cada repo, sus memorias de estándar (`buscar-antes-d
   - Tablas, diálogos o botones hechos desde cero cuando hay uno en `src/components/Standard/` o `src/components/dialogs/`.
   - `defineModel` (Vue 3.3 sin la opción activada en Vite): `modelValue` + `update:modelValue`.
   - `useApi`, imports de `@db/` o `@api-utils/`, `console.log`, y `pnpm lint` (reformatea todo el repo).
+  - Un control de Leaflet nuevo (botón de capas, medición…) en una esquina que la pantalla ya ocupa con controles propios: se buscan en su CSS los elementos `position: absolute` del mapa y se elige otra esquina (`addBaseLayersControl(map, opciones, 'bottomright')`). Los controles de Leaflet van en el nivel 1000: tapan una columna propia de nivel 500 y quedan debajo de unas pastillas del mismo nivel. Se confirma en pantalla, en escritorio y a 390 px (11433).
+  - Cambiar de paso un comportamiento de todos los mapas o componentes (zoom, animación, estilos) que la HU no pide: se propone, no se agrega (11433).
 
 ## Backend (`aio-backend`)
 

@@ -19,10 +19,10 @@ cerebro solo enlaza, no copia.
 | Trabajar un ticket que toca front y back | `/fullstack-ticket aio` |
 | Hacer el ticket como ejercicio, con clase primero | `/practice-ticket` |
 | Cerrar el desarrollo y subirlo | `/finish-development` |
-| Documentar una regla de negocio del back | `/update-tech-docs` |
+| Documentar una regla de negocio del back | `/development:update-tech-docs` |
 | Actualizar el manual de usuario | `/update-manual` |
 | Redactar un control de cambios | `/gen-changes-controls` |
-| Armar el set de pruebas | `/gen-test-set` |
+| Armar el set de pruebas | `/development:gen-test-set` |
 | Armar la diapositiva del sprint | `/gen-sprint-summary` |
 | Entender un modulo antes de tocarlo | `/explore-module` |
 | Guardar algo que no quiero repetir | `/manage-memory` |
@@ -30,7 +30,7 @@ cerebro solo enlaza, no copia.
 | Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/prueba-integral` |
 | Saber si el cerebro esta sano | `/brain-doctor` |
 | Saber por que el computador esta lento, o como van actualizaciones y componentes | `/diagnose-machine` |
-| Trabajar contra desa, qa, pre o prod | `/ambiente qa lectura` (volver: `/ambiente local`) |
+| Trabajar contra desa, qa, pre o prod | `/core:ambiente qa lectura` (volver: `/core:ambiente local`) |
 | Ver que trajo el equipo en su `.claude/` o en main-brain | `/sync-brain` |
 | Enviar una skill, agente o correccion a main-brain | `/contribute-main-brain` |
 
@@ -65,15 +65,11 @@ escribe codigo ni documentacion; avisa y se aparta.
 | Skill | Para que | Perfil por proyecto |
 |---|---|---|
 | `start-development` | Checklist de arranque: proyecto, ramas al dia, crear rama, ticket y HU | usa `projects.json` |
-| `ticket-context` | Trae el ticket de Mantis/GLPI y su HU, la deja en Markdown y confirma que siga vigente | — |
 | `practice-ticket` | El ticket como ejercicio: clase primero, despues el usuario teclea y Claude guia | `brain/learning/` |
 | `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
-| `update-tech-docs` | Docblocks de las funciones tocadas y reglas de negocio en el `docs/` del backend | `<proy>/docs/` |
 | `gen-changes-controls` | Texto del control de cambios de un desarrollo ya hecho | — |
-| `gen-test-set` | Set de pruebas manual, sacado del diff de la rama | — |
-| `review-overengineering` | Revisa el diff buscando lo que sobra: reimplementaciones, dependencias y abstracciones sin uso. Solo senala | — |
 | `peer-review` | Revision de pares: manual con el numero de ticket (Mantis o GLPI), sobre las ramas del companero, con informe para el; y modo propio, que `finish-development` corre siempre antes del commit de cierre. En GitLab solo lee | `brain/peer-reviews/` (fuera de git) |
 | `sonar-check` | Alertas de SonarQube for IDE de los archivos de la rama, desde el editor conectado: corrige las de las lineas de la rama y reporta las heredadas. `peer-review` la corre en solo reporte. Absorbida de `development:sonar-check` | — |
 | `prueba-integral` | Deriva del diff todo lo que el cambio puede haber afectado y lo prueba flujo por flujo. Entrega una tabla de cobertura con una fila por archivo, y dice lo que no se probo. La corre `finish-development` en su Fase 2b | — |
@@ -85,7 +81,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `contribute-main-brain` | Llevar un aporte del cerebro a main-brain: rama desde `origin/qa`, limpieza de lo personal, version, validacion, commit y push con permiso, y el texto del MR | `brain/main-brain.json` |
 | `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos y ambientes. No corrige nada | — |
 | `diagnose-machine` | Diagnostico del computador: rendimiento, actualizaciones, bateria, disco y espacio; compara con la medicion anterior. Solo lee | `brain/machine/history/` |
-| `ambiente` | Muestra o cambia el ambiente (local, desa, qa, pre, prod) y el modo. Solo la invocas tu; unica via a produccion | `brain/environments.json` |
 
 `start-development` y `finish-development` son pareja: abren y cierran el mismo desarrollo. Las
 tres `gen-*` son **manuales**: no se disparan solas nunca.
@@ -96,15 +91,15 @@ tres `gen-*` son **manuales**: no se disparan solas nunca.
 |---|---|---|
 | `claude-upstream-notice` | Despues de `git pull`/`merge`/`rebase`, y de `fetch` en main-brain | Si el `.claude/` del repo, o la rama vigilada de main-brain, cambio, lo avisa y arranca `sync-brain` |
 | `brain-unpushed-notice` | Al terminar una respuesta | Avisa si el cerebro tiene algo sin commitear o sin subir a `backup`/`github`; calla si esa respuesta ya ofrecio el commit |
-| `i18n-keys-guard` | Antes y despues de editar un locale | **Deniega** la clave intercalada y la que repite un texto que ya existe; avisa de JSON roto y de paridad |
 | `practice-unrecorded-notice` | Al terminar una respuesta | Avisa si un ticket de practica se cerro sin registrar sus temas en el temario |
-| `code-standards-guard` | Antes de Edit / MultiEdit / Write | **Deniega** la edicion cuyas lineas **agregadas** rompen una regla: las comunes de `brain/standards/common.json` (comentario suelto, docblock de mas de 3 renglones, PHPDoc junto a `@OA`, nombre de mas de 5 palabras) y las del proyecto en `brain/projects/<p>/standards/rules.json`. No mira el cerebro ni el codigo heredado que no se toca. Un falso positivo se resuelve agregando el archivo a `exceptions` de la regla, con aprobacion |
+| `code-standards-guard` | Antes de Edit / MultiEdit / Write | **Deniega** la edicion cuyas lineas **agregadas** rompen una regla: las comunes de `brain/standards/common.json` (comentario suelto, docblock de mas de 3 renglones, PHPDoc junto a `@OA`, nombre de mas de 5 palabras, mas de 3 parametros, docblock sin el `@param` de cada parametro) y las del proyecto en `brain/projects/<p>/standards/rules.json`. No mira el cerebro ni el codigo heredado que no se toca. Un falso positivo se resuelve agregando el archivo a `exceptions` de la regla, con aprobacion |
 | `standards-context` | Al abrir la sesion | Si el repo es de un proyecto con inventario (`brain/projects/<p>/standards/reuse.md`), pone en contexto su seccion **No se hace** y la ruta del inventario, para planear reutilizando. Si hay `standards/format.md` (herramientas de formato, que no se corre y como verificar solo la rama), tambien lo senala |
-| `overengineering-notice` | Al terminar una respuesta | Avisa una vez si hay codigo sin commitear en un repo del proyecto que no paso por `review-overengineering`; calla hasta que se registre la revision (`brain/lib/review-state.mjs mark`) o el codigo cambie despues de ella. Ignora los `.d.ts` y lockfiles regenerados |
 
-Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard` y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/main-brain/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
+Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard`, `i18n-order-guard` (deniega la clave intercalada y la que repite un texto), `i18n-review-notice` (avisa de JSON roto, claves repetidas y paridad) y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/main-brain/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
 
-Casi todos detectan y se apartan. **`i18n-keys-guard`, `bash-write-guard`, `hu-pdf-guard`,
+Estas skills tambien vienen ya de los plugins: `core:ambiente`, y de `development`, `ticket-context`, `gen-test-set`, `update-tech-docs` y `review-overengineering`; el aviso de revision de sobreingenieria lo da `overengineering-guard` antes del commit.
+
+Casi todos detectan y se apartan. **`i18n-order-guard`, `bash-write-guard`, `hu-pdf-guard`,
 `secrets-guard`, `sonar-read-only-guard` y `code-standards-guard` si deniegan**; la ultima, porque una regla del estandar que solo avisa se
 corrige en la revision del MR, que es justo lo que se queria evitar; `bash-write-guard` porque un cambio por Bash se salta todas las guardas de Edit, y
 `hu-pdf-guard` porque una HU leida en PDF ya gasto los tokens, y una HU vieja ya contamino el plan,
@@ -143,7 +138,6 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `CLAUDE.md` | Reglas y preferencias. **Se carga en todas las sesiones, de todos los proyectos** |
 | `settings.json` | Permisos, hooks y statusline |
 | `statusline.mjs` | La barra de estado: modelo, proyecto y rama. La invoca `settings.json` |
-| `hooks/i18n-keys-guard.mjs` | Guarda de traducciones. Transversal: no necesita perfil por proyecto |
 | `secrets.env` | Credenciales. Permisos 600 y **fuera del control de versiones** |
 | `skills/` | Skills transversales |
 | `agents/` | Subagentes |
@@ -193,8 +187,8 @@ reescribirla para quitarle lo especifico.
 
 ### El patron de "motor + perfil"
 
-`update-manual`, `fullstack-ticket` y `update-tech-docs` son transversales pero necesitan saber de
-cada proyecto. En vez de duplicarlas: el procedimiento vive una vez en `skills/`, y lo especifico
+`update-manual` y `fullstack-ticket` son transversales pero necesitan saber de
+cada proyecto (`development:update-tech-docs` ya lee el `.claude/tech-docs.json` de cada repo). En vez de duplicarlas: el procedimiento vive una vez en `skills/`, y lo especifico
 en un perfil bajo `brain/projects/<proy>/`.
 
 Agregar un proyecto a cualquiera de ellas es **escribir su perfil**. Si al hacerlo hace falta tocar

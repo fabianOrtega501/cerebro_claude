@@ -1,0 +1,147 @@
+# Decisiones del cerebro: por que existe cada regla
+
+Historia y porques de las reglas de `~/.claude/CLAUDE.md`. El CLAUDE.md dice **que** se hace y se
+carga en cada sesion; este archivo dice **por que** y **desde cuando**, y solo se lee cuando se duda
+de una regla o se quiere cambiarla. Al agregar o cambiar una regla del CLAUDE.md, su porque y su
+fecha van aqui.
+
+## Cerebro, repos y main-brain
+
+- **2026-09-14 — Memorias del equipo en el repo.** Viven en `<repo>/.claude/memory/` para que las
+  consuman todos y viajen en el MR; el cerebro solo las enlaza.
+- **2026-10-19 — Modelo mixto con main-brain.** Lo personal en `~/.claude`, lo que describe un repo
+  en su `.claude/`, lo que sirve en varios proyectos en main-brain. Se sigue trabajando en el cerebro.
+- **2026-12-03 — Configuracion de los repos para main-brain.** Paso 1b de la migracion: con el si de
+  Fabian se escriben en el `.claude/` de un repo los archivos del estandar de main-brain
+  (`settings.json`, `standards.json`, `tech-docs.json`, `app/`). Se empezo por Status.
+- **2026-12-03 — Adelgazamiento del CLAUDE.md.** Pesaba 45 KB (unos 12.000 tokens en cada sesion de
+  cada proyecto). Quedo solo lo que rige sin skill cargada; los procedimientos pasaron a sus skills y
+  la historia a este archivo.
+- **2026-12-04 — Se retiro el `i18n-keys-guard` del cerebro.** `development` 0.16.1 trae
+  `i18n-order-guard` (niega la clave intercalada y el texto repetido) e `i18n-review-notice` (JSON,
+  repetidas, paridad). Se pierde el recordatorio de la politica fuera de AIO; las dos reglas que
+  importan las sigue negando el plugin.
+
+## Idioma y textos
+
+- **2026-09-09 — Espanol de Colombia en todo.** Un texto con giros de otro pais suena prestado en una
+  reunion del equipo y distrae de lo que se cuenta. Es correccion de dialecto, no de tono.
+- **2026-09-28 — Ingles en el cerebro.** Para que Fabian practique, solo en sesiones cuyo directorio
+  es `~/.claude`.
+- **2026-09-29 — Textos para pegar sin bloque de codigo.** Un bloque no parte las lineas y obliga a
+  desplazarse de lado.
+- **2026-09-03 — Explicar como a un principiante** en modo practica: analogias y el porque antes que
+  el nombre.
+
+## Forma del codigo
+
+- **2026-09-07 — Sin trailer de coautoria.** El historial es del equipo; la atribucion a la
+  herramienta no le sirve a nadie y ensucia el `git log` y los MR.
+- **2026-11-27 — Commit con titulo corto y cuerpo.** Tras el commit del ajuste del 11687: un commit sin
+  cuerpo no dice nada en el `git log` ni en el MR.
+- **2026-09-30 — Nombres de maximo 5 palabras.**
+- **2026-11-24 — Maximo 3 parametros.** Punto 3 de las reglas del equipo, tras el comentario de Andres
+  en el MR del 11934.
+- **2026-10-08 — Claves i18n al final.** Insertar en medio cambia el contexto de lineas que nadie toco
+  y provoca conflictos entre ramas. Paso tres veces en el 10615. El hook no ve los merges, de ahi el
+  `i18n-tail` despues de cada merge con la base.
+- **2026-10-08 — Lo que queda sin uso se borra en el mismo cambio.** Dos comentarios del MR del 11254:
+  un `getAllNoPagination` y una clave de traduccion huerfanos.
+- **2026-11-12 — Buscar el nombre viejo tambien en `tests/`.** En el 11549 la busqueda se limito a
+  `src/` y la prueba unitaria quedo llamando un nombre que ya no existia.
+- **2026-10-05 — La escalera de lo minimo.** Se tomo de Ponytail sin instalar el plugin, que choca con
+  el modo plan, con la regla de comentarios y con las suites de pruebas.
+
+## Documentar funciones
+
+- **2026-09-04 — Limite del docblock en todas partes.** En Status se escribieron bloques largos en dos
+  revisiones. Sin limite, la prosa tapa el codigo y lo importante (que un retorno vacio significa
+  algo) queda enterrado.
+- **Limite: 3 → 2 (2026-10-09, revision de pares del 11041) → 1,5 (2026-10-20) → 1,5 recomendado y
+  2 maximo (2026-11-11)**, igual que el punto 2 de las reglas del equipo.
+- **2026-09-16 — Excepcion de Swagger.** En status-api la prosa de un PHPDoc se colo dentro del `@OA`
+  y el generador la publico como `description` de la propiedad `status`. Aplica desde que se escribe
+  el metodo; no cubre los metodos que ninguna ruta alcanza (en status-api, 762 contra 723 que si).
+- **2026-09-29 — Nada de comentarios sueltos.** Fabian tuvo que borrar a mano los del 11308.
+- **2026-11-05 — `@param` siempre, `@return` si devuelve algo.**
+- **2026-11-19 — Constantes y propiedades sin docblock.** La revision de pares del 11730 devolvio dos.
+- **2026-11-20 — Docblock de clase en toda clase nueva.** La revision del 11730 devolvio tres.
+- **2026-12-03 — Las clases de prueba quedan exentas** del docblock de clase, por el punto 40 de las
+  reglas del equipo, al retirar el `update-tech-docs` del cerebro.
+- **2026-12-07 — `@param` y `@return void` pasan al hook.** En la revision de pares propia del 12027
+  salieron tres pruebas sin `@return void` (regla del AIO desde el 11787) y cuatro ayudantes sin
+  `@param` (regla de 2026-11-05): estaban escritas y se escaparon porque nada las revisaba al
+  escribir. `code-standards-guard` las niega desde entonces (`docblock-params` en todos los
+  proyectos, `docblock-void-return` en AIO), solo cuando el docblock y la firma estan en la edicion,
+  para no obligar a reescribir lo heredado. El casteo de booleanos de una consulta quedo solo en el
+  inventario: un patron no lo distingue de un `(bool)` legitimo.
+- **El codigo viejo del cerebro no cumple el limite** (25 % de comentarios, bloques de quince
+  renglones). Se dejo asi a proposito: no se copia su estilo ni se abre una limpieza por tanda.
+
+## Probar
+
+- **Al probar, solo lecturas.** Un `PUT`/`POST`/`DELETE` "de control" ejecuta la accion de verdad, y
+  las tablas de auditoria guardan la peticion pero no el estado anterior. En algunos proyectos
+  `migrate --pretend` ejecuta los cambios.
+- **2026-10-08 — El dato en todo su ciclo.** En el 11254 la observacion por tecnico paso build,
+  pruebas y "se guarda" una vez, y el MR volvio con cuatro fallas que solo se veian en pantalla.
+- **2026-10-27 — `prueba-integral`.** El 7433 volvio cuatro veces de QA y con una segunda revision de
+  cincuenta archivos; se recorrieron 65 rutas y ninguna se rompia al abrir la pantalla, sino al usarla.
+- **2026-11-04 — Pantalla y set propio antes de `finish-development`.** En el 11549 la prueba en
+  pantalla destapo un auto-import roto que el typecheck no vio.
+- **2026-11-25 — Camino, vista y condicion antes de dar un paso.** En el 12016, «Calcular Campos en la
+  captura normal de FR35TEC» costo dos intentos: esa vista esconde el boton en los formatos con PDF.
+- **2026-11-27 — Informe separado del set propio.** En el 11629 solo se entrego el informe.
+- **2026-11-25 — Sonar al escribir.** Aparecieron alertas en una prueba recien escrita.
+- **2026-12-07 — Fuente comprobada en todo lo que se informa.** En el 12027 el codigo y las pruebas
+  estaban bien, pero se informo que `users.document` era bigint (lo decia un comentario; una
+  migracion lo paso a varchar), se llamo «operario» a un tripulante sin pedir su cargo, se dio por
+  hecha una consecuencia sin seguir el codigo y se exagero lo que la HU preferia.
+
+## Cierre y entrega
+
+- **2026-11-19 — El cierre corre entero sin preguntar entre pasos**, con el commit y el push pidiendo
+  su si.
+- **2026-11-24 — Set de pruebas y comentarios para QA en la Fase 9** («Ticket en desa»), contra lo que
+  de verdad quedo en desa.
+- **2026-11-25 — Control de cambios al final del cierre, despues del push**: sin el no se pasa el
+  ticket a desa.
+
+## El cerebro como repo
+
+- **2026-09-14 — Commit y push del cerebro siempre pedidos.** El historial es de Fabian; un commit que
+  el no aprobo, con trabajo de otra sesion y un mensaje que no leyo, no tiene por que estar ahi. Los
+  permisos de `add` y `commit` sobre `~/.claude` se quitaron de la lista blanca a proposito.
+- **2026-09-28 — Doctor antes de proponer el commit**, para que Fabian sepa que esta aprobando.
+- **2026-10-07 — Nunca `git add -A`.** Otra sesion tenia cambios a medias en el cerebro y entraron en
+  un commit con un mensaje que no los describia.
+- **2026-11-19 — Aviso del cerebro callado durante un desarrollo**; el commit se ofrece una vez al
+  terminar.
+
+## Ambientes y red
+
+- **2026-09-28 — Ambientes con local por omision**, PRE como ambiente propio y produccion solo por
+  comando.
+- **2026-11-10 — Lectura de prod con `psql` directo.** Al copiar SGH de produccion a local:
+  `dbConnection` desde un script no puede pedir la aprobacion que la guarda exige en prod.
+- **2026-09-18 — VPN y bases locales.** Comprobado en status-api: con la VPN encendida funcionan las
+  cinco conexiones por esquema, la suite completa, `fetch` y `push`.
+
+## Modelos
+
+- El modelo mas capaz no mejora una tarea mecanica (build, ramas, grep); ahorrar en el diseno de un
+  contrato entre repos sale carisimo en trabajo rehecho. Lo que mas ahorra es no meter la salida
+  ruidosa en la sesion: un `npm run production` son miles de tokens que un subagente resume en tres
+  lineas.
+
+## Modo practica
+
+- **2026-10-16 — Clase en HTML y solucion de referencia escrita antes del ejercicio**, para que cada
+  paso llegue completo y con su ubicacion exacta.
+- Sin registro al cerrar, a la tercera sesion se repiten los mismos errores sin que nadie lo note.
+
+## `pkill`
+
+- **2026-09-03** — `pkill -f "laravel-mix/setup"` mato la sesion dos veces (exit 143/144 sin salida).
+- **2026-09-15** — Dos `pkill` encadenados mataron la sesion aunque los dos llevaban corchete: el
+  segundo patron `[v]ite.*5173` encontro el literal `vite` del primero en la misma linea.
