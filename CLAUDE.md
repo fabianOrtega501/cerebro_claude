@@ -118,7 +118,7 @@ de las banderas que prometen simular (`migrate --pretend`).
 
 ## Probar es cubrir el cambio entero
 
-Antes de commitear se corre **`prueba-integral`**: tabla de cobertura con una fila por archivo, el
+Antes de commitear se corre **`development:impact-test`**: tabla de cobertura con una fila por archivo, el
 ciclo completo de cada dato que se guarda y el camino de cada paso verificado en el codigo. Aunque
 no este cargada:
 

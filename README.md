@@ -27,7 +27,7 @@ cerebro solo enlaza, no copia.
 | Entender un modulo antes de tocarlo | `/explore-module` |
 | Guardar algo que no quiero repetir | `/manage-memory` |
 | Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/peer-review <ticket>` |
-| Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/prueba-integral` |
+| Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/development:impact-test` |
 | Saber si el cerebro esta sano | `/brain-doctor` |
 | Saber por que el computador esta lento, o como van actualizaciones y componentes | `/diagnose-machine` |
 | Trabajar contra desa, qa, pre o prod | `/core:ambiente qa lectura` (volver: `/core:ambiente local`) |
@@ -72,7 +72,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `gen-changes-controls` | Texto del control de cambios de un desarrollo ya hecho | — |
 | `peer-review` | Revision de pares: manual con el numero de ticket (Mantis o GLPI), sobre las ramas del companero, con informe para el; y modo propio, que `finish-development` corre siempre antes del commit de cierre. En GitLab solo lee | `brain/peer-reviews/` (fuera de git) |
 | `sonar-check` | Alertas de SonarQube for IDE de los archivos de la rama, desde el editor conectado: corrige las de las lineas de la rama y reporta las heredadas. `peer-review` la corre en solo reporte. Absorbida de `development:sonar-check` | — |
-| `prueba-integral` | Deriva del diff todo lo que el cambio puede haber afectado y lo prueba flujo por flujo. Entrega una tabla de cobertura con una fila por archivo, y dice lo que no se probo. La corre `finish-development` en su Fase 2b | — |
 | `gen-sprint-summary` | La diapositiva del sprint: texto y PNG, desde las ramas de los ultimos dias | — |
 | `exploration-memory` | El mapa tecnico de un modulo, para no releer el mismo codigo cada ticket | `<proy>/exploration/` |
 | `explore-module` | Decide si vale la pena mapear un modulo y coordina al explorador | `<proy>/exploration/` |
@@ -97,7 +96,7 @@ tres `gen-*` son **manuales**: no se disparan solas nunca.
 
 Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard`, `i18n-order-guard` (deniega la clave intercalada y la que repite un texto), `i18n-review-notice` (avisa de JSON roto, claves repetidas y paridad) y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/main-brain/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
 
-Estas skills tambien vienen ya de los plugins: `core:ambiente`, y de `development`, `ticket-context`, `gen-test-set`, `update-tech-docs` y `review-overengineering`; el aviso de revision de sobreingenieria lo da `overengineering-guard` antes del commit.
+Estas skills tambien vienen ya de los plugins: `core:ambiente`, y de `development`, `ticket-context`, `gen-test-set`, `update-tech-docs`, `review-overengineering` e `impact-test` (antes `prueba-integral`); el aviso de revision de sobreingenieria lo da `overengineering-guard` antes del commit.
 
 Casi todos detectan y se apartan. **`i18n-order-guard`, `bash-write-guard`, `hu-pdf-guard`,
 `secrets-guard`, `sonar-read-only-guard` y `code-standards-guard` si deniegan**; la ultima, porque una regla del estandar que solo avisa se

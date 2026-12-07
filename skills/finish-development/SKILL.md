@@ -198,7 +198,7 @@ en la base. Si el repo no tiene ESLint, se dice y se sigue; no se instala nada e
 
 ## Fase 2b — Prueba integral
 
-Compilar y arrancar no es funcionar. Antes de commitear se corre la skill **`prueba-integral`**
+Compilar y arrancar no es funcionar. Antes de commitear se corre la skill **`development:impact-test`**
 sobre cada repo del ticket: deriva del diff todo lo que el cambio puede haber afectado, lo prueba
 flujo por flujo y entrega la **tabla de cobertura**, con una fila por archivo.
 
@@ -348,7 +348,7 @@ terminado. Lo pidió Fabian el 2026-11-24.
 
 Con el aviso, se generan y se entregan sin preguntar, en este orden. Antes, `tickets.py check <clave>`:
 los dos se contrastan contra la HU vigente, no contra la de memoria. Si existe
-`~/.claude/cache/tickets/<clave>/pendiente-desa.md`, se lee primero: guarda lo que el cierre dejó dicho
+`~/.claude/main-brain/tickets/<clave>/pendiente-desa.md`, se lee primero: guarda lo que el cierre dejó dicho
 para esta fase. Si el MR cambió algo después del cierre, se dice que el control de cambios ya entregado
 puede necesitar ajuste, y se propone el ajuste.
 

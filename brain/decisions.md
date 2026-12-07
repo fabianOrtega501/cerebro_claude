@@ -21,6 +21,12 @@ fecha van aqui.
   `i18n-order-guard` (niega la clave intercalada y el texto repetido) e `i18n-review-notice` (JSON,
   repetidas, paridad). Se pierde el recordatorio de la politica fuera de AIO; las dos reglas que
   importan las sigue negando el plugin.
+- **2026-12-07 — `standards.json` de cada repo, con su primer desarrollo.** AIO, AMI, Epsilon y los
+  demas no se configuran por adelantado: el `.claude/standards.json` se crea cuando haya un desarrollo
+  en ese proyecto. Hasta entonces el `code-standards-guard` del cerebro sigue con sus `rules.json`.
+- **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
+  skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
+  cada paso sigue en el CLAUDE.md hasta que entre al plugin.
 
 ## Idioma y textos
 
