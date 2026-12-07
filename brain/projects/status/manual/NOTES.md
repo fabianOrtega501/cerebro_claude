@@ -108,7 +108,7 @@ de Status que incluya la barra o la tarjeta del ingreso.
 
 | Modulo | Que captura |
 |---|---|
-| `certificacion-variables` | Formulario *Registrar Variables SD* y tabla de informacion de rellenos sanitarios |
+| `certificacion-variables` | Formulario *Registrar Variables SD* y tabla de informacion de rellenos sanitarios (`capture.mjs`); Var. Tecnicas APS (filtro, resumenes por empresa y por APS, los tres pasos de Registrar, Cargar archivo, Eliminar, periodo en consulta) y el filtro de Var. Comerciales (`capture-aps.mjs`, vistas `variables-aps` y `variables-comerciales`) |
 | `gestion-tramites` | Listado, ventana de creacion, captura del formulario, formatos afectados, edicion y seguimiento |
 | `ingreso` | Pantalla de ingreso, recuadro del captcha, seleccion de empresa, tablero y barra superior |
 
@@ -137,6 +137,26 @@ Renombrar esas imagenes romperia el documento.
   `localStorage` bajo la clave `temaStatus`, asi que una corrida anterior que lo dejo en oscuro
   se lo pasa a la siguiente. Forzarlo antes de capturar:
   `localStorage.setItem('temaStatus', 'light')`.
+
+## Var. Tecnicas APS (2026-12-07)
+
+- Datos: **SERVICIOS AMBIENTALES**, agosto 2026 (transaccion 22916, 9 areas registradas); para el
+  periodo en consulta, **PROMOAMBIENTAL DISTRITO** abierto desde el historico con
+  `fnConsultarHistorico(22838)`, area BOGOTA. No hay en local un periodo en tramite con aprobaciones.
+- **Para mostrar los tres pasos con datos reales** hace falta un area con los 4 formatos aprobados y
+  sin registro, y en local la unica (GIRARDOT) ya esta registrada. `capture-aps.mjs` filtra GIRARDOT
+  de la respuesta de `variables-tecnicas-aps/index` con `Fetch` y corta `store` y `destroy`: la base
+  no se toca. Se verifica contando `variables_tecnicas_aps` de la 22916 antes y despues.
+- **La tarjeta del filtro no es `.vx-card`** en Tecnicas: se ubica por el texto «Registro ... variables»
+  y se sube hasta el ancestro que contiene el `.v-select`.
+- **Recortes: dejar la pagina en `scrollY = 0`.** `screenshot` usa coordenadas de la ventana; si el
+  elemento es mas alto que la ventana pasa a `captureBeyondViewport`, que mide en coordenadas del
+  documento, y con la pagina desplazada el recorte sale corrido. Con los popups (posicion fija) pasa lo
+  mismo si la pagina quedo desplazada de una captura anterior.
+- **Confirmar Eliminar (resuelto)**: el dialogo quedaba detras de la ventana (`modal-captura` 53000 contra
+  `$vs.dialog` 52005). Se corrigio en el front: la ventana se oculta antes del dialogo y Cancelar la reabre.
+- **Antes de capturar un popup, `cerrarMenus`**: `blur` en todos los `.vs__search`; el selector de
+  Empresas puede quedar desplegado y tapar el dialogo.
 
 ## Trampas de los popups
 
