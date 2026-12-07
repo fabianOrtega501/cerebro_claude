@@ -20,7 +20,7 @@ finish-development»), el cierre corre entero y en este orden, **sin pedir confi
 2. Revisión de pares propia (Fase 1b).
 2b. Alertas de SonarQube, `sonar-check` en modo corrección (Fase 1c).
 3. Verificación: build, lint, pruebas y prueba integral (Fases 2 y 2b).
-4. Documentación técnica, `update-tech-docs` (Fase 7a).
+4. Documentación técnica, `development:update-tech-docs` (Fase 7a).
 5. Actualización de manuales, `update-manual` (Fase 7a).
 6. Commit, integrar la base, verificar de nuevo y push de todos los repos a la vez (Fases 3 a 6 y 8).
    **Es el único paso que se detiene**: el commit y el push los aprueba Fabian, siempre.
@@ -114,7 +114,7 @@ Quitar lo que sobre y dar formato **solo a los archivos de la rama**. Antes se l
 comando que verifica sin corregir. Un script `lint` suele traer `--fix` sobre todo el repo. **No
 reescribir de paso cosas que no son del ticket**: un cierre no es una refactorización.
 
-Después, **correr siempre** la skill `review-overengineering` sobre el diff de la rama: es
+Después, **correr siempre** la skill `development:review-overengineering` sobre el diff de la rama: es
 obligatoria, aunque el resultado sea "Nada que quitar". Se muestran los hallazgos y solo se aplican
 los que el usuario elija. No se pasa a la Fase 2 sin haberla corrido.
 
@@ -264,7 +264,7 @@ por archivo, entendiendo los dos lados. Nunca quedarse con "el mío" por comodid
 
 **Las traducciones de la rama tienen que seguir al final después del merge.** Si la base también
 agregó claves al final, git deja las suyas debajo de las de la rama, y las nuestras quedan en medio
-sin que ningún hook lo vea: el `i18n-keys-guard` solo revisa las ediciones, no los merges. Por eso
+sin que ningún hook lo vea: el `i18n-order-guard` de `development` solo revisa las ediciones, no los merges. Por eso
 `integrate.mjs` devuelve `i18nNotAtEnd` con las claves desplazadas por archivo. Si no viene vacío:
 
 ```bash
@@ -298,7 +298,7 @@ Van antes del commit para que todo se suba en un solo push. Se ejecutan sin preg
 
 | Si el desarrollo cambió | Se ejecuta |
 |---|---|
-| Una **regla de negocio, máquina de estados o integración** | `update-tech-docs`, en el mismo commit que el código |
+| Una **regla de negocio, máquina de estados o integración** | `development:update-tech-docs`, en el mismo commit que el código |
 | **Lo que el usuario ve**: vistas, tablas, modales, textos, flujos | `update-manual` |
 
 El manual vive en otro repo, en su propia rama nacida de `qa` (mismo nombre que esta, por
@@ -352,7 +352,7 @@ los dos se contrastan contra la HU vigente, no contra la de memoria. Si existe
 para esta fase. Si el MR cambió algo después del cierre, se dice que el control de cambios ya entregado
 puede necesitar ajuste, y se propone el ajuste.
 
-1. **Set de pruebas** con `gen-test-set`. La lista de casos se entrega redactada, sin el paso previo
+1. **Set de pruebas** con `development:gen-test-set`. La lista de casos se entrega redactada, sin el paso previo
    de aprobarla.
 2. **Comentarios para QA**: un texto para pegar en Mantis con todo lo que el desarrollo hizo distinto
    o adicional a la HU, y por qué. Se arma recorriendo la HU sección por sección contra el código y

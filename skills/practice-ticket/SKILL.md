@@ -19,7 +19,7 @@ Solo puedo escribir en:
   de referencia, bitácora y temario, este último vía su script).
 - El archivo de plan, si la sesión está en modo plan.
 - **La documentación técnica del ticket** (`docs/` del repo, sus índices y el `CLAUDE.md` que la
-  lista): la escribo yo, con `update-tech-docs`. Lo que sí es de él, guiado con la escalera de
+  lista): la escribo yo, con `development:update-tech-docs`. Lo que sí es de él, guiado con la escalera de
   pistas, son los **bloques `@OA` de Swagger y los docblocks** de las funciones y clases. Lo pidió
   Fabian el 2026-11-23 (ticket 11934).
 
@@ -337,7 +337,8 @@ peldaño 3.
    ```
 
    `--hint` es el peldaño **más alto** que hizo falta en ese tema. `--blocking`, los bloqueantes
-   del review, incluidos los que él corrigió después: se cuentan por haber salido.
+   del review, incluidos los que él corrigió después: se cuentan por haber salido. **Los dos números
+   los da Fabian**: inventarlos corrompe el temario.
 
    **Los números los da él, no se deducen.** Preguntarle cómo le fue en cada tema antes de
    registrar: un `--hint` inventado corrompe el temario, que es justo lo que este registro existe

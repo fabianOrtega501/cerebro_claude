@@ -46,16 +46,6 @@
             "timeout": 15
           }
         ]
-      },
-      {
-        "matcher": "Edit|MultiEdit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/i18n-keys-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
       }
     ],
     "Stop": [
@@ -76,26 +66,12 @@
             "timeout": 10
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/overengineering-notice.mjs\"",
-            "timeout": 15
-          }
-        ]
       }
     ],
     "PreToolUse": [
       {
         "matcher": "Edit|MultiEdit|Write",
         "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$HOME/.claude/hooks/i18n-keys-guard.mjs\"",
-            "timeout": 10
-          },
           {
             "type": "command",
             "command": "node \"$HOME/.claude/hooks/code-standards-guard.mjs\"",
@@ -141,5 +117,6 @@
     "claude-opus-5-5": {
       "effortLevel": "medium"
     }
-  }
+  },
+  "theme": "dark"
 }

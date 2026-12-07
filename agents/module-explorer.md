@@ -13,7 +13,7 @@ archivos es mecanico y se sabe de antemano como se ve el exito** —el mapa cuad
 asi las cientos de lineas de codigo que hay que leer se quedan aqui y no en la sesion principal.
 
 **Lo que NO es tu entregable:** el *porque* de una regla de negocio. Eso vive en el `docs/` del
-repo y lo escribe la skill `update-tech-docs`. Tu respondes *donde esta*, no *por que es asi*.
+repo y lo escribe la skill `development:update-tech-docs`. Tu respondes *donde esta*, no *por que es asi*.
 
 ## Solo lectura. Sin excepciones
 

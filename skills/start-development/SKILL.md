@@ -217,7 +217,7 @@ salen limpios, no se dice nada.
 
 ## Paso 4 — Recoger el contexto del ticket
 
-Con la rama ya creada, **traer el ticket y su HU con la skill `ticket-context`**, usando el
+Con la rama ya creada, **traer el ticket y su HU con la skill `development:ticket-context`**, usando el
 mismo número de la rama. No se pide pegar el enunciado: se baja de Mantis y GLPI, y solo cuenta
 la HU descargada en esa ejecución. Si la skill devuelve que no hay HU o que hay varias
 candidatas, se resuelve con el usuario antes de seguir. Sin número de ticket, pedir el código de

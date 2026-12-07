@@ -104,6 +104,23 @@ fuentes Candara estaban en disco y el PDF salia con otra tipografia.
 | La entidad **sin datos** y el campo **vacio** | Donde aparecen los `null` que nadie espera |
 | El segundo intento, tras uno fallido | Deja estado a medias |
 
+**Un dato que se guarda se prueba en todo su ciclo, en pantalla**, y se confirma contra la base o
+recargando. Pasar uno de estos casos no exime de los demas:
+
+| Caso | Que se comprueba | La falla que lo hizo regla |
+|---|---|---|
+| **Persistir sin la accion de al lado** | Se guarda y se cierra sin hacer nada mas (sin procesar, sin marcar, sin el boton del formulario padre). Recargando, el dato esta | En el masivo la observacion solo viajaba si la actividad tenia una accion marcada |
+| **Sobrevivir a lo que vuelve a pintar** | Tras guardar, sin recargar: scroll, cargar mas, filtrar, cambiar de pestana, reabrir. El dato sigue | El panel actualizaba una copia que el scroll reconstruia desde los datos viejos |
+| **Borrar** | Se guarda un valor, se deja vacio y se guarda. Queda vacio, no con el anterior | Un vacio convertido en `undefined` se omitia y el backend conservaba lo viejo |
+| **Reabrir y precargar** | Toda ventana o formulario que edite el dato abre con el valor que ya existe | Finalizar abria la observacion vacia aunque el tecnico ya la tuviera |
+| **Todos los caminos al mismo dato** | Si se edita desde varios lugares (vista, masivo, finalizar, celular), los casos de arriba en cada uno | Cada camino tenia su propia falla |
+
+**Antes de dar un paso de prueba, comprobar en el codigo que ese camino existe.** Por cada punto de
+entrada al codigo cambiado: que vista lo atiende en cada caso (formato, tipo, estado), que condicion
+muestra el boton o la accion, y si el orden de las llamadas asincronas la deja encendida. Se entrega
+como una tabla «camino → vista → condicion → caso con que se prueba». Un paso que no se verifico asi
+no se le pasa a nadie.
+
 **Toda correccion lleva una prueba que falle sin ella.** Se comprueba reintroduciendo el error y
 viendo fallar la prueba. Una prueba que no se vio fallar no esta verificada: esta escrita.
 
@@ -130,7 +147,7 @@ se leyo como si estuviera entero.
 **Antes de cerrar la tabla, la pregunta de control:** *de todo lo que este cambio puede romper, que
 no intente romper a proposito?* Lo que salga de ahi es una fila mas, ejecutada o declarada.
 
-**El set de pruebas de `gen-test-set` sale de esta tabla**, no se escribe de nuevo: aqui estan los
+**El set de pruebas de `development:gen-test-set` sale de esta tabla**, no se escribe de nuevo: aqui estan los
 casos y su resultado.
 
 ## Como se dice el resultado
