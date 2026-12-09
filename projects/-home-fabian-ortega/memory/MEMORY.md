@@ -1,0 +1,1 @@
+- [Commit del cerebro con ruta](commit-cerebro-con-ruta.md) — `git commit -- <archivos>` en ~/.claude: el índice trae staged de otras sesiones

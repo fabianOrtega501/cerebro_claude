@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-app/.claude/memory/esquinas-ocupadas-de-los-mapas.md

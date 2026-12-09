@@ -149,7 +149,8 @@ Después: **revisar** (sección común) y **entregar** (M5).
 ### M5. Entregar
 
 **En el chat, para el usuario:** la rama, el autor, el requerimiento y el MR con su URL; cuántos
-comentarios hay por nivel, primero los que impiden aprobar; dónde quedó el informe; y lo que solo él
+hallazgos hay por nivel, primero los que impiden aprobar, y debajo cuántos hallazgos y cuántos
+comentarios para GitLab son en total; dónde quedó el informe; y lo que solo él
 puede decidir (una regla sin respaldo escrito, el orden de despliegue, algo visto en el otro repo). Si
 con sus reglas propias (`~/.claude/CLAUDE.md`, memorias como `revision-de-pares-propia`) se vería algo
 más, se le menciona aquí **como opcional**: al compañero no se le exigen.
@@ -233,6 +234,8 @@ sin los títulos de sección.
 | Impide aprobar | Debe corregirse | Mejora sugerida | Pregunta |
 |---|---|---|---|
 | n | n | n | n |
+
+<n> hallazgos, <m> comentarios en GitLab: un hallazgo que está en varios archivos lleva un comentario por cada archivo.
 
 ## Impide aprobar
 

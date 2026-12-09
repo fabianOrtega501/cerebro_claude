@@ -1,7 +1,7 @@
 /**
  * Registro, estado y evaluacion del ambiente de trabajo (local, desa, qa, pre, prod).
  * El registro sale de `brain/environments.json` mas las credenciales `<PROY>_<AMB>_DB_*` de
- * secrets.env; el estado es por sesion, en `cache/environment/sessions/`, y la bitacora en
+ * secrets.env; el estado es por sesion, en `main-brain/state/environment/` (lo escribe el plugin core), y la bitacora en
  * `cache/environment/`, fuera del repo.
  */
 import { spawnSync } from "node:child_process";
@@ -16,7 +16,7 @@ export const PATHS = {
 	base: BASE,
 	registry: join(BASE, "brain", "environments.json"),
 	secrets: join(BASE, "secrets.env"),
-	states: join(BASE, "cache", "environment", "sessions"),
+	states: join(BASE, "main-brain", "state", "environment"),
 	legacyState: join(BASE, "cache", "environment", "state.json"),
 	log: join(BASE, "cache", "environment", "log.jsonl"),
 };

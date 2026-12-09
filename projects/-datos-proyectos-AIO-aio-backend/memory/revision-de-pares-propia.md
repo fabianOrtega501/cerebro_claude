@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 8c34b7cf-528c-4a38-9db5-224293c71ab9
-  modified: 2026-11-27T17:04:13.604Z
+  modified: 2026-12-02T21:31:51.917Z
 ---
 
 Antes de proponer el commit de un desarrollo en AIO, se revisa el diff completo como lo haría la
@@ -88,6 +88,36 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
     más de un módulo va en la carpeta común, y al copiar una firma vecina se le quita el `any` (11687,
     Victor en el MR 706; lo mecánico lo niega `code-standards-guard` con `typescript-any` y
     `shared-no-module-imports`).
+30. **Un control nuevo en un mapa no comparte esquina con los controles propios de la pantalla**: por
+    cada mapa tocado se buscan en su CSS los elementos `position: absolute` (columnas de botones,
+    pastillas, «Volver») y se comprueba en pantalla, en escritorio y a 390 px, con `elementFromPoint`, que
+    el control nuevo queda visible y no tapa nada. Y nada que cambie el comportamiento de todos los mapas
+    (el zoom de medio nivel) sin que lo pida la HU. Revisión de pares del MR del 11433 (2026-12-02): en
+    el portal de reciclaje y de horarios el botón de capas tapaba el «+», y en el mapa de clientes las
+    pastillas tapaban el botón de capas.
+31. **Un `catch` genérico (trait, middleware, clase base) no se salta el gancho que la clase ya
+    sobrescribe**: si atrapa el error y no lo relanza, llama al método de la clase (`$this->failed($e)`)
+    en vez de repetir su efecto por su cuenta, para que corra la limpieza propia de cada una. Se buscan
+    las clases que sobrescriben ese método y se prueba una pasando por el `catch`, no llamando el método
+    directo. En el 11629 el middleware del trait cerraba la notificación solo y el masivo de órdenes de
+    trabajo dejaba la carpeta temporal en disco si fallaba el ZIP (Sergio, MR 3035).
+32. **Un texto de negocio que usan dos clases va una sola vez**, como constante pública de la clase que
+    ya es dueña de ese tipo de mensaje (en notificaciones, `CustomNotificationService`, junto a
+    `UNFINISHED_MESSAGE`), no como una constante privada copiada en cada una. Antes del commit se buscan
+    con `grep` los textos nuevos de la rama en el resto de `app/` (Sergio, MR 3035, 11629).
+33. **Toda firma que la rama tocó se revisa entera**, también la de un constructor: ningún parámetro que
+    nadie envíe (se buscan las llamadas, pruebas incluidas) y no más de tres; lo que viaja junto va en un
+    arreglo. Las ramas de código que solo alcanzaba el parámetro retirado se borran con él. En el 11629 el
+    constructor de la liquidación quedó con seis, y `$type` y `$period` nunca llegaban (Victor, MR 3035).
+34. **Un job que la rama encola o cuyo constructor cambia toma su cola en el constructor**, no en el
+    `dispatch()`. Se comprueba con una prueba que lea `$job->queue` sin pasar por quien lo encola
+    (Victor, MR 3035, 11629).
+35. **Cero `DB::table()` y cero `->from('tabla')` en `app/` y `tests/`**, también para tablas de Laravel
+    (`jobs`): el modelo, creado si no existe. Antes del commit se buscan en las líneas agregadas de toda la
+    rama; las migraciones quedan fuera (Victor, MR 3035, 11629).
+36. **Un campo de la respuesta del que el front depende va al contrato** (`docs/contrato-backend.md`,
+    idéntico en los dos repos), y todo enlace de un `.md` a otro documento se abre para comprobar que de
+    verdad dice lo que se promete (Victor, MR 3035, 11629).
 
 **Why:** el MR del ticket 11411 volvió con 1 bloqueante (anular un PQR de otra empresa), 4
 correcciones y 4 mejoras, aunque las 119 pruebas pasaban. Fabian lo pidió el 2026-10-19: «no

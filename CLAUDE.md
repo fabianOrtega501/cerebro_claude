@@ -45,12 +45,13 @@ regla aqui, su historia va alla, no aqui.
   Si escribe en espanol o pide aclarar, se le explica en espanol.
 - Codigo: nombres en ingles; comentarios y documentacion en espanol.
 - **Lo que hacen cumplir los hooks de `development`** (el detalle lo dan al negar): nombres de 5
-  palabras como maximo (`test_` no cuenta), 3 parametros como maximo (sin contar constructores),
+  palabras como maximo (`test_` no cuenta), 3 parametros como maximo (constructores incluidos),
   docblocks de 2 renglones, sin comentarios sueltos, commit sin coautoria y, en los repos de trabajo, con
   titulo corto (prefijo, ticket y 5 palabras) mas cuerpo, claves i18n al final del archivo y sin textos repetidos.
 - **Despues de cada merge con la base**, con locales en el diff: `node ~/.claude/brain/lib/i18n-tail.mjs
   --repo <repo> --base origin/<base>`. Si quedaron claves propias que aun no estan en la base por
-  encima de las que llegaron, `--fix`. Las que ya estan en la base no se mueven.
+  encima de las que llegaron, `--fix`. Las que ya estan en la base no se mueven. **El `--fix` se
+  corre siempre, sin pedir confirmacion**, tambien cuando Fabian resolvio el conflicto a mano.
 - **El MR** se entrega siempre con titulo y descripcion para pegar (`finish-development`, Fase 8).
 - **Credenciales en ningun archivo versionado**: van a `~/.claude/secrets.env` o a
   `~/.claude/main-brain/secrets.env`. No se leen ni se editan desde aqui; Fabian los llena.

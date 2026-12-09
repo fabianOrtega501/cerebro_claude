@@ -50,9 +50,15 @@ fecha van aqui.
 - **2026-09-30 — Nombres de maximo 5 palabras.**
 - **2026-11-24 — Maximo 3 parametros.** Punto 3 de las reglas del equipo, tras el comentario de Andres
   en el MR del 11934.
+- **2026-12-07 — Los constructores tambien cuentan en el maximo de 3 parametros.** Victor marco en el MR
+  3035 (11629) el constructor de la liquidacion con seis; la regla del equipo los contaba y el guardia
+  propio los exceptuaba. Fabian: «nada puede tener mas de tres parametros».
 - **2026-10-08 — Claves i18n al final.** Insertar en medio cambia el contexto de lineas que nadie toco
   y provoca conflictos entre ramas. Paso tres veces en el 10615. El hook no ve los merges, de ahi el
   `i18n-tail` despues de cada merge con la base.
+- **2026-12-07 — El `--fix` de `i18n-tail` no espera confirmacion.** En el merge de desa del 11629 las
+  claves del ticket quedaron encima de las de desa al resolver el conflicto a mano, y se pregunto antes
+  de ordenarlas. Fabian pidio que siempre se corrija sin esperar su si.
 - **2026-10-08 — Lo que queda sin uso se borra en el mismo cambio.** Dos comentarios del MR del 11254:
   un `getAllNoPagination` y una clave de traduccion huerfanos.
 - **2026-11-12 — Buscar el nombre viejo tambien en `tests/`.** En el 11549 la busqueda se limito a

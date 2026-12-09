@@ -36,7 +36,10 @@ Prettier 2.8.8 está en `node_modules` del monolito y del front, pero nada lo co
 | Otros | `function ()` con espacio, `eqeqeq`, `prefer-template`, `vue/html-quotes: double` | Igual |
 
 El código existente no lo cumple (88 % de los archivos del monolito y 94 % del front tienen
-problemas): en los archivos modificados se respeta lo que ya traen. PHP en `status-api`: 4 espacios,
+problemas). En status-frontend, desde el 2026-12-05 (decisión de Fabian, migración gradual a las
+reglas de AIO y a Vue 3): **archivo nuevo en cero errores; archivo modificado, cero en las líneas
+tocadas**, y la sangría de esas líneas sigue la del archivo. Sin `?.` ni `??` (ESLint 4 no los lee).
+El detalle para el equipo está en `status-frontend/docs/estandar-codigo.md`. PHP en `status-api`: 4 espacios,
 preset `laravel` de pint.
 
 ## Verificar solo lo de la rama
@@ -65,7 +68,8 @@ git diff --name-only --diff-filter=ACMR origin/desa...HEAD -- '*.php' \
 ```
 
 ESLint 4 con `babel-eslint` se cae con `Error: unreachable` en 9 archivos del monolito y 8 del front:
-si la rama toca uno, ese archivo queda sin lint.
+si la rama toca uno, ese archivo queda sin lint. La causa es `?.` o `??` (y en la plantilla, un
+`v-on` con clave calculada): se reemplazan en lo que toca la rama, como dice `estandar-codigo.md`.
 
 ## Cómo se hace cumplir
 

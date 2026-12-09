@@ -20,8 +20,9 @@ import { setting } from "./lib/config.mjs";
 import { MAPPINGS as certificacionVariables } from "./modules/certificacion-variables/mappings.mjs";
 import { MAPPINGS as gestionTramites } from "./modules/gestion-tramites/mappings.mjs";
 import { MAPPINGS as ingreso } from "./modules/ingreso/mappings.mjs";
+import { MAPPINGS as maestroCargos } from "./modules/maestro-cargos/mappings.mjs";
 
-const MAPPINGS_BY_VIEW = { ...certificacionVariables, ...gestionTramites, ...ingreso };
+const MAPPINGS_BY_VIEW = { ...certificacionVariables, ...gestionTramites, ...ingreso, ...maestroCargos };
 
 const args = process.argv.slice(2);
 const arg = (nombre, pordefecto) => {

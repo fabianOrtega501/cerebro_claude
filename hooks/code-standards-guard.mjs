@@ -213,7 +213,7 @@ const KINDS = {
 	}),
 
 	"function-params": (rule, { added, after }) => declaredFunctions(after, added)
-		.filter(({ name, params }) => !name.startsWith("__") && splitParams(params).length > rule.max),
+		.filter(({ params }) => splitParams(params).length > rule.max),
 
 	"docblock-params": (rule, ctx) => documentedFunctions(ctx)
 		.filter(({ name, doc }) => !name.startsWith("__") && !doc.includes("@OA\\"))

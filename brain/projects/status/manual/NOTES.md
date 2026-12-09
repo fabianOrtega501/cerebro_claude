@@ -111,6 +111,13 @@ de Status que incluya la barra o la tarjeta del ingreso.
 | `certificacion-variables` | Formulario *Registrar Variables SD* y tabla de informacion de rellenos sanitarios (`capture.mjs`); Var. Tecnicas APS (filtro, resumenes por empresa y por APS, los tres pasos de Registrar, Cargar archivo, Eliminar, periodo en consulta) y el filtro de Var. Comerciales (`capture-aps.mjs`, vistas `variables-aps` y `variables-comerciales`) |
 | `gestion-tramites` | Listado, ventana de creacion, captura del formulario, formatos afectados, edicion y seguimiento |
 | `ingreso` | Pantalla de ingreso, recuadro del captcha, seleccion de empresa, tablero y barra superior |
+| `maestro-cargos` | Listado, registrar, editar y eliminar cargo; ventana de responsables, busqueda y eleccion del usuario, inactivar. Antes `seed.sql`, despues `limpiar.sql` |
+
+**Los responsables y los usuarios de la base local son personas reales** (nombre, documento,
+correo). El `seed.sql` de `maestro-cargos` crea un cargo y tres usuarios ficticios (documentos
+`999000001..3`), y la busqueda del usuario usa un texto que solo coincide con uno de ellos: con
+«laura» la lista trajo cuatro personas reales. `capture.mjs` falla si la lista trae a alguien mas.
+El aviso del SGH (Gestion Humana no responde en local) se quita del DOM antes de capturar.
 
 **Las imagenes del ingreso ya estaban publicadas** en
 `img/Status/ManualUsuarioBI/AccesoUsuarios/`, con los nombres `AccesoUsuarios_1..3`, y las lee

@@ -13,7 +13,7 @@ siguiente libre.
 ### Código
 
 1. **Sin comentarios dentro del código.** Solo se admiten los docblocks que documentan funciones,
-   métodos y clases; toda clase nueva lleva el suyo, y las constantes y las propiedades no llevan docblock. Tampoco en CSS (ni en el `<style>` de un `.vue` ni en el de una plantilla de PDF) ni
+   métodos y clases; toda clase nueva lleva el suyo, y las constantes y las propiedades no llevan docblock, salvo la constante que guarda una función (`export const f = (...) => ...`), que se documenta como función. Tampoco en CSS (ni en el `<style>` de un `.vue` ni en el de una plantilla de PDF) ni
    encima de cada interfaz de TypeScript. Si algo necesita explicación, va en el docblock. Que un archivo
    vecino tenga comentarios no es permiso: es deuda heredada. Excepción: los comentarios de Blade
    (`{{-- --}}`) en plantillas, donde son convención.
@@ -51,7 +51,9 @@ siguiente libre.
 25. **Las dependencias se reciben por el constructor**, igual que el resto de la clase, no se piden al
     contenedor a mitad del código (`app(...)` en Laravel).
 26. **Sin docblock en constantes, propiedades, interfaces ni computados.** El docblock va sobre funciones,
-    métodos y clases; lo que un nombre no explica va al manual técnico.
+    métodos y clases; lo que un nombre no explica va al manual técnico. Una constante cuyo valor es una
+    función flecha o anónima (`export const rebuildUserMenus = (db, user): Promise<void> => …`) es una
+    función: lleva su docblock, con el mismo límite de renglones, `@param` y `@return`.
 27. **Traducciones (i18n) sin valores repetidos y sin prefijo de módulo**: una clave nueva no repite un
     texto que ya existe y su nombre es genérico, salvo que el texto nombre el módulo. Van en todos los
     idiomas del proyecto.

@@ -30,6 +30,9 @@ cerebro y las secciones de `~/.claude/CLAUDE.md` que tocan Status.
   - Editar `storage/api-docs/api-docs.json` a mano, PHPDoc en un método que atiende una ruta, prosa dentro del `@OA` o anotaciones `@OA` compartidas. El controlador tocado se documenta en el mismo cambio.
   - Agregar algo a `database/seeds` (congelada), que una migración de datos dependa de un seeder, `migrate` o `db:seed` contra una base compartida, cruzar la base de trabajo con `status_testing`.
   - `first()` en pruebas sin `orderBy`; inventar el payload de una prueba: se copia del front.
+  - Una prueba que depende de datos que la base de pruebas no trae (tomar «el primer formulario», una tabla `dfr*` que solo existe si el formulario se creó): crea lo suyo con `CreaTransaccionDePrueba` o se salta con `markTestSkipped`. Se comprueba en una base recién migrada y sembrada (11520, Sergio).
+  - `DB::table`, `DB::select` o el literal de la conexión en un servicio: la conexión sale del modelo (`Modelo::query()`, `Modelo::query()->getConnection()->select(...)`), y un servicio lee todo por una sola conexión. La prueba inserta por esa misma conexión: cada conexión tiene su propia transacción de prueba y no ve lo que la otra no confirmó (11520, Sergio).
+  - Un Form Request con `messages()` y una regla sin su mensaje: cada regla lleva el suyo en español (11520, Sergio).
   - Confiar en `sanitizeQuery`; tocar por tocar el SQL crudo del gestor transaccional; reemplazos masivos sin revisar sitio por sitio.
   - Borrar `SinUso/` sin confirmación; asumir que una ruta existente funciona.
   - La regla `boolean` con FormData: las reglas salen de la tabla, no del controlador viejo.
@@ -81,3 +84,4 @@ cerebro y las secciones de `~/.claude/CLAUDE.md` que tocan Status.
 - Tablas dinámicas: `src/views/GestorInformacion/Estandar/tablaDinamica.vue`.
 - Notificaciones, confirmación y espera: `$vs.notify`, `$vs.dialog`, `$vs.loading` de Vuesax; tablas `vs-table`, popups `vs-popup`.
 - Formulario con el estándar `campo` / `campo__label` / `campo__error`: referencia en `src/views/GestorInformacion/Transacciones/GestionTramites/EditorTramite.vue`.
+- **Formularios y listados en status-frontend**: las clases de `_estandar-vistas.scss` y `_modal-captura.scss`, y los componentes de `src/components/Estandar/`: `BotonAccion`, `AccionesFormulario`, `AyudaCampo` (texto fijo, o consultado con la prop `consultar`), `AccionesEncabezado` (botones de la esquina superior, con `ExportarExcel` incluido) y `TablaListado` (listado desde una lista de columnas, Acción de primera). La guía está en `docs/estandar-visual.md`. No se copian estilos en `<style scoped>`. En una pantalla que se toque, `AccionesFormulario` reemplaza a `Botones.vue`, y `AccionesEncabezado` + `TablaListado` reemplazan la rejilla 8-2-2, el `vs-prompt` de exportar y las listas paralelas `headerTitle`/`headerVal`. Candidatas directas: `Tecnicas/SD/Main.vue` y `Tecnicas/ET/Main.vue`.
