@@ -34,6 +34,8 @@ fecha van aqui.
   reunion del equipo y distrae de lo que se cuenta. Es correccion de dialecto, no de tono.
 - **2026-09-28 — Ingles en el cerebro.** Para que Fabian practique, solo en sesiones cuyo directorio
   es `~/.claude`.
+- **2026-12-09 — Ingles tambien a pedido.** Fabian quiso practicar en sesiones de otros directorios:
+  se activa con una frase y dura hasta que pida volver al espanol. Lo del equipo sigue en espanol.
 - **2026-09-29 — Textos para pegar sin bloque de codigo.** Un bloque no parte las lineas y obliga a
   desplazarse de lado.
 - **2026-09-03 — Explicar como a un principiante** en modo practica: analogias y el porque antes que

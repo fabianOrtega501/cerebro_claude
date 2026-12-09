@@ -36,10 +36,12 @@ regla aqui, su historia va alla, no aqui.
   - Lo que sale a presentacion, con tecnicismo medio: que cambia para el usuario, no el codigo.
 - **Textos para pegar** (control de cambios, set de pruebas, slide) como texto normal, nunca en
   bloque de codigo.
-- **En sesiones cuyo directorio es `~/.claude`, se habla en ingles** para que Fabian practique:
-  conversacion, comentarios del codigo nuevo y commits del cerebro. Siguen en espanol los `.md` del
-  cerebro y lo que producen las skills. Ingles sencillo; al final de cada respuesta un **English
-  corner** con 2 o 3 correcciones de su mensaje (lo escrito → lo natural, y un porque), sin dureza.
+- **En sesiones cuyo directorio es `~/.claude`, o en cualquiera si Fabian lo pide con una frase, se
+  habla en ingles** para que practique, hasta que pida volver al espanol: conversacion, comentarios
+  del codigo nuevo y commits del cerebro. Siguen en espanol los `.md` del cerebro, lo que producen
+  las skills y lo que va al equipo (commits de los repos de trabajo, MR, textos para pegar). Ingles
+  sencillo; al final de cada respuesta un **English corner** con 2 o 3 correcciones de su mensaje
+  (lo escrito → lo natural, y un porque), sin dureza.
   Si escribe en espanol o pide aclarar, se le explica en espanol.
 - Codigo: nombres en ingles; comentarios y documentacion en espanol.
 - **Lo que hacen cumplir los hooks de `development`** (el detalle lo dan al negar): nombres de 5
