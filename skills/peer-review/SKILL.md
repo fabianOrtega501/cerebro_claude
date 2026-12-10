@@ -358,7 +358,13 @@ En este orden. Cada comentario cita **de dónde sale la regla**; sin respaldo, e
    empeoró (`git blame -L` para saberlo). Si el editor no está conectado o no tiene SonarQube for IDE, se
    omite y se dice; nunca se dan los archivos por limpios.
 5. **Lint contra la base, sin copiar archivos al repo** (los `checks` del `stack.json`):
-   - ESLint lee la versión de la base por la entrada estándar:
+   - ESLint se juzga por línea, no por el total del archivo: lo que la rama agregó o cambió queda en
+     cero errores aunque el resto del archivo no cumpla. En el modo propio, sobre la rama actual:
+     `node ~/.claude/skills/finish-development/lib/lint-changed-lines.mjs --repo <ruta> --base origin/<base>`;
+     en el manual, el mismo script sobre la rama del compañero ya traída. Cada error que devuelve es
+     «Debe corregirse». Lo pidió Fabian el 2026-12-10, tras un comentario de MR que la comparación de
+     totales no vio.
+   - Para saber si el cambio bajó errores heredados, ESLint lee la versión de la base por la entrada estándar:
      `git show origin/<base>:<archivo> | pnpm exec eslint --stdin --stdin-filename <archivo>`.
    - Pint y PHPStan corren en el contenedor del proyecto, con la versión de la base en el `/tmp` **del
      contenedor**, nunca en una carpeta del repo.

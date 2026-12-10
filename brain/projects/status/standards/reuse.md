@@ -4,6 +4,14 @@ Qué pieza ya resuelve cada necesidad común en `status-api` (Laravel 13 / PHP 8
 `status-frontend` (Vue 2.7 con Vuesax), y qué no se hace. Se lee **antes de armar el plan**. Las
 rutas son relativas al repo que nombra cada sección. Doctor avisa si una ruta deja de existir.
 
+**Todo desarrollo en Status se piensa para la estandarización y la migración a Vue 3**, con los
+estándares de AIO como referencia. Lo que ya tiene un estándar se reutiliza; lo que se repite se
+vuelve componente de `src/components/Estandar/`; y si un estándar existente se puede mejorar, se
+propone en el plan. No se agrega API exclusiva de Vue 2 o Vuesax (`$vs.dialog`, `.sync`, filtros,
+`$listeners`) cuando hay una forma compatible con Vue 3. El plan dice qué pieza de AIO se tomó de
+referencia y qué se puede volver componente. Lo pidió Fabian el 2026-12-10, al ajustar el maestro
+de cargos.
+
 El monolito `status` ya no se desarrolla (desde el 2026-11-25): no se toma como referencia de
 código nuevo.
 
@@ -82,6 +90,9 @@ cerebro y las secciones de `~/.claude/CLAUDE.md` que tocan Status.
 - Selector de empresa: `Empresas.vue` y sus variantes (`src/views/GestorInformacion/Estandar/Empresas.vue`); de periodo, que emite `AAAAMMDD` en todas las frecuencias: `Frecuencia.vue` (`src/views/GestorInformacion/Estandar/Frecuencia.vue`).
 - Moneda: `InputMoneda.vue` (`src/views/GestorInformacion/Estandar/InputMoneda.vue`); exportar: `ExportarArchivo.vue` (`src/views/GestorInformacion/Estandar/ExportarArchivo.vue`); importar Excel: `src/components/excel/ImportExcel.vue`.
 - Tablas dinámicas: `src/views/GestorInformacion/Estandar/tablaDinamica.vue`.
-- Notificaciones, confirmación y espera: `$vs.notify`, `$vs.dialog`, `$vs.loading` de Vuesax; tablas `vs-table`, popups `vs-popup`.
+- Notificaciones y espera: `$vs.notify` y `$vs.loading` de Vuesax, por `useFunction.js`; tablas `vs-table`, popups `vs-popup`.
+- Botón de solo ícono con globo (como `IconBtn` + `VTooltip` de AIO): `Boton/BotonIcono`, con `href`, `contador`, `abreMenu` para usarlo dentro de `vs-dropdown` y `pildora` para un contenido con texto (la cuenta del usuario). Los botones de la barra superior van agrupados en `navbar/components/AccionesBarra.vue`, que usan las dos barras. No se usa `title` como globo ni `feather-icon` suelto como botón.
+- Tema oscuro: paleta de AIO en `vuexy/_variables.scss` (fondo `#25293c`, superficie `#2f3349`) y `--fondo-flotante`; los colores que necesita el JavaScript salen de `SUPERFICIE_OSCURA` y `FONDO_OSCURO` en `src/temaGuardado.js`, nunca escritos a mano. `src/assets/css/app.css` no lleva reglas `.theme-dark`. El cambio de tema pasa por `AlternarTema`, que apaga las transiciones con la clase `sin-transiciones`.
+- Confirmaciones (eliminar, inactivar, activar): `Formulario/VentanaConfirmacion` (ventana angosta de 500 px con `AccionesFormulario`; texto e ícono del botón desde `catalogoConfirmacion.js`). No se usa `$vs.dialog`, que no existe en Vue 3; en una pantalla que se toque, se reemplaza.
 - Formulario con el estándar `campo` / `campo__label` / `campo__error`: referencia en `src/views/GestorInformacion/Transacciones/GestionTramites/EditorTramite.vue`.
 - **Formularios y listados en status-frontend**: las clases de `_estandar-vistas.scss` y `_modal-captura.scss`, y los componentes de `src/components/Estandar/`: `BotonAccion`, `AccionesFormulario`, `AyudaCampo` (texto fijo, o consultado con la prop `consultar`), `AccionesEncabezado` (botones de la esquina superior, con `ExportarExcel` incluido) y `TablaListado` (listado desde una lista de columnas, Acción de primera). La guía está en `docs/estandar-visual.md`. No se copian estilos en `<style scoped>`. En una pantalla que se toque, `AccionesFormulario` reemplaza a `Botones.vue`, y `AccionesEncabezado` + `TablaListado` reemplazan la rejilla 8-2-2, el `vs-prompt` de exportar y las listas paralelas `headerTitle`/`headerVal`. Candidatas directas: `Tecnicas/SD/Main.vue` y `Tecnicas/ET/Main.vue`.

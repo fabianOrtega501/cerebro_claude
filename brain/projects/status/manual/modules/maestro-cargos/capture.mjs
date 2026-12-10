@@ -90,23 +90,6 @@ async function pulsarEnFila(ambito, title, textoFila) {
 }
 
 /**
- * Pulsa un boton del dialogo de confirmacion visible.
- *
- * @param {string} texto Texto del boton
- * @returns {Promise<boolean>}
- */
-const pulsarEnDialogo = (texto) =>
-  evaluate(
-    cdp,
-    `(() => {
-      const d = [...document.querySelectorAll('.vs-dialog')].find(x => getComputedStyle(x.closest('.con-vs-dialog') || x).display !== 'none');
-      const b = d && [...d.querySelectorAll('button')].find(x => x.innerText.trim() === ${JSON.stringify(texto)});
-      if (b) b.click();
-      return Boolean(b);
-    })()`
-  );
-
-/**
  * Quita los avisos en pantalla, como el de exito de una accion anterior.
  *
  * @returns {Promise<void>}
@@ -151,9 +134,10 @@ try {
   await cerrarVentana();
 
   await pulsarEnFila(".vx-card", "Eliminar", CARGO);
-  await wait(800);
-  await capturar("eliminar-cargo.png");
-  await pulsarEnDialogo("Cancelar");
+  await wait(1200);
+  await marcarVentana();
+  await capturar("eliminar-cargo.png", { selector: POPUP });
+  await pulsarBoton(cdp, "Cancelar", POPUP);
   await wait(800);
 
   await pulsarEnFila(".vx-card", "Responsables", CARGO);
@@ -189,7 +173,7 @@ try {
   await pulsarEnFila(POPUP, "Inactivar", "Carlos");
   await wait(1000);
   await capturar("inactivar-responsable.png");
-  await pulsarEnDialogo("Cancelar");
+  await pulsarBoton(cdp, "Cancelar", ".con-vs-popup.modal-captura--angosta");
   await wait(1000);
 
   console.log("Capturas en", salida);

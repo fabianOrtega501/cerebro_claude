@@ -185,16 +185,20 @@ no que la ruta que escribiste exista.
 no existe sin decir nada; el lint no. Dos de las devoluciones del 7433 —un import ausente y un
 `data is not defined`— eran exactamente eso y pasaron el build:
 
-Se usa el comando de la sección **Verificar solo lo de la rama** de `standards/format.md`. Sin ese
-archivo, el genérico, sobre los archivos de la rama:
+Se usa el script que deja solo los errores de las líneas que agregó o cambió la rama, incluido lo
+no commiteado y los archivos nuevos:
 
 ```bash
-git diff --name-only --diff-filter=ACMR origin/<base>...HEAD -- '*.js' '*.ts' '*.vue' \
-  | xargs -r pnpm exec eslint --no-fix   # o npx, según el preflight
+node ~/.claude/skills/finish-development/lib/lint-changed-lines.mjs --repo <repo> --base origin/<base>
 ```
 
-El repo entero suele arrastrar errores de antes: un fallo se compara contra la versión del archivo
-en la base. Si el repo no tiene ESLint, se dice y se sigue; no se instala nada en el cierre.
+Corre el ESLint del repo (con la versión de Node de su `.nvmrc`) y sale con 1 si queda algún error en
+una línea propia. **Se juzga por línea tocada, no por el total del archivo**: en un archivo que ya
+arrastra errores, bajar el total no basta, porque los errores nuevos se esconden detrás de los que se
+quitaron. Así llegó al MR del 12029 un comentario por comillas dobles y una coma final que la
+comparación de totales había dado por buenas (lo pidió Fabian el 2026-12-10). Si `standards/format.md`
+del proyecto trae otro comando, ese manda. Si el repo no tiene ESLint, el script sale con 2: se dice
+y se sigue; no se instala nada en el cierre.
 
 ## Fase 2b — Prueba integral
 

@@ -44,12 +44,15 @@ preset `laravel` de pint.
 
 ## Verificar solo lo de la rama
 
-status-frontend:
+status-frontend, solo los errores de las líneas que agregó o cambió la rama (incluido lo no
+commiteado), con el Node 14 del `.nvmrc`:
 
 ```bash
-git diff --name-only --diff-filter=ACMR origin/desa...HEAD | grep -E '\.(js|vue)$' \
-  | xargs -r node_modules/.bin/eslint
+node ~/.claude/skills/finish-development/lib/lint-changed-lines.mjs --repo <status-frontend> --base origin/desa
 ```
+
+Sale con 1 si queda un error en una línea de la rama. No se compara el total del archivo contra desa:
+bajarlo no prueba que las líneas nuevas estén limpias (comentario del MR del 12029, 2026-12-10).
 
 status (monolito): con una copia de `.eslintrc.js` sin `prettier` en el `extends`, guardada fuera del
 repo:
