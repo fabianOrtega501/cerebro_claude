@@ -23,8 +23,10 @@ import { MAPPINGS as respelServiceProvision } from "./modules/respel/service-pro
 import { MAPPINGS as appUpdate } from "./modules/app-update/mappings.mjs";
 import { MAPPINGS as respelProspects } from "./modules/respel/prospectos/mappings.mjs";
 import { MAPPINGS as routeCompliance } from "./modules/supervision/route-compliance/mappings.mjs";
+import { MAPPINGS as maintenanceWorkOrders } from "./modules/maintenance/work-orders/mappings.mjs";
 
 const MAPPINGS_BY_MODULE = {
+	...maintenanceWorkOrders,
 	...censo,
 	...settings,
 	...respelServiceProvision,

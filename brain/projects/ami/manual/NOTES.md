@@ -64,3 +64,8 @@ Lo aprendido en el set de pruebas del 11687 contra desa (2026-11-30):
 con las importaciones cambiadas a `lib/`. Sus README traen los comandos del plugin `manuals`
 (`node <runner> run <flujo>`); en el cerebro se corren con `node modules/<flujo>/capture.mjs` y se
 copian con `node copy-to-manual.mjs --modulo <vista>`.
+
+`maintenance/work-orders` (12060, 2026-12-10) no tiene `capture.mjs`: sus capturas salen del celular
+con `adb exec-out screencap -p` durante la prueba en pantalla. Para que queden como las publicadas
+(390 px de ancho, sin barras de Android) se recortan con Pillow —en esta máquina no hay ImageMagick—:
+`crop((0, 72, 1080, 1776))` y `resize((390, 615))` en un celular de 1080×1920.

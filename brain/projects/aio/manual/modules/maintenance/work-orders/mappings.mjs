@@ -34,6 +34,11 @@ export const MAPPINGS = {
 		"procesar-masivo-externa.png": "Mantenimiento/ordenDeTrabajo/OT_74.png",
 	},
 
+	"work-order-ami-execution": {
+		"actividad-ami.png": "Mantenimiento/ordenDeTrabajo/OT_77.png",
+		"fotos-actividad.png": "Mantenimiento/ordenDeTrabajo/OT_78.png",
+	},
+
 	/* Massive processing of an internal order (capture-external.mjs --solo-masivo): regenerates OT_36 with `--sobrescribir`. */
 	"work-order-massive-internal": {
 		"procesar-masivo.png": "Mantenimiento/ordenDeTrabajo/OT_36.png",
