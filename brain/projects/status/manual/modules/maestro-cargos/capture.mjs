@@ -107,7 +107,7 @@ const pulsarEnDialogo = (texto) =>
   );
 
 /**
- * Quita los avisos en pantalla, como el del SGH que no responde en local.
+ * Quita los avisos en pantalla, como el de exito de una accion anterior.
  *
  * @returns {Promise<void>}
  */

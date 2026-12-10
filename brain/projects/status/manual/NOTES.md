@@ -117,7 +117,7 @@ de Status que incluya la barra o la tarjeta del ingreso.
 correo). El `seed.sql` de `maestro-cargos` crea un cargo y tres usuarios ficticios (documentos
 `999000001..3`), y la busqueda del usuario usa un texto que solo coincide con uno de ellos: con
 «laura» la lista trajo cuatro personas reales. `capture.mjs` falla si la lista trae a alguien mas.
-El aviso del SGH (Gestion Humana no responde en local) se quita del DOM antes de capturar.
+Los avisos en pantalla se quitan del DOM antes de capturar. El maestro ya no consulta Gestion Humana.
 
 **Las imagenes del ingreso ya estaban publicadas** en
 `img/Status/ManualUsuarioBI/AccesoUsuarios/`, con los nombres `AccesoUsuarios_1..3`, y las lee
