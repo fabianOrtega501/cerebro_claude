@@ -357,7 +357,9 @@ para esta fase. Si el MR cambió algo después del cierre, se dice que el contro
 puede necesitar ajuste, y se propone el ajuste.
 
 1. **Set de pruebas** con `development:gen-test-set`. La lista de casos se entrega redactada, sin el paso previo
-   de aprobarla.
+   de aprobarla, con sus tres partes: el set, el set de datos y las fichas de ejecución. Primero confirma
+   que cada repo quedó desplegado; para buscar los datos, si el ambiente de pruebas no está activo, se le
+   pide a Fabian `/core:ambiente desa lectura` y se espera. Lo pidió Fabian el 2026-12-10, tras el 12027.
 2. **Comentarios para QA**: un texto para pegar en Mantis con todo lo que el desarrollo hizo distinto
    o adicional a la HU, y por qué. Se arma recorriendo la HU sección por sección contra el código y
    el `docs/` del cambio: lo que pedía y se hizo de otra forma (también por la revisión de pares), los

@@ -1,6 +1,6 @@
 {
   "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": ["aio@0.5.1", "core@0.4.0", "development@0.18.1", "manuals@0.5.0"],
+  "installed": ["aio@0.5.1", "core@0.5.0", "development@0.19.0", "manuals@0.6.0"],
   "kept": {
     "skills/practice-ticket": "Modo practica personal: registra en brain/learning. Decision del 2026-12-11.",
     "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
