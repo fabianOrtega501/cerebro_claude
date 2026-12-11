@@ -5,7 +5,7 @@ description: >-
   para guardar lo que se aprendio de el. Guarda el mapa TECNICO de un modulo —permisos, rutas y su
   controlador, servicios, consultas, modelos y tablas, y los archivos del front— para no releer el
   mismo codigo en cada ticket. NO guarda reglas de negocio: esas van al `docs/` del repo con
-  `update-tech-docs`. Sirve para cualquier proyecto con perfil de exploracion. Dispara con "ya
+  `development:update-tech-docs`. Sirve para cualquier proyecto con perfil de exploracion. Dispara con "ya
   exploramos este modulo?", "que sabemos de", "donde esta el endpoint de", "mapea el modulo".
 ---
 
@@ -16,7 +16,7 @@ arranque con el plano en la mano en vez de releer el codigo desde cero.
 
 **Que es y que no es.** Aqui va lo **tecnico**: que endpoint atiende cada accion, que permiso la
 exige, que servicio la resuelve, que tabla toca. El **porque** de una regla de negocio no va aqui
-—va al `docs/` del repo, y de eso se encarga `update-tech-docs`—. La frontera es la misma de
+—va al `docs/` del repo, y de eso se encarga `development:update-tech-docs`—. La frontera es la misma de
 siempre: esto responde *donde esta*, aquello responde *por que es asi*.
 
 **Tampoco es el manual de usuario**, que cuenta lo que el usuario ve y vive en otro repo.
@@ -34,8 +34,8 @@ y el submodulo: `settings-reports.md`, `operation-dispatches.md`. En un proyecto
 —AMI, Ruta+— sobra el prefijo `mobile-` que en AIO marca los modulos de la app: ya lo da la carpeta.
 
 **No hay archivo de configuracion.** Lo que hace falta ya esta escrito: `stack.json` da los repos,
-sus roles y sus contenedores; `docs/profile.json` da el vocabulario de modulos del backend. Si
-alguna vez hiciera falta algo mas, va en esos perfiles, no en uno nuevo.
+sus roles y sus contenedores; el campo `modules` del `.claude/tech-docs.json` del repo backend da
+el vocabulario de modulos. Si alguna vez hiciera falta algo mas, va en esos perfiles, no en uno nuevo.
 
 ## Al empezar un ticket
 

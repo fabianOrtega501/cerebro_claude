@@ -13,7 +13,7 @@
 | **Bloqueante** | El programa | `development:i18n-order-guard` **deniega** la edicion de un locale que rompe la regla, antes de que se escriba |
 | **Encadenado** | Claude, leyendo el `SKILL.md` | `start-development` termina y dice "sigue con `fullstack-ticket`" |
 | **Delegado** | Claude, dentro de una skill | Los pasos mecanicos se van a un subagente en Sonnet |
-| **Manual** | Tu | `/gen-changes-controls` solo corre si lo pides |
+| **Manual** | Tu | `/development:gen-changes-controls` solo corre si lo pides |
 
 Un encadenamiento **no es automatico**: se propone y tu puedes decir que no. La unica pieza que
 actua sin preguntar es el hook, y ninguno escribe nada por su cuenta: tres avisan, y
@@ -28,7 +28,7 @@ devuelve para que se haga bien—.
 flowchart TD
     U(["Tu"]) -->|"/start-development"| SD["<b>start-development</b><br/>proyecto, ramas al dia,<br/>crear rama, enunciado"]
     U -->|"/fullstack-ticket aio"| FT
-    U -->|"/gen-changes-controls"| GC["<b>gen-changes-controls</b><br/>texto del control de cambios"]
+    U -->|"/development:gen-changes-controls"| GC["<b>development:gen-changes-controls</b><br/>texto del control de cambios"]
 
     SD -.->|"delega pasos 2 y 3"| BS["<b>branch-starter</b><br/><i>subagente · Sonnet</i>"]
     BS -.->|"rama creada"| SD
@@ -157,7 +157,7 @@ flowchart TD
    │   docs/ del back     manual web       ▼               │
    │                                  absorbe al cerebro   │
    │                                                       │
-   └── /gen-changes-controls  (suelta, cuando la pidas) ───┘
+   └── /development:gen-changes-controls  (cuando la pidas)┘
 ```
 
 ---
@@ -198,9 +198,9 @@ Lo que **no** hace: no commitea, no empuja, no resuelve divergencias, no borra r
 | El codigo ya funciona y toca subirlo | `finish-development` | La pides tu. Es la pareja de `start-development` |
 | Antes del commit de cierre | `peer-review` (modo propio) | Siempre, desde la Fase 1b de `finish-development` |
 | Hay que revisar el desarrollo de un companero | `peer-review` | La pides tu, con el numero del ticket |
-| Hay que entregar el control de cambios | `gen-changes-controls` | Solo manual |
+| Hay que entregar el control de cambios | `development:gen-changes-controls` | Solo manual |
 | Hay que entregar el set de pruebas | `gen-test-set` | Solo manual. Lee la cola de `brain/testing/pending.md` |
-| Se cierra el sprint | `gen-sprint-summary` | Solo manual |
+| Se cierra el sprint | `development:gen-sprint-summary` | Solo manual |
 
 ---
 

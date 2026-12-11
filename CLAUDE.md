@@ -72,7 +72,7 @@ proponer un agente nuevo.
 ## La HU se lee de la fuente
 
 Solo cuenta la HU bajada con `development:ticket-context`. Al revisar un ajuste y antes de
-`gen-test-set` o `gen-changes-controls`: `tickets.py check <clave>` y se lee el `hu.md`, no lo que
+`development:gen-test-set` o `development:gen-changes-controls`: `tickets.py check <clave>` y se lee el `hu.md`, no lo que
 quedo en la conversacion. Nunca un PDF de `~/Descargas` o `~/Documentos` por tener un nombre parecido.
 
 ## Credenciales de pruebas

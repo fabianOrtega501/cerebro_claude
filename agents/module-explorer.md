@@ -44,7 +44,8 @@ leiste. Si algo solo se puede saber ejecutando una escritura, **no lo ejecutas**
    remapeas lo que ya esta. Si esta `importado, sin verificar`, tu trabajo es justamente
    contrastarlo contra el codigo y corregir lo que cambio.
 2. **Ubica el modulo en los dos repos.** Los repos, sus roles y sus contenedores salen del
-   `stack.json` del proyecto; el vocabulario de modulos del backend, de su `docs/profile.json`.
+   `stack.json` del proyecto; el vocabulario de modulos del backend, del campo `modules` de su
+   `.claude/tech-docs.json`.
    - Front: la vista, su servicio —de ahi salen los endpoints y la forma del payload— y el estado
      compartido.
    - Back: el archivo de rutas, el controlador, los servicios, las consultas, las validaciones y

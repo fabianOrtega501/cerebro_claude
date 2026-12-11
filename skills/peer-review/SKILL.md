@@ -334,7 +334,7 @@ confirmar una sospecha concreta.
     la base del otro lado, se dice **en el chat**: el orden de despliegue es del usuario.
   - Lo que se vea mal en el otro repo va **solo en el chat**.
 - **El contrato**: el `contract` del `stack.json` (en AIO, `docs/contrato-backend.md`) y su verificador
-  (`node ~/.claude/brain/projects/aio/stack/check-contract.mjs`), sobre los recursos del cambio.
+  (en AIO, la skill `aio:check-contract`), sobre los recursos del cambio.
 - Se lee el diff completo de cada archivo no generado; de los generados basta ver que correspondan.
 - Se ubica el flujo afectado: de dónde se llama lo que cambió y qué más lo usa.
 
@@ -350,7 +350,7 @@ En este orden. Cada comentario cita **de dónde sale la regla**; sin respaldo, e
    - máximo 3 parámetros:
      `node ~/.claude/skills/peer-review/lib/max-params.mjs --base origin/<base> <archivos>`. Sale con `1`
      si hay hallazgos; un mismo problema en varias funciones es **un** hallazgo.
-   - en aio-backend, los FormRequest de la rama con `local-check-form-requests`.
+   - en aio-backend, los FormRequest de la rama con `aio:check-form-requests`.
    - El nombre de un ayudante o una función se verifica en el archivo antes de citarlo: cambia entre ramas.
 3. **Solo en el modo propio**, las reglas del usuario (paso 4 del modo propio).
 4. **Calidad**: `sonar-check` sobre los archivos de la rama, con la base como base, **en modo de solo

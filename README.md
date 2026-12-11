@@ -21,9 +21,9 @@ cerebro solo enlaza, no copia.
 | Cerrar el desarrollo y subirlo | `/finish-development` |
 | Documentar una regla de negocio del back | `/development:update-tech-docs` |
 | Actualizar el manual de usuario | `/update-manual` |
-| Redactar un control de cambios | `/gen-changes-controls` |
+| Redactar un control de cambios | `/development:gen-changes-controls` |
 | Armar el set de pruebas | `/development:gen-test-set` |
-| Armar la diapositiva del sprint | `/gen-sprint-summary` |
+| Armar la diapositiva del sprint | `/development:gen-sprint-summary` |
 | Entender un modulo antes de tocarlo | `/explore-module` |
 | Guardar algo que no quiero repetir | `/manage-memory` |
 | Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/peer-review <ticket>` |
@@ -69,16 +69,14 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
-| `gen-changes-controls` | Texto del control de cambios de un desarrollo ya hecho | — |
 | `peer-review` | Revision de pares: manual con el numero de ticket (Mantis o GLPI), sobre las ramas del companero, con informe para el; y modo propio, que `finish-development` corre siempre antes del commit de cierre. En GitLab solo lee | `brain/peer-reviews/` (fuera de git) |
 | `sonar-check` | Alertas de SonarQube for IDE de los archivos de la rama, desde el editor conectado: corrige las de las lineas de la rama y reporta las heredadas. `peer-review` la corre en solo reporte. Absorbida de `development:sonar-check` | — |
-| `gen-sprint-summary` | La diapositiva del sprint: texto y PNG, desde las ramas de los ultimos dias | — |
 | `exploration-memory` | El mapa tecnico de un modulo, para no releer el mismo codigo cada ticket | `<proy>/exploration/` |
 | `explore-module` | Decide si vale la pena mapear un modulo y coordina al explorador | `<proy>/exploration/` |
 | `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
 | `sync-brain` | Contrastar el `.claude/` de un repo, o los plugins de main-brain (rama de `projects.json`), contra el cerebro y decidir que absorber; cierra con Doctor | `brain/upstream/` |
 | `contribute-main-brain` | Llevar un aporte del cerebro a main-brain: rama desde `origin/qa`, limpieza de lo personal, version, validacion, commit y push con permiso, y el texto del MR | `brain/main-brain.json` |
-| `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos y ambientes. No corrige nada | — |
+| `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos, ambientes, duplicados con main-brain, peso del contexto y, a pedido, consumo de tokens. No corrige nada | — |
 | `diagnose-machine` | Diagnostico del computador: rendimiento, actualizaciones, bateria, disco y espacio; compara con la medicion anterior. Solo lee | `brain/machine/history/` |
 
 `start-development` y `finish-development` son pareja: abren y cierran el mismo desarrollo. Las

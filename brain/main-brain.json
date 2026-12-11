@@ -1,6 +1,13 @@
 {
-  "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": [],
+  "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
+  "installed": ["aio@0.5.1", "core@0.4.0", "development@0.18.1", "manuals@0.5.0"],
+  "kept": {
+    "skills/practice-ticket": "Modo practica personal: registra en brain/learning. Decision del 2026-12-11.",
+    "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
+    "brain/lib/credentials.mjs": "credentialsFor() de los scripts propios.",
+    "brain/lib/environments.mjs": "Guarda de ambientes de los conectores propios (assertEnvironment, dbConnection).",
+    "brain/lib/i18n-tail.mjs": "La regla del CLAUDE.md la corre despues de cada merge; el del plugin vive en una ruta con version."
+  },
   "equivalents": {
     "core:ping": [],
     "development:gen-test-set": [
@@ -103,6 +110,6 @@
     { "branch": "feature/fabian-sonar-check-notice-clear", "commit": "e51a769", "plugin": "development", "version": "0.16.2", "piece": "hooks/sonar-check-notice.mjs (correccion del plugin: modo --clear tras sonar-check o analyze.mjs, rutas relativas despues de cd)", "status": "merged" },
     { "branch": "feature/fabian-orden-cierre-develop-ticket", "commit": "7df3c50", "plugin": "development", "version": "0.17.0", "piece": "skills/finish-development (orden del cierre: revision antes de verificar, Sonar obligatorio, documentacion y resumen del cierre antes del commit)", "status": "merged", "note": "Conflicto de version con fabian-sonar-check-notice-clear resuelto en 3840ceb (merge de origin/qa)" },
     { "branch": "feature/fabian-develop-ticket-hu-guiado", "commit": "d2230ee", "plugin": "development", "version": "0.18.0", "piece": "skills/start-development (explicacion de la HU), skills/practice-ticket (metodo del modo guiado), skills/prueba-integral (camino -> vista -> condicion), CLAUDE.md (informe de lo probado)", "status": "merged" },
-    { "branch": "feature/fabian-cambios-generales", "commit": "727d942", "plugin": "development", "version": "0.18.1", "piece": "correccion directa del plugin: gen-test-set (Caso Prueba # N con espacio; modulo antes del grupo del menu en Funcionalidad a Probar); la skill propia ya se retiro", "status": "pending" }
+    { "branch": "feature/fabian-cambios-generales", "commit": "727d942", "plugin": "development", "version": "0.18.1", "piece": "correccion directa del plugin: gen-test-set (Caso Prueba # N con espacio; modulo antes del grupo del menu en Funcionalidad a Probar); la skill propia ya se retiro", "status": "merged" }
   ]
 }

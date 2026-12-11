@@ -5,7 +5,7 @@ description: >-
   que nunca se trabajo, un modulo cuyo mapa esta importado sin verificar, o cuando se pide
   explicitamente "explora el modulo X". Coordina el mapeo: consulta la memoria, lanza el subagente
   `module-explorer` si de verdad hace falta, y consolida el indice. No documenta reglas de negocio
-  —eso es `update-tech-docs`— ni actualiza el manual. Sirve para cualquier proyecto con carpeta de
+  —eso es `development:update-tech-docs`— ni actualiza el manual. Sirve para cualquier proyecto con carpeta de
   exploracion. Dispara con "explora el modulo", "mapea el modulo", "entiende como funciona X".
 ---
 
@@ -67,7 +67,7 @@ back por separado en un modulo grande— se lanzan desde aqui, en orden.
 
 ## Lo que esta skill NO hace
 
-- **No documenta reglas de negocio.** El *porque* va al `docs/` del repo con `update-tech-docs`.
+- **No documenta reglas de negocio.** El *porque* va al `docs/` del repo con `development:update-tech-docs`.
   Si al mapear aparece una regla que no esta documentada, se dice y se ofrece; no se escribe aqui.
 - **No actualiza el manual de usuario.** Eso es `update-manual`.
 - **No escribe datos ni toca el codigo.** El explorador es de solo lectura, y esa restriccion no
