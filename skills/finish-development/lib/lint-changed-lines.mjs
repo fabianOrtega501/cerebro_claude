@@ -5,12 +5,16 @@
  */
 
 import { execFileSync, execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { analyze } from "../../sonar-check/lib/changed-lines.mjs";
 
 const ESCAPED_QUOTE = String.raw`'\''`;
+
+const FIRST_MODERN_ESLINT = 7;
+
+const UNREADABLE_SYNTAX = /\?\.(?!\d)|\?\?/;
 
 /**
  * Salida de git en el repo, o cadena vacía si falla.
@@ -44,7 +48,24 @@ function branchFiles(repo, base, extensions) {
 }
 
 /**
- * Corre el ESLint del repo en formato JSON, con la versión de Node de su `.nvmrc` si la tiene.
+ * El `--rulesdir <carpeta>` del script `lint` del `package.json`, con las reglas internas del repo; vacío si no lo trae.
+ * @param {string} repo - Ruta del repo
+ * @returns {string} El parámetro listo para la línea de comandos, o cadena vacía
+ */
+function rulesDirOption(repo) {
+	try {
+		const script = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).scripts?.lint ?? "";
+		const dir = /--rulesdir[=\s]+(\S+)/.exec(script)?.[1];
+
+		return dir ? `--rulesdir '${dir.replaceAll("'", ESCAPED_QUOTE)}' ` : "";
+	}
+	catch {
+		return "";
+	}
+}
+
+/**
+ * Corre el ESLint del repo en formato JSON, con la versión de Node de su `.nvmrc` y las reglas internas de su script `lint`.
  * @param {string} repo
  * @param {string[]} files
  * @returns {Array<{filePath: string, messages: object[]}>}
@@ -54,7 +75,7 @@ function runEslint(repo, files) {
 	const nvm = join(process.env.NVM_DIR ?? join(homedir(), ".nvm"), "nvm.sh");
 	const useNvm = existsSync(join(repo, ".nvmrc")) && existsSync(nvm);
 	const prefix = useNvm ? `. "${nvm}"; nvm use >/dev/null 2>&1; ` : "";
-	const command = `${prefix}node_modules/.bin/eslint --no-fix -f json ${quoted}`;
+	const command = `${prefix}node_modules/.bin/eslint --no-fix ${rulesDirOption(repo)}-f json ${quoted}`;
 	let output;
 
 	try {
@@ -89,6 +110,44 @@ function errorsOnBranchLines(results, base) {
 	return errors;
 }
 
+/**
+ * Versión mayor del ESLint instalado en el repo, o 0 si no se puede leer.
+ * @param {string} repo
+ * @returns {number}
+ */
+function eslintMajor(repo) {
+	try {
+		return Number(JSON.parse(readFileSync(join(repo, "node_modules/eslint/package.json"), "utf8")).version.split(".")[0]);
+	}
+	catch {
+		return 0;
+	}
+}
+
+/**
+ * Usos de `?.` y `??` en las líneas de la rama; un ESLint anterior al 7 no los lee y deja el archivo sin revisar.
+ * @param {string} repo
+ * @param {string[]} files Rutas relativas al repo.
+ * @param {string} base
+ * @returns {Array<{file: string, line: number, rule: string, message: string}>}
+ */
+function unreadableSyntax(repo, files, base) {
+	const errors = [];
+
+	for (const file of files) {
+		const path = join(repo, file);
+		const { ranges } = analyze(path, base);
+
+		readFileSync(path, "utf8").split("\n").forEach((text, index) => {
+			const line = index + 1;
+			const own = ranges === "all" || (Array.isArray(ranges) && ranges.some(([start, end]) => line >= start && line <= end));
+			if (own && UNREADABLE_SYNTAX.test(text)) errors.push({ file: path, line, rule: "eslint-legacy-syntax", message: "?. o ?? : el ESLint del repo no los lee y deja el archivo sin revisar." });
+		});
+	}
+
+	return errors;
+}
+
 /** Lee los argumentos, revisa la rama e imprime el resultado en JSON. */
 function main() {
 	const args = process.argv.slice(2);
@@ -108,7 +167,8 @@ function main() {
 	}
 
 	const files = branchFiles(repo, base, extensions);
-	const errors = files.length ? errorsOnBranchLines(runEslint(repo, files), base) : [];
+	const legacy = eslintMajor(repo) < FIRST_MODERN_ESLINT ? unreadableSyntax(repo, files, base) : [];
+	const errors = files.length ? [...errorsOnBranchLines(runEslint(repo, files), base), ...legacy] : [];
 	const relative = errors.map((error) => ({ ...error, file: error.file.replace(`${repo}/`, "") }));
 
 	console.log(JSON.stringify({ repo, base, files: files.length, errors: relative, ok: relative.length === 0 }, null, 2));

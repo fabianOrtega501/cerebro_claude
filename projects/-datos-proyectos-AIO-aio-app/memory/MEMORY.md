@@ -19,3 +19,4 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [conflictos-los-resuelve-el-usuario](conflictos-los-resuelve-el-usuario.md) — Los conflictos del merge con la rama origen los resuelve el usuario; hay que parar y esperar su orden para seguir
 - [env-testing-skip-worktree](env-testing-skip-worktree.md) — .env.testing está marcado con skip-worktree en este clon; sus cambios locales no entran a commits
 - [navegador-para-cdp-es-brave](navegador-para-cdp-es-brave.md) — Manejar el navegador por CDP en esta maquina exige CHROME_PATH=/snap/bin/brave; no hay Chrome ni Chromium instalados
+- [ajustes-pendientes](ajustes-pendientes.md) — Ajustes sin rama propia (flujos del manual que cierran con kill) que se agregan en el próximo desarrollo del repo
