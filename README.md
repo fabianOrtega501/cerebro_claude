@@ -70,7 +70,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
 | `peer-review` | Revision de pares: manual con el numero de ticket (Mantis o GLPI), sobre las ramas del companero, con informe para el; y modo propio, que `finish-development` corre siempre antes del commit de cierre. En GitLab solo lee | `brain/peer-reviews/` (fuera de git) |
-| `sonar-check` | Alertas de SonarQube for IDE de los archivos de la rama, desde el editor conectado: corrige las de las lineas de la rama y reporta las heredadas. `peer-review` la corre en solo reporte. Absorbida de `development:sonar-check` | — |
 | `exploration-memory` | El mapa tecnico de un modulo, para no releer el mismo codigo cada ticket | `<proy>/exploration/` |
 | `explore-module` | Decide si vale la pena mapear un modulo y coordina al explorador | `<proy>/exploration/` |
 | `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
@@ -115,7 +114,6 @@ transcript: el transcript se escribe de forma asincrona y puede no tener todavia
 | `branch-starter` | Sonnet | La parte mecanica del arranque: actualizar ramas y crear la rama |
 | `build-runner` | Sonnet | Builds, tests, migraciones y seeders: devuelve solo el veredicto, no el listado |
 | `module-explorer` | Sonnet | Mapea un modulo leyendo los dos repos, en solo lectura. Devuelve el veredicto; el mapa queda en el archivo |
-| `ticket-reader` | Sonnet | Baja el ticket y su HU con `brain/lib/tickets/`, lee el `.md` y devuelve un resumen de ~30 lineas |
 
 Una skill **no puede** cambiar el modelo de la sesion; solo `/model` lo hace. Un subagente si corre
 en el modelo que se le indique, y de ahi sale el reparto: lo mecanico en Sonnet, el analisis en la
@@ -259,7 +257,7 @@ El archivo va por bloques:
 | Usuarios de prueba | `<PROYECTO>_TEST_EMAIL` / `_PASSWORD`, mas datos de empresas de prueba | `credentialsFor()`, flujos del manual |
 | Servidores de base | `DB_<SERVIDOR>_HOST` / `_PORT` / `_USERNAME` / `_PASSWORD` (`DESA`, `PROD`) | guarda de ambientes, `dbConnection()` |
 | Nombres de base | `DB_<PROYECTO>_<AMB>`: `DB_STATUS_QA`, `DB_EPSILON_PRE`, `DB_AIO_PROD` | guarda de ambientes, `dbConnection()` |
-| Tickets | `MANTIS_URL`, `MANTIS_API_TOKEN` (Mantis > My Account > API Tokens), `GLPI_URL`, `GLPI_USER`, `GLPI_PASSWORD` | `brain/lib/tickets/` |
+| Tickets | `MANTIS_URL`, `MANTIS_API_TOKEN` (Mantis > My Account > API Tokens), `GLPI_URL`, `GLPI_USER`, `GLPI_PASSWORD` | Ya no se leen de aquí: `development:ticket-context` las toma de `~/.claude/main-brain/secrets.env` |
 
 Host, puerto y usuario se escriben **una vez por servidor**, no por proyecto: el servidor DESA
 aloja las bases de desa, qa y pre. Que ambientes aloja cada servidor lo declara `"servers"` en

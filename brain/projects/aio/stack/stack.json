@@ -2,7 +2,7 @@
   "label": "AIO — ERP de flotas y aseo",
   "ticketPrefix": "<numero>: SOFTWARE - AIO:",
   "contract": "docs/contrato-backend.md",
-  "verifier": "check-contract.mjs",
+  "verifier": "aio:check-contract",
   "protectedBranches": ["desa", "qa", "prod"],
   "repos": [
     {

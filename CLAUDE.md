@@ -139,7 +139,7 @@ no este cargada:
 ## Alertas de Sonar
 
 Una alerta de Sonar sobre una linea escrita en esa edicion se corrige en el momento; las de lineas no
-tocadas se anotan para el reporte. Al cerrar, `finish-development` corre `sonar-check`.
+tocadas se anotan para el reporte. Al cerrar, `finish-development` corre `development:sonar-check`.
 
 ## Antes de finish-development
 

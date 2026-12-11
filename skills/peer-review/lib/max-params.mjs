@@ -6,7 +6,7 @@
 
 import { readFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
-import { analyze } from "../../sonar-check/lib/changed-lines.mjs";
+import { analyze } from "../../../brain/lib/changed-lines.mjs";
 
 /** Los constructores no cuentan: reciben las dependencias inyectadas. */
 const CONSTRUCTORS = new Set(["__construct", "constructor"]);

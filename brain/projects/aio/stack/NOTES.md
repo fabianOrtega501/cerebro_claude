@@ -75,21 +75,10 @@ Para los dos casos:
 
 ## El verificador
 
-```bash
-node ~/.claude/brain/projects/aio/stack/check-contract.mjs --resource <recurso>
-```
-
-Corre desde cualquier sitio: las rutas de los dos repos salen de `stack.json`. Sale `0` si cada
-llamada del front tiene ruta en el back y cada subject tiene permiso.
-
-| Señal | Qué significa |
-|---|---|
-| `✗ llamada sin ruta` | El front llama un endpoint que no existe → 404 |
-| `✗ subject sin permiso` | Falta la fila en `menus` → 403 o pantalla vacía |
-| `⚠ permiso sin fila en menus` | El endpoint no lo alcanza nadie. **Puede ser tu base local sin sembrar**: contrastar antes de actuar |
-| `ℹ llamada dinámica` | URL construida en runtime, no verificable estáticamente: revisar a mano |
-
-Es estático y **no sustituye probar contra el backend corriendo**.
+La skill `aio:check-contract` del plugin `aio`, sobre los recursos del ticket: comprueba que cada
+llamada del front tenga ruta en el back y cada subject su permiso. Un permiso sin fila en `menus`
+puede ser la base local sin sembrar: contrastar antes de actuar. Es estático y **no sustituye
+probar contra el backend corriendo**.
 
 ## Cierre
 

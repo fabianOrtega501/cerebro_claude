@@ -18,13 +18,13 @@ finish-development»), el cierre corre entero y en este orden, **sin pedir confi
 
 1. Revisión de sobreingeniería (Fase 1).
 2. Revisión de pares propia (Fase 1b).
-2b. Alertas de SonarQube, `sonar-check` en modo corrección (Fase 1c).
+2b. Alertas de SonarQube, `development:sonar-check` en modo corrección (Fase 1c).
 3. Verificación: build, lint, pruebas y prueba integral (Fases 2 y 2b).
 4. Documentación técnica, `development:update-tech-docs` (Fase 7a).
 5. Actualización de manuales, `update-manual` (Fase 7a).
 6. Commit, integrar la base, verificar de nuevo y push de todos los repos a la vez (Fases 3 a 6 y 8).
    **Es el único paso que se detiene**: el commit y el push los aprueba Fabian, siempre.
-7. Control de cambios con `gen-changes-controls`, contra lo que se subió (Fase 8b). Sin él no se
+7. Control de cambios con `development:gen-changes-controls`, contra lo que se subió (Fase 8b). Sin él no se
    puede pasar el ticket a desa. Lo pidió Fabian el 2026-11-25.
 
 El cierre termina con el control de cambios, un **resumen del cierre** y una línea: «Set de pruebas y
@@ -120,7 +120,7 @@ los que el usuario elija. No se pasa a la Fase 2 sin haberla corrido.
 
 ## Fase 1b — Revisión de pares propia
 
-Después de `review-overengineering`, **correr siempre** la skill `peer-review` en su **modo propio**
+Después de `development:review-overengineering`, **correr siempre** la skill `peer-review` en su **modo propio**
 sobre cada repo del ticket: la rama actual con lo que está sin commit, contra las reglas del repo, las
 del equipo y las del usuario, incluida la lista de la memoria del proyecto (en AIO,
 `revision-de-pares-propia`) punto por punto. Se le muestran a Fabian los hallazgos por nivel; **lo que
@@ -135,13 +135,13 @@ ajenos sin que se notara.
 
 ## Fase 1c — Alertas de SonarQube
 
-Después de la revisión de pares, **correr siempre** la skill `sonar-check` en **modo corrección** sobre
+Después de la revisión de pares, **correr siempre** la skill `development:sonar-check` en **modo corrección** sobre
 los archivos de código de la rama, en cada repo del ticket, con la base del proyecto como base. Las
 alertas en líneas que agregó o cambió la rama se corrigen; las heredadas se reportan sin tocarlas. **No se
 pasa a la Fase 2 mientras quede una alerta nueva**, salvo un falso positivo que Fabian acepte de forma
 explícita. Si el editor no está conectado, se dice y Sonar queda pendiente antes del commit.
 
-Lo pidió Fabian el 2026-11-25: `sonar-check` solo corría en la revisión de pares, en modo reporte, y las
+Lo pidió Fabian el 2026-11-25: `development:sonar-check` solo corría en la revisión de pares, en modo reporte, y las
 alertas de la rama llegaban al MR.
 
 ## Fase 2 — Verificar
@@ -339,7 +339,7 @@ del push dice «Título y descripción del MR: entregados».
 ## Fase 8b — Control de cambios
 
 Después del push, sin preguntar: `tickets.py check <clave>` y el **control de cambios** con
-`gen-changes-controls`, uno solo para todos los repos del ticket y contra lo que se subió. Los niveles
+`development:gen-changes-controls`, uno solo para todos los repos del ticket y contra lo que se subió. Los niveles
 de riesgo e impacto los decide Claude con su justificación; no se espera confirmación. Va al cierre y no
 a la Fase 9 porque sin él no se puede pasar el ticket a desa. Lo pidió Fabian el 2026-11-25.
 

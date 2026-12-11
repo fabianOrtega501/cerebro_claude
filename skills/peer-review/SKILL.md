@@ -17,7 +17,7 @@ El objetivo es que el merge request quede acorde al estándar del proyecto y que
 entienda **por qué** se pide cada cambio. Es una revisión, no una reescritura.
 
 Viene de `development:peer-review` (main-brain). Se adaptó así: token en `secrets.env`, HU con
-`ticket-context`, repos y contrato desde `brain/projects.json` y `stack.json`, lint contra la base sin
+`development:ticket-context`, repos y contrato desde `brain/projects.json` y `stack.json`, lint contra la base sin
 copiar archivos al repo, informes fuera de git, y el modo propio para el cierre. **Las reglas del
 equipo (`references/team-rules.md`) se copian tal cual**, para compararlas cuando main-brain las cambie.
 
@@ -47,7 +47,7 @@ git**: son sobre el código de otros y no viajan al respaldo de GitHub.
 
 ### M1. La HU
 
-Con `ticket-context`: el subagente `ticket-reader` con `fetch <mantis>` o `fetch --glpi <código>`. Con
+Con `development:ticket-context`: el subagente `development:ticket-reader` con `fetch <mantis>` o `fetch --glpi <código>`. Con
 un código de GLPI, si el caso trae número de Mantis, se usan los dos para buscar ramas. La HU define si
 el cambio está **completo**; sin ella solo se revisa la forma, y se dice en el informe.
 
@@ -188,7 +188,7 @@ Los comentarios se publican en GitLab, así que cada uno dice dónde se pega:
 - La línea es la del archivo en la rama revisada (`git show origin/<rama>:<archivo> | grep -n`); si el MR
   ya se mezcló, la del commit del merge.
 - **GitLab solo deja comentar las líneas que están en el diff del MR.** Se comprueba con
-  `node ~/.claude/skills/sonar-check/lib/changed-lines.mjs --base origin/<base> <archivos>`; de un bloque,
+  `node ~/.claude/brain/lib/changed-lines.mjs --base origin/<base> <archivos>`; de un bloque,
   se cita su primera línea. Si la línea no cambió en el MR,
   el comentario pasa a tipo **Archivo** y la línea se menciona en el texto. Si el archivo ni siquiera está
   en el MR (una documentación que faltó actualizar, un archivo que no se tocó), pasa a **General** y el
@@ -293,7 +293,7 @@ Si apareció una regla que el usuario confirma y que debería aplicar a todos, s
 
 ## Modo propio: antes del commit de cierre
 
-Lo corre `finish-development` en su Fase 1b, **siempre**, después de `review-overengineering`.
+Lo corre `finish-development` en su Fase 1b, **siempre**, después de `development:review-overengineering`.
 
 1. **Sin cambiar de rama ni hacer stash.** Por cada repo del ticket:
 
@@ -305,7 +305,7 @@ Lo corre `finish-development` en su Fase 1b, **siempre**, después de `review-ov
    que se va a commitear.
 2. **Si el MR ya existe** (un ajuste después de una devolución), `gitlab-mr.mjs` también: la revisión se
    cruza con la lista del MR.
-3. **La HU** ya la tiene el desarrollo: se usa la de `ticket-context` (`tickets.py check` antes, por si
+3. **La HU** ya la tiene el desarrollo: se usa la de `development:ticket-context` (`tickets.py check` antes, por si
    cambió).
 4. **Se revisa** con la sección común y, además, con **las reglas del usuario**, porque el código es suyo:
    `~/.claude/CLAUDE.md` (docblocks, comentarios, claves i18n al final, nombres de 5 palabras, solo
@@ -353,7 +353,7 @@ En este orden. Cada comentario cita **de dónde sale la regla**; sin respaldo, e
    - en aio-backend, los FormRequest de la rama con `aio:check-form-requests`.
    - El nombre de un ayudante o una función se verifica en el archivo antes de citarlo: cambia entre ramas.
 3. **Solo en el modo propio**, las reglas del usuario (paso 4 del modo propio).
-4. **Calidad**: `sonar-check` sobre los archivos de la rama, con la base como base, **en modo de solo
+4. **Calidad**: `development:sonar-check` sobre los archivos de la rama, con la base como base, **en modo de solo
    reporte**: las alertas de las líneas de la rama son hallazgos; las heredadas, solo si el cambio las
    empeoró (`git blame -L` para saberlo). Si el editor no está conectado o no tiene SonarQube for IDE, se
    omite y se dice; nunca se dan los archivos por limpios.
@@ -379,7 +379,7 @@ En este orden. Cada comentario cita **de dónde sale la regla**; sin respaldo, e
    entrada, SQL con parámetros, datos personales en respuestas o logs, consultas por fila, paginación y
    secretos en el código.
 9. **Lo que sobra, solo en el modo manual** (en el propio ya corrió antes `finish-development`): se aplica
-   el criterio de `review-overengineering` al diff de la rama. Cada hallazgo es **Mejora sugerida**; si
+   el criterio de `development:review-overengineering` al diff de la rama. Cada hallazgo es **Mejora sugerida**; si
    además incumple una regla escrita (el `CLAUDE.md`, las reglas del equipo), es **Debe corregirse** y se
    cita la fuente. Un símbolo que el cambio dejó huérfano es **Debe corregirse**.
 10. **Lo que suele devolver QA**, mirado con los ojos de quien prueba:

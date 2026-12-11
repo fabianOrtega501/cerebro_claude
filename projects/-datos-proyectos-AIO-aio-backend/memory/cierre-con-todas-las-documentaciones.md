@@ -22,7 +22,7 @@ este orden, sin pedir confirmación entre pasos:
 
 **Set de pruebas y comentarios para QA** se generan y entregan, sin preguntar y en ese orden, cuando
 Fabian avisa «Ticket en desa» (Fase 9 de `finish-development`), aunque sea en otra sesión. El pendiente
-queda en `~/.claude/cache/tickets/<clave>/pendiente-desa.md`.
+queda en `~/.claude/main-brain/tickets/<clave>/pendiente-desa.md`.
 
 El commit del cerebro va aparte, una sola vez al terminar todo el desarrollo.
 

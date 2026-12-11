@@ -179,7 +179,9 @@ if (stack.contract) {
 	console.log(`Contrato: ${stack.contract} (${copies.length} copia(s): ${copies.map(r => r.role).join(", ") || "ninguna"})`);
 }
 
-if (stack.verifier)
+if (stack.verifier?.includes(":"))
+	console.log(`Verificador: la skill ${stack.verifier}`);
+else if (stack.verifier)
 	console.log(`Verificador: ${existsSync(join(stackDir, stack.verifier)) ? join(stackDir, stack.verifier) : `FALTA (${stack.verifier})`}`);
 
 const containers = Object.keys(stack.containers ?? {});

@@ -255,7 +255,7 @@ la HU y **se espera a que el usuario confirme que la entendió**. Si algo no cua
 explicación; el plan no se arma sobre una HU mal entendida. Lo pidió Fabian el 2026-11-04: un plan
 presentado antes de entender el requerimiento obliga a revisar las dos cosas a la vez.
 
-Va en dos formatos, en `~/.claude/cache/tickets/<clave>/`, junto al `hu.md` (fuera del respaldo
+Va en dos formatos, en `~/.claude/main-brain/tickets/<clave>/`, junto al `hu.md` (fuera del respaldo
 de GitHub, porque sale de un documento del cliente):
 
 | Archivo | Para qué |

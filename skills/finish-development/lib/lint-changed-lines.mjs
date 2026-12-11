@@ -8,7 +8,7 @@ import { execFileSync, execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { analyze } from "../../sonar-check/lib/changed-lines.mjs";
+import { analyze } from "../../../brain/lib/changed-lines.mjs";
 
 const ESCAPED_QUOTE = String.raw`'\''`;
 

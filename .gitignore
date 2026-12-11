@@ -85,5 +85,5 @@
 # respaldo de GitHub. Los escribe la skill peer-review.
 /brain/peer-reviews/
 
-# Bytecode de Python de los conectores de brain/lib/tickets: se regenera solo.
+# Bytecode de Python: se regenera solo.
 __pycache__/
