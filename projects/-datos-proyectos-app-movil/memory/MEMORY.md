@@ -9,3 +9,4 @@
 ## Propias
 
 - [Regenerar android/ siempre](regenerar-android-siempre.md) — Antes de compilar el APK, borrar `android/` y regenerarla con `scripts/build-apk.sh`, sin preguntar
+- [Revisión de pares propia](revision-de-pares-propia.md) — Lista de lo que devolvió un MR de AMI (734: datos por usuario, promesas, ModalComponent, PascalCase…) para revisar antes del commit

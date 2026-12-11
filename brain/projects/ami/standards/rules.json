@@ -88,6 +88,54 @@
       "message": "Lo compartido no depende de un modulo de negocio: si varios modulos usan la pieza, va en la carpeta comun (services/app/hardware, services/app/modules/common, composables/standard) y el modulo la importa de alli.",
       "source": "team-rules.md, punto 5; revision de pares del ticket 11687 (Victor, MR 706)",
       "exceptions": []
+    },
+    {
+      "id": "menus-in-seeder",
+      "pattern": "INSERT\\s+(OR\\s+\\w+\\s+)?INTO\\s+menus\\b",
+      "files": "^src/database/migrations/.*\\.ts$",
+      "message": "Los menus van en MenuSeeder (src/database/seeders/MenuSeeder.ts), sin position: la posicion la define el AIO.",
+      "source": "app-movil/CLAUDE.md; revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
+    },
+    {
+      "id": "ionic-pascal-case",
+      "pattern": "</?ion-[a-z]",
+      "files": "^src/views/.*\\.vue$",
+      "message": "Los componentes de Ionic van en PascalCase en la plantilla (<IonButton>, <IonIcon>), importados de @ionic/vue.",
+      "source": "revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
+    },
+    {
+      "id": "no-native-button",
+      "pattern": "<button\\b",
+      "files": "^src/views/.*\\.vue$",
+      "message": "Sin <button> nativo: <IonButton>, y para una fila tocable <IonItem button>.",
+      "source": "revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
+    },
+    {
+      "id": "no-direct-ion-modal",
+      "pattern": "<(IonModal|ion-modal)\\b",
+      "files": "^src/views/.*\\.vue$",
+      "message": "Los modales usan ModalComponent (src/components/standard/modal/ModalComponent.vue), no IonModal directo.",
+      "source": "revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
+    },
+    {
+      "id": "no-detail-route-param",
+      "pattern": "path:\\s*[\"'`][^\"'`]*/:",
+      "files": "^src/router/index\\.ts$",
+      "message": "Sin rutas /:id para un detalle: la pantalla es MainLayout + FormCard y el detalle se abre en ModalComponent.",
+      "source": "revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
+    },
+    {
+      "id": "interfaces-in-own-file",
+      "pattern": "^\\s*(export\\s+)?interface\\s+I[A-Z]\\w*",
+      "files": "^src/(?!interfaces/).*\\.(ts|vue)$",
+      "message": "Las interfaces van en src/interfaces/, una por archivo I<Algo>.ts.",
+      "source": "app-movil/CLAUDE.md (nombres); revision de pares del ticket 12060 (Steveen, MR 734)",
+      "exceptions": []
     }
   ]
 }

@@ -69,3 +69,14 @@ copian con `node copy-to-manual.mjs --modulo <vista>`.
 con `adb exec-out screencap -p` durante la prueba en pantalla. Para que queden como las publicadas
 (390 px de ancho, sin barras de Android) se recortan con Pillow —en esta máquina no hay ImageMagick—:
 `crop((0, 72, 1080, 1776))` y `resize((390, 615))` en un celular de 1080×1920.
+
+Escenario que da las 14 capturas en una pasada (2026-12-11), con una OT propia de dos actividades del técnico:
+- **Sin señal** es `adb reverse --remove tcp:8085`; se vuelve con `adb reverse tcp:8085 tcp:8085`. Con eso salen
+  `iniciar`, `trabajando`, `reemplazar`, `marca`, `validacion`, `finalizar`, `por-enviar`, `detalle` y `por-enviar-lista`.
+- `quedarme-ami`: iniciar la segunda sin señal, poner su `work_staffs` en `En Proceso` con `executed_from='AIO'` y un
+  `started_at` anterior, reconectar y **Enviar**; la actividad queda «Iniciada en AIO» con los dos botones.
+- `rechazo` y `descartar`: quedarse con la de AIO, finalizar sin señal, poner la parte `Finalizada` en la base y enviar.
+- `conflicto` (el aviso con tres botones) solo sale al **iniciar con señal**: devolver la parte a `Pendiente`,
+  **Actualizar**, ponerla `En Proceso` desde AIO e iniciar en el celular. Enviado en segundo plano sale como tarjeta.
+- Antes de borrar la OT, finalizar con señal lo pendiente; si no, el celular queda con una ejecución que bloquea
+  **Actualizar**.

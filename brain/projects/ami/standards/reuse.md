@@ -23,6 +23,16 @@ Fuentes: el `CLAUDE.md` del repo, su `.claude/memory/` y el README.
 - Rutas absolutas o credenciales en lo que se commitea.
 - Editar a mano `android/variables.gradle`, `android/gradle/wrapper/gradle-wrapper.properties`, `android/app/capacitor.build.gradle` o `android/local.properties`.
 - Diagnosticar un Code:0001 al ingresar como un problema de red: falta la versión en `mobile.app_versions` y hay que correr `AppVersionSeeder` en el backend.
+- Guardar lo importado solo por empresa: dos técnicos pueden compartir el celular. Toda tabla que se llena al importar lleva `user_id` en la llave, y el borrado de la importación filtra por empresa y usuario (como `DispatchOperationLocalService`). Lo pidió Steveen en el MR 734 (12060).
+- Dejar una promesa suelta (`algo();` sin `await` ni `.catch`): el error no queda en `log_errors` y el resultado puede caer sobre otra pantalla. Si debe correr por detrás, `.catch(storeLocalError)` y descartar el resultado si la ventana ya se cerró. Toda acción del técnico pasa por el mismo `runOnce` de la vista (MR 734).
+- Tomar «hoy» del reloj del celular cuando la fecha es de la empresa: `companyDay()` (`src/composables/Modules/Maintenance/maintenanceFormat.ts`), que aplica `serverOffsetMs()`. Lo mismo en todas las pantallas del módulo (MR 734).
+- Validar en el celular menos que el AIO: los máximos y formatos del Form Request del endpoint se copian a la validación local y al campo (`:max`), o el AIO rechaza la parte entera después de capturada (MR 734).
+- Reescribir utilidades de fecha: `localDatetime(ms)` y `datetimeMs(texto)` de `src/composables/Modules/Operations/dispatch/dispatchSequence.ts`; un método que solo delega en otro no se crea (MR 734).
+- Textos con números escritos que salen de una constante: van como parámetro (`t("clave", { max: MAX_PHOTOS })`); un texto que se arma con claves existentes (`select` + `component`) no lleva clave nueva (MR 734).
+- Lógica de negocio en la vista (armar el registro, leer y convertir archivos): va a un composable del módulo y la vista solo llama (MR 734).
+- Pantallas de detalle con rutas `/:id`: la convención es `MainLayout` + `FormCard`, la tarjeta de lista como componente propio y el detalle en `ModalComponent`; los modales internos también usan `ModalComponent`, no `IonModal` directo (MR 734).
+- Migraciones nuevas en medio de `NewMigrations.ts`: van al final de la lista y de los `import` (MR 734).
+- La descripción de un MR de AMI que consume endpoints nuevos del AIO no dice cuáles MR de aio-backend y aio-app dependen y en qué orden se mezclan (MR 734).
 
 ## API y sesión
 - Petición con token, timeout y URL por empresa: `$api.fetchApi` (`src/utils/api.ts`); base de las clases de API: `BaseApi` (`src/services/api/BaseApi.ts`), que lanza `"unauthenticated"` ante un 401.
