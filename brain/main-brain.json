@@ -1,6 +1,6 @@
 {
   "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": ["aio@0.6.0", "core@0.6.0", "development@0.20.0", "manuals@0.7.0"],
+  "installed": ["aio@0.7.0", "core@0.7.0", "development@0.20.1", "manuals@0.8.0"],
   "kept": {
     "skills/practice-ticket": "Modo practica personal: registra en brain/learning. Decision del 2026-12-11.",
     "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
@@ -115,6 +115,7 @@
     { "branch": "feature/fabian-cambios-generales", "commit": "2e3e412", "plugin": "development", "version": "0.19.0", "piece": "skills/finish-development/lib/lint-changed-lines.mjs (con la sintaxis ?. y ?? de ESLint < 7 y el --rulesdir del script lint), empresa en la prueba de humo, no inventar el ticket del commit", "status": "merged", "note": "run-checks.mjs no se llevo: los checks los corre Claude directo. Mezclada en qa en 34b5f9e" },
     { "branch": "feature/fabian-cambios-generales", "commit": "5206d80", "plugin": "core", "version": "0.5.0", "piece": "skills/update-manual/lib/browser.mjs (defensas contra navegadores huerfanos)", "status": "merged" },
     { "branch": "feature/fabian-cambios-generales", "commit": "5206d80", "plugin": "manuals", "version": "0.6.0", "piece": "skills/update-manual (close-orphans, prepare-branch, trampas y ortografia del SKILL.md)", "status": "merged" },
-    { "branch": "feature/fabian-config-data-paths", "commit": "4be187d", "plugin": "core", "version": "0.6.0", "piece": "MAIN_BRAIN_CONFIG y MAIN_BRAIN_DATA (tambien development 0.20.0, manuals 0.7.0, aio 0.6.0, comercial 0.1.1). Mezclada en qa en 986d315", "status": "merged" }
+    { "branch": "feature/fabian-config-data-paths", "commit": "4be187d", "plugin": "core", "version": "0.6.0", "piece": "MAIN_BRAIN_CONFIG y MAIN_BRAIN_DATA (tambien development 0.20.0, manuals 0.7.0, aio 0.6.0, comercial 0.1.1). Mezclada en qa en 986d315", "status": "merged" },
+    { "branch": "feature/fabian-postgres-container", "commit": "3aad5da", "plugin": "core", "version": "0.7.0", "piece": "POSTGRES_CONTAINER comun y ~/ en las variables de carpeta (tambien development 0.20.1, manuals 0.8.0, aio 0.7.0, comercial 0.1.2). Mezclada en qa en 297106d", "status": "merged" }
   ]
 }

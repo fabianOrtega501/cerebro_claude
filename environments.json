@@ -1,5 +1,5 @@
 {
-  "_comment": "Environment registry. Databases in secrets.env (DB_<SERVER>_* + DB_<PROJECT>_<ENV>) are added automatically; only what is not there goes here. Read by brain/lib/environments.mjs; changing it asks for approval.",
+  "//": "Qué hosts y bases son de cada ambiente. Las bases con credenciales DB_* en secrets.env se agregan solas; aquí va lo que no está allá. Lo leen la guarda de ambientes del plugin core (MAIN_BRAIN_CONFIG) y brain/lib/environments.mjs.",
   "servers": {
     "DESA": ["desa", "qa", "pre"],
     "PROD": ["prod"],
@@ -27,15 +27,19 @@
       "mcp": []
     },
     "pre": { "hosts": [], "ssh": [], "databases": [], "paths": [], "mcp": [] },
-    "prod": { "hosts": [], "ssh": [], 
+    "prod": {
+      "hosts": [],
+      "ssh": [],
       "databases": [
         { "host": "192.168.100.206", "port": "5432", "db": "postgres" }
-      ], "paths": [], "mcp": [] 
+      ],
+      "paths": [],
+      "mcp": []
     }
   },
   "alwaysAllowed": {
     "hosts": ["192.168.100.34"],
-    "fromSecrets": ["MANTIS_URL", "GLPI_URL"],
+    "fromSecrets": ["GITLAB_URL", "MANTIS_URL", "GLPI_URL"],
     "paths": ["/mnt/tecnologia"]
   }
 }

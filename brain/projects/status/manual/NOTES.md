@@ -9,7 +9,7 @@ fallida que ya no hace falta repetir.
 |---|---|---|
 | `STATUS_MANUAL_WEB` | `env` de `~/.claude/settings.json` | Ruta al repo `manua-web`. Va en el cerebro, no en el repo de trabajo: ahi las rutas absolutas no tienen nada que hacer |
 | `STATUS_TEST_EMAIL` / `STATUS_TEST_PASSWORD` | `~/.claude/secrets.env` | Usuario de pruebas |
-| `STATUS_DB_CONTAINER` | `env` de `~/.claude/settings.json` | Contenedor de Postgres (`postgres_postgis_17`). Sin el, `lib/seed.mjs` falla con `No such container: undefined` |
+| `POSTGRES_CONTAINER` | `env` de `~/.claude/settings.json` | Contenedor de Postgres (`postgres_postgis_17`), el mismo para todos los proyectos. Sin el, `lib/seed.mjs` falla con `No such container: undefined` |
 
 ## Cual de las dos aplicaciones se captura
 

@@ -10,7 +10,7 @@ export function run() {
 	const text = read(PATHS.registry);
 
 	if (text === null)
-		out.push(finding("aviso", AREA, "No existe brain/environments.json: solo cuentan las bases de secrets.env y lo siempre permitido se pierde (Mantis, GLPI, GitLab)."));
+		out.push(finding("aviso", AREA, "No existe ~/.claude/environments.json: solo cuentan las bases de secrets.env y lo siempre permitido se pierde (Mantis, GLPI, GitLab)."));
 	else {
 		try {
 			const registry = JSON.parse(text);
@@ -21,7 +21,7 @@ export function run() {
 					`Los validos son ${ENVIRONMENTS.join(", ")}.`));
 		}
 		catch (error) {
-			out.push(finding("error", AREA, `brain/environments.json no es JSON valido (${error.message}): la guarda trabaja sin sus hosts registrados.`));
+			out.push(finding("error", AREA, `~/.claude/environments.json no es JSON valido (${error.message}): la guarda trabaja sin sus hosts registrados.`));
 		}
 	}
 

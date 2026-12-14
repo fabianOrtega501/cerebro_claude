@@ -91,7 +91,7 @@ tres `gen-*` son **manuales**: no se disparan solas nunca.
 | `code-standards-guard` | Antes de Edit / MultiEdit / Write | **Deniega** la edicion cuyas lineas **agregadas** rompen una regla: las comunes de `brain/standards/common.json` (comentario suelto, docblock de mas de 3 renglones, PHPDoc junto a `@OA`, nombre de mas de 5 palabras, mas de 3 parametros, docblock sin el `@param` de cada parametro) y las del proyecto en `brain/projects/<p>/standards/rules.json`. No mira el cerebro ni el codigo heredado que no se toca. Un falso positivo se resuelve agregando el archivo a `exceptions` de la regla, con aprobacion |
 | `standards-context` | Al abrir la sesion | Si el repo es de un proyecto con inventario (`brain/projects/<p>/standards/reuse.md`), pone en contexto su seccion **No se hace** y la ruta del inventario, para planear reutilizando. Si hay `standards/format.md` (herramientas de formato, que no se corre y como verificar solo la rama), tambien lo senala |
 
-Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard`, `i18n-order-guard` (deniega la clave intercalada y la que repite un texto), `i18n-review-notice` (avisa de JSON roto, claves repetidas y paridad) y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/main-brain/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
+Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard`, `i18n-order-guard` (deniega la clave intercalada y la que repite un texto), `i18n-review-notice` (avisa de JSON roto, claves repetidas y paridad) y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
 
 Estas skills tambien vienen ya de los plugins: `core:ambiente`, y de `development`, `ticket-context`, `gen-test-set`, `update-tech-docs`, `review-overengineering` e `impact-test` (antes `prueba-integral`); el aviso de revision de sobreingenieria lo da `overengineering-guard` antes del commit.
 
@@ -257,11 +257,11 @@ El archivo va por bloques:
 | Usuarios de prueba | `<PROYECTO>_TEST_EMAIL` / `_PASSWORD`, mas datos de empresas de prueba | `credentialsFor()`, flujos del manual |
 | Servidores de base | `DB_<SERVIDOR>_HOST` / `_PORT` / `_USERNAME` / `_PASSWORD` (`DESA`, `PROD`) | guarda de ambientes, `dbConnection()` |
 | Nombres de base | `DB_<PROYECTO>_<AMB>`: `DB_STATUS_QA`, `DB_EPSILON_PRE`, `DB_AIO_PROD` | guarda de ambientes, `dbConnection()` |
-| Tickets | `MANTIS_URL`, `MANTIS_API_TOKEN` (Mantis > My Account > API Tokens), `GLPI_URL`, `GLPI_USER`, `GLPI_PASSWORD` | Ya no se leen de aquí: `development:ticket-context` las toma de `~/.claude/main-brain/secrets.env` |
+| Tickets | `MANTIS_URL`, `MANTIS_API_TOKEN` (Mantis > My Account > API Tokens), `GLPI_URL`, `GLPI_USER`, `GLPI_PASSWORD` | `development:ticket-context`, que lee este mismo archivo (`MAIN_BRAIN_CONFIG`) |
 
 Host, puerto y usuario se escriben **una vez por servidor**, no por proyecto: el servidor DESA
 aloja las bases de desa, qa y pre. Que ambientes aloja cada servidor lo declara `"servers"` en
-`brain/environments.json`; sin esa linea, la guarda no sabria que `DB_STATUS_QA` vive en DESA.
+`~/.claude/environments.json`; sin esa linea, la guarda no sabria que `DB_STATUS_QA` vive en DESA.
 Para conectarse desde un script: `dbConnection("status", "qa")` de `brain/lib/environments.mjs`,
 que arma las dos piezas y pasa por la guarda.
 

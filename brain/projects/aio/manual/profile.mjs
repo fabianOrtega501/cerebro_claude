@@ -37,7 +37,7 @@ export const PROFILE = {
 	 * El contenedor se declara por nombre de variable, no fijo: varía por máquina.
 	 */
 	db: {
-		containerSetting: "AIO_DB_CONTAINER",
+		containerSetting: "POSTGRES_CONTAINER",
 		name: "aio",
 		user: "postgres",
 	},

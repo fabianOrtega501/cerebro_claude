@@ -17,6 +17,8 @@
 !/FLUJO.md
 !/settings.json
 !/CLAUDE.md
+# Registro de ambientes: hosts y bases de cada ambiente, sin credenciales.
+!/environments.json
 # Template of secrets.env: keys only, no values. secrets.env itself stays ignored.
 !/secrets.example.env
 # `settings.json` invoca la statusline por ruta: si no viaja en el repo, restaurar el

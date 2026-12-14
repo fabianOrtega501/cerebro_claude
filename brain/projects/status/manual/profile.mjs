@@ -33,7 +33,7 @@ export const PROFILE = {
 
   /** Base local para los datos de demostracion de `lib/seed.mjs`. */
   db: {
-    containerSetting: "STATUS_DB_CONTAINER",
+    containerSetting: "POSTGRES_CONTAINER",
     name: "status",
     user: "postgres",
   },

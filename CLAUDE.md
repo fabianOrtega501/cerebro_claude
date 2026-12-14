@@ -53,8 +53,8 @@ regla aqui, su historia va alla, no aqui.
   encima de las que llegaron, `--fix`. Las que ya estan en la base no se mueven. **El `--fix` se
   corre siempre, sin pedir confirmacion**, tambien cuando Fabian resolvio el conflicto a mano.
 - **El MR** se entrega siempre con titulo y descripcion para pegar (`finish-development`, Fase 8).
-- **Credenciales en ningun archivo versionado**: van a `~/.claude/secrets.env` o a
-  `~/.claude/main-brain/secrets.env`. No se leen ni se editan desde aqui; Fabian los llena.
+- **Credenciales en ningun archivo versionado**: van a `~/.claude/secrets.env`, que leen tambien los
+  plugins de main-brain. No se lee ni se edita desde aqui; Fabian lo llena.
 - **Rutas absolutas**: en el cerebro si; en un repo de trabajo, jamas. La lista de
   `additionalDirectories` la genera `brain/lib/sync-directories.mjs` desde `projects.json`.
 
@@ -108,7 +108,11 @@ buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo.
 Todo arranca en `local`. Otro ambiente lo activa Fabian con `/core:ambiente <amb> <lectura|escritura>`
 o con una frase; **produccion solo por comando**. Yo no puedo activarlo. Un host desconocido se niega:
 preguntar de que ambiente es. **En prod no se usa `dbConnection` desde un script**: el `psql` va
-directo en Bash, con el host visible y la contrasena leida de `secrets.env` sin imprimirla. Un
+directo en Bash, con el host visible y la contrasena leida de `secrets.env` sin imprimirla. Host y base
+no estan en `environments.json`: el servidor sale de `DB_<SERVIDOR>_*` y la base de `DB_<PROYECTO>_<AMB>`
+(`DB_AIO_PROD` es `aio` en `192.168.100.41`); `readRegistry()` de `brain/lib/environments.mjs` los lista.
+La ruta va escrita, sin variable: `PGUSER="$(grep ^DB_PROD_USERNAME= ~/.claude/secrets.env | cut -d= -f2-)"`
+`PGPASSWORD="$(grep ^DB_PROD_PASSWORD= ~/.claude/secrets.env | cut -d= -f2-)" psql -h <host> -d <base>`. Un
 conector del cerebro que abra una conexion llama antes a `assertEnvironment()`; una clave `DB_*` nueva
 en `secrets.env` va tambien, sin valor, a `secrets.example.env`.
 

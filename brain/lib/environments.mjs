@@ -1,8 +1,7 @@
 /**
  * Registro, estado y evaluacion del ambiente de trabajo (local, desa, qa, pre, prod).
- * El registro sale de `brain/environments.json` mas las credenciales `<PROY>_<AMB>_DB_*` de
- * secrets.env; el estado es por sesion, en `main-brain/state/environment/` (lo escribe el plugin core), y la bitacora en
- * `cache/environment/`, fuera del repo.
+ * El registro sale de `environments.json` mas las credenciales `DB_*` de secrets.env; el estado por sesion y la
+ * bitacora van en `cache/state/`, donde los escribe el plugin core.
  */
 import { spawnSync } from "node:child_process";
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -14,11 +13,11 @@ const BASE = process.env.ENVIRONMENT_DIR || join(homedir(), ".claude");
 
 export const PATHS = {
 	base: BASE,
-	registry: join(BASE, "brain", "environments.json"),
+	registry: join(BASE, "environments.json"),
 	secrets: join(BASE, "secrets.env"),
-	states: join(BASE, "main-brain", "state", "environment"),
+	states: join(BASE, "cache", "state", "environment"),
 	legacyState: join(BASE, "cache", "environment", "state.json"),
-	log: join(BASE, "cache", "environment", "log.jsonl"),
+	log: join(BASE, "cache", "state", "environment-log.jsonl"),
 };
 
 const STATE_MAX_AGE_DAYS = 15;
@@ -395,7 +394,7 @@ export function evaluateTarget(target, registry, state) {
 		return result("allow");
 
 	if (place.scope === "unknown")
-		return result("deny", `El comando apunta a ${where} (${target.why}), que no esta registrado en ningun ambiente. Preguntale al usuario a que ambiente pertenece; si te lo dice, propon el cambio en ~/.claude/brain/environments.json con Edit y se le pedira aprobarlo.`);
+		return result("deny", `El comando apunta a ${where} (${target.why}), que no esta registrado en ningun ambiente. Preguntale al usuario a que ambiente pertenece; si te lo dice, propon el cambio en ~/.claude/environments.json con Edit y se le pedira aprobarlo.`);
 
 	if (place.scope === "ambiguous")
 		return result("deny", `${target.host} es un servidor que comparten ${place.environments.join(", ")}. Indica la base de datos (-d) para saber en que ambiente cae; si no esta registrada, preguntale al usuario.`);
