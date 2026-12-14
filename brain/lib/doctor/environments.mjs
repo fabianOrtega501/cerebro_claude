@@ -40,9 +40,6 @@ export function run() {
 		out.push(finding("error", AREA, `secrets.env repite claves (${repeated.join(", ")}): secret() devuelve solo la ultima, y un script puede conectarse al ambiente equivocado.`,
 			"Deja una sola por nombre; si son de ambientes distintos, pon el ambiente en el nombre."));
 
-	if (read(PATHS.legacyState) !== null)
-		out.push(finding("info", AREA, "Queda cache/environment/state.json, el estado compartido anterior: ya no se lee.", "Lo borra el hook de inicio en la proxima sesion."));
-
 	const state = readState();
 
 	if (state.environment !== "local")

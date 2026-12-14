@@ -16,7 +16,6 @@ export const PATHS = {
 	registry: join(BASE, "environments.json"),
 	secrets: join(BASE, "secrets.env"),
 	states: join(BASE, "cache", "state", "environment"),
-	legacyState: join(BASE, "cache", "environment", "state.json"),
 	log: join(BASE, "cache", "state", "environment-log.jsonl"),
 };
 
@@ -213,11 +212,9 @@ export function saveState(state, session) {
 	return true;
 }
 
-/** Deletes session states unused for 15 days and the old shared state file. Never throws. */
+/** Deletes session states unused for 15 days. Never throws. */
 export function cleanOldStates() {
 	const limit = Date.now() - STATE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
-
-	rmSync(PATHS.legacyState, { force: true });
 
 	try {
 		for (const name of readdirSync(PATHS.states)) {

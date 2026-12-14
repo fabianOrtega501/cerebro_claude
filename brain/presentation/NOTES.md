@@ -10,8 +10,7 @@ Deja el PNG de 1920x1080 en `~/aio-shots/pres/`. Se inserta en Slides como image
 
 ## Que se versiona y que no
 
-El **HTML si**, porque es la lamina. El **PNG no**: se regenera en veinte segundos y pesa. Misma
-regla que `brain/sprints/`.
+El **HTML si**, porque es la lamina. El **PNG no**: se regenera en veinte segundos y pesa.
 
 ## Al cambiar las piezas del cerebro
 

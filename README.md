@@ -112,7 +112,6 @@ transcript: el transcript se escribe de forma asincrona y puede no tener todavia
 | Agente | Modelo | Para que |
 |---|---|---|
 | `branch-starter` | Sonnet | La parte mecanica del arranque: actualizar ramas y crear la rama |
-| `build-runner` | Sonnet | Builds, tests, migraciones y seeders: devuelve solo el veredicto, no el listado |
 | `module-explorer` | Sonnet | Mapea un modulo leyendo los dos repos, en solo lectura. Devuelve el veredicto; el mapa queda en el archivo |
 
 Una skill **no puede** cambiar el modelo de la sesion; solo `/model` lo hace. Un subagente si corre
@@ -147,7 +146,6 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `brain/main-brain.json` | Plugins instalados, equivalencias entre skills del equipo y piezas propias, y aportes pendientes |
 | `brain/projects/<proy>/exploration/` | Mapa tecnico por modulo: donde esta cada endpoint, permiso y servicio |
 | `brain/learning/` | Modo practica: lecciones, temario, bitacoras y la marca de la practica en curso |
-| `brain/sprints/` | El texto de la retrospectiva de cada sprint |
 | `brain/testing/pending.md` | Cola de desarrollos cerrados con el set de pruebas pendiente |
 | `projects/<repo>/memory/` | Memorias **propias** del repo, mas enlaces a las del equipo. Las enlaza `plug.mjs` |
 | `<repo>/.claude/memory/` | Memorias **del equipo**: viven en el repo, versionadas. Unica cosa que el cerebro escribe ahi |
