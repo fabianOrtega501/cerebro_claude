@@ -13,8 +13,9 @@ se alimentan las reglas de los desarrollos con cada comentario, en el mismo turn
 se pida:
 
 - Lo mecánico (un patrón que se puede reconocer en la línea): regla nueva en
-  `brain/projects/aio/standards/rules.json` (o `brain/standards/common.json` si vale para todos los
-  proyectos), probada con casos que deben negarse y casos que deben pasar.
+  el `.claude/standards.json` del repo (si vale para todos los proyectos, se propone como regla del
+  equipo en `development` con `contribute-main-brain`), probada con casos que deben negarse y casos
+  que deben pasar.
 - Lo que pide criterio: línea en «No se hace» de `brain/projects/aio/standards/reuse.md`.
 - Un punto en la lista de [[revision-de-pares-propia]], citando el ticket y el revisor.
 
@@ -30,6 +31,5 @@ comentario que choca con una regla del AIO no se vuelve regla: predomina la del 
 **Why:** Fabian lo pidió el 2026-11-25, con los comentarios de los MR 3004 y 2403 del ticket 11934: los
 mismos comentarios no deben volver en otro MR.
 
-**How to apply:** es el último paso de resolver comentarios de un MR, antes de proponer el commit. Las
-reglas de `code-standards-guard` no actúan dentro de un worktree que no esté en `projects.json`: ahí se
-revisa el diff a mano con las mismas reglas.
+**How to apply:** es el último paso de resolver comentarios de un MR, antes de proponer el commit. Una regla
+nueva en `standards.json` es un archivo del equipo dentro del repo: va con el sí de Fabian.

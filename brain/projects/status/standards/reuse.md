@@ -21,7 +21,7 @@ cerebro y las secciones de `~/.claude/CLAUDE.md` que tocan Status.
 ## No se hace
 
 - **Comentarios sueltos dentro del código.** Manda la regla del cerebro (decisión de Fabian del
-  2026-10-07); `code-standards-guard` los niega.
+  2026-10-07); `no-inline-comments-guard` de `development` los niega.
 - **status-frontend**
   - Lógica de negocio o llamadas HTTP en el store; buscar vue-i18n, vue-acl, mixins o carpetas `utils/`, `http/`, `acl/`.
   - Prefijo `fn_`, `::v-deep` / `>>>`, `console.log`, `var`; siempre `===`.

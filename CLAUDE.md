@@ -45,7 +45,7 @@ regla aqui, su historia va alla, no aqui.
   Si escribe en espanol o pide aclarar, se le explica en espanol.
 - Codigo: nombres en ingles; comentarios y documentacion en espanol.
 - **Lo que hacen cumplir los hooks de `development`** (el detalle lo dan al negar): nombres de 5
-  palabras como maximo (`test_` no cuenta), 3 parametros como maximo (constructores incluidos),
+  palabras como maximo (`test_` no cuenta), 3 parametros como maximo (los constructores no cuentan),
   docblocks de 2 renglones, sin comentarios sueltos, commit sin coautoria y, en los repos de trabajo, con
   titulo corto (prefijo, ticket y 5 palabras) mas cuerpo, claves i18n al final del archivo y sin textos repetidos.
 - **Despues de cada merge con la base**, con locales en el diff: `node ~/.claude/brain/lib/i18n-tail.mjs

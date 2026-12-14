@@ -11,7 +11,7 @@ stores de sesión y biometría.
 
 ## No se hace
 
-- Comentarios sueltos dentro del código (regla del cerebro, aplicada por `code-standards-guard`).
+- Comentarios sueltos dentro del código (los niega `no-inline-comments-guard` de `development`).
 - Credenciales o rutas absolutas en lo que se commitea.
 - Por patrón, no por regla escrita: `fetch` fuera de `src/utils/api.ts`, alertas fuera de `NotificationService` y `localStorage` (todo va en `@capacitor/preferences`).
 

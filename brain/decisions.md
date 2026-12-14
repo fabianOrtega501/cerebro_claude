@@ -24,6 +24,10 @@ fecha van aqui.
 - **2026-12-07 — `standards.json` de cada repo, con su primer desarrollo.** AIO, AMI, Epsilon y los
   demas no se configuran por adelantado: el `.claude/standards.json` se crea cuando haya un desarrollo
   en ese proyecto. Hasta entonces el `code-standards-guard` del cerebro sigue con sus `rules.json`.
+- **2026-12-14 — Se retiro `code-standards-guard`.** `development` 0.21.0 trae `docblock-params` y
+  `docblock-void-return`; aio-app, aio-backend, app-movil, epsilon y epsilon-backend declaran sus
+  reglas en su `.claude/standards.json`. Se acepto la regla del equipo de 3 parametros sin contar
+  constructores. Status, SGH, SIPA y Ruta+ pierden `docblock-params` hasta tener su `standards.json`.
 - **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
   skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
   cada paso sigue en el CLAUDE.md hasta que entre al plugin.

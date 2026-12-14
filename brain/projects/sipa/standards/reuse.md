@@ -10,7 +10,7 @@ está fuera del repo, en `manual-tecnico/docs/Sipa/`.
 
 ## No se hace
 
-- Comentarios sueltos dentro del código (regla del cerebro, aplicada por `code-standards-guard`).
+- Comentarios sueltos dentro del código (los niega `no-inline-comments-guard` de `development`).
 - Credenciales o rutas absolutas en lo que se commitea.
 - Leer el usuario, la empresa o el menú del `localStorage` sin descifrar: siempre `leerCifrado`.
 - Ojo, no es regla: el patrón de servicios hace `console.error` y relanza el error (222 usos). Es el estándar de hecho del repo.

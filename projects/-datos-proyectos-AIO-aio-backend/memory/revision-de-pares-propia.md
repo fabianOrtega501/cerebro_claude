@@ -59,7 +59,7 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
     aunque no lo haya escrito el ticket (11857).
 20. **Lo que el servidor puede calcular no se recibe del cliente**: si el front ya calcula un costo o un
     total, el servicio lo calcula igual para todos los caminos y se prueba llamando la API con otro valor
-    (11857). Lo mecánico (`app()` dentro de un método, casts booleanos) ya lo niega `code-standards-guard`.
+    (11857). Lo mecánico (`app()` dentro de un método, casts booleanos) ya lo niega `standards-guard`.
 21. **Una consulta por registro en cada petición**: si `rules()` y `withValidator()` (u otros dos
     métodos de la misma petición) piden el mismo registro, se guarda la primera vez. Se comprueba
     contando las consultas con `DB::enableQueryLog` antes y después (Victor, 11787).
@@ -72,13 +72,13 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
 25. **Un cambio de regla se busca en todo el documento técnico**, incluida «Casos borde y deuda
     técnica»: ningún párrafo puede seguir describiendo el comportamiento viejo (11730).
 26. **Máximo 3 parámetros por función, y ninguna consulta que ya exista en un servicio vecino.** Lo
-    primero lo niega `code-standards-guard` (`function-params`); lo segundo se busca: los centros del
+    primero lo niega `standards-guard` (`function-params`); lo segundo se busca: los centros del
     usuario salen de `DispatchOverviewService::getUserCenterIds`, no de otro `whereExists` (11934,
     comentario de Andrés en el MR).
 27. **Nada armado a mano que el repo ya resuelve, ni valores sin nombre** (11934, Steveen en los MR 3004 y
     2403): estados por constante, `selectRaw()` y `: JsonResponse` en el back; `VSkeletonLoader`, sin
-    imports de lo auto-importado y sin `any` en el front. Lo mecánico lo niega `code-standards-guard`
-    (reglas de `brain/projects/aio/standards/rules.json`); el skeleton propio se busca a ojo.
+    imports de lo auto-importado y sin `any` en el front. Lo mecánico lo niega `standards-guard`
+    (reglas del `.claude/standards.json` de cada repo); el skeleton propio se busca a ojo.
 28. **Ningún docblock con solo `@returns` o `@param`**: lleva antes la línea que dice qué hace la
     función, también en el front y en la app móvil (11687, Andrés en el MR 706 de app-movil). En AMI lo
     revisa `undocumented-functions.mjs --project ami`, también las funciones internas de un composable.
@@ -86,7 +86,7 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
     con `console.error` ni con `.catch(() => undefined)`: en el celular la consola no se ve y soporte se
     queda sin rastro. Se exceptúan los envíos sin red que el propio flujo reintenta. Además, lo que usa
     más de un módulo va en la carpeta común, y al copiar una firma vecina se le quita el `any` (11687,
-    Victor en el MR 706; lo mecánico lo niega `code-standards-guard` con `typescript-any` y
+    Victor en el MR 706; lo mecánico lo niega `standards-guard` con `typescript-any` y
     `shared-no-module-imports`).
 30. **Un control nuevo en un mapa no comparte esquina con los controles propios de la pantalla**: por
     cada mapa tocado se buscan en su CSS los elementos `position: absolute` (columnas de botones,
