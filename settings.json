@@ -2,8 +2,6 @@
   "env": {
     "STATUS_MANUAL_WEB": "/datos/proyectos/manua-web",
     "POSTGRES_CONTAINER": "postgres_postgis_17",
-    "MAIN_BRAIN_CONFIG": "~/.claude",
-    "MAIN_BRAIN_DATA": "~/.claude/cache",
     "CLAUDE_CODE_TMPDIR": "/datos/proyectos/.claude-tmp"
   },
   "includeCoAuthoredBy": false,
