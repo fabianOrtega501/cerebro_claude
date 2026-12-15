@@ -1,0 +1,7 @@
+- [sin-formateador-ni-linter](sin-formateador-ni-linter.md) — SGH no tiene formateador ni linter; se respeta la sangría del archivo y la única verificación local es `php -l` sobre lo de la rama
+- [modulo-nuevo-piezas-de-vacunas](modulo-nuevo-piezas-de-vacunas.md) — Un módulo nuevo copia de Vacunas el request sin `FormRequest`, la anulación por `estado`, la tabla en minúsculas, los permisos por ruta y los seeders de permisos y menú
+- [cargue-excel-modulo-nuevo](cargue-excel-modulo-nuevo.md) — El cargue masivo de un módulo nuevo usa un endpoint `cargue-fila` que responde `{status, msg, csrfToken}` y una plantilla generada en el servidor
+- [controlador-legado-utilidades](controlador-legado-utilidades.md) — Qué trae ya el `Controller` base, los traits de modelo y `AppServiceProvider` antes de escribirlo de nuevo
+- [helpers-y-consultas-reutilizables](helpers-y-consultas-reutilizables.md) — Helpers globales y consultas ya escritas (último contrato, nombre completo, maestros, `get_permisosgenerales`) que se buscan antes de escribir una nueva
+- [widgets-blade-y-listados](widgets-blade-y-listados.md) — Layout, directivas y widgets Blade que ya existen y cuál usar en cada tipo de listado
+- [reportes-buildjson](reportes-buildjson.md) — Un reporte extiende `ReporteController` y responde con `buildJson`, que pasa a CSV desde 2000 filas; la lógica extensa va a un servicio suelto con `execute()`

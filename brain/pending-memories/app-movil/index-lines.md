@@ -1,0 +1,9 @@
+- [acciones-del-tecnico-sin-promesas-sueltas](acciones-del-tecnico-sin-promesas-sueltas.md) — Ninguna promesa queda suelta: lo que corre por detrás lleva .catch(storeLocalError) y las acciones del técnico pasan por un runOnce de la vista
+- [android-se-regenera-desde-la-raiz](android-se-regenera-desde-la-raiz.md) — android/ está en .gitignore y se regenera; las personalizaciones nativas se editan en las copias de la raíz, no dentro de android/
+- [fechas-con-hora-de-la-empresa](fechas-con-hora-de-la-empresa.md) — «Hoy» de la empresa sale de companyDay() con serverOffsetMs(), y las conversiones de fecha usan localDatetime/datetimeMs; no se reescriben
+- [formato-y-lint-sin-formateador](formato-y-lint-sin-formateador.md) — No hay Prettier, .editorconfig ni hooks de git y el CI no corre lint: el estilo se imita del archivo y el lint se corre solo sobre lo de la rama
+- [inventario-piezas-reutilizables](inventario-piezas-reutilizables.md) — Qué pieza existente resuelve permisos, SQL paginado, lotes, importación, resultado del envío, campos, alertas, fotos y borradores
+- [mr-con-dependencias-del-aio](mr-con-dependencias-del-aio.md) — El MR de AMI que consume endpoints nuevos del AIO dice qué MR de aio-backend y aio-app dependen y en qué orden se mezclan
+- [tablas-importadas-por-empresa-y-usuario](tablas-importadas-por-empresa-y-usuario.md) — Toda tabla local que se llena al importar lleva user_id en la llave y su borrado filtra por empresa y usuario; las migraciones nuevas van al final de NewMigrations.ts
+- [validacion-local-igual-al-aio](validacion-local-igual-al-aio.md) — Los máximos y formatos del Form Request del endpoint de aio-backend se copian a la validación local y al campo (:max)
+- [vista-delgada-y-textos-con-parametros](vista-delgada-y-textos-con-parametros.md) — La lógica de negocio va en un composable del módulo, y los números de una constante entran al texto como parámetro de t()

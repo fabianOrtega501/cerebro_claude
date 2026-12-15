@@ -1,0 +1,37 @@
+{
+	"created": "2026-12-15",
+	"repos": {
+		"app-movil": {
+			"path": "/datos/proyectos/app-movil",
+			"baseline": "feature/12060-fabian-originDesa-EjecucionOrdenesTrabajo"
+		},
+		"epsilon": {
+			"path": "/datos/proyectos/Epsilon/epsilon",
+			"baseline": "desa"
+		},
+		"epsilon-backend": {
+			"path": "/datos/proyectos/Epsilon/epsilon-backend",
+			"baseline": "desa"
+		},
+		"rutamas-movil": {
+			"path": "/datos/proyectos/rutamas-movil",
+			"baseline": "qa"
+		},
+		"sgh": {
+			"path": "/datos/proyectos/sgh",
+			"baseline": "feature/11542-fabian-originDesa-ColumnaUnidadNegocio"
+		},
+		"sipa": {
+			"path": "/datos/proyectos/sipa",
+			"baseline": "feature/11180-fabian-originDesa-AjusteCalculoPromedioToneladas"
+		},
+		"status-api": {
+			"path": "/datos/proyectos/status-full/status-api",
+			"baseline": "feature/12029-fabian-originDesa-CreacionResponsable"
+		},
+		"status-frontend": {
+			"path": "/datos/proyectos/status-full/status-frontend",
+			"baseline": "feature/12029-fabian-originDesa-CreacionResponsable"
+		}
+	}
+}

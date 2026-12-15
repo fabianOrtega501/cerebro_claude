@@ -1,0 +1,2 @@
+- [lint-sin-fix-solo-rama](lint-sin-fix-solo-rama.md) — npm run lint corrige archivos por defecto; para verificar una rama se corre eslint --no-fix solo sobre los .js y .vue cambiados
+- [utilidades-comunes-front](utilidades-comunes-front.md) — Fechas, empresa de la APS, capitalizar y chequeos de vacio ya existen en src/utils/commonFunctions.js y src/utils/helpers/helpers.js

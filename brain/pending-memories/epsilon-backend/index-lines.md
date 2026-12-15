@@ -1,0 +1,5 @@
+- [verificar-sintaxis-rama](verificar-sintaxis-rama.md) — Sin linter en el backend, lo minimo antes de subir es node --check sobre los .js de la rama, ademas de npm test con Node 14
+- [piezas-base-capa-nueva](piezas-base-capa-nueva.md) — BaseService traduce filtros JSON a un where de Sequelize, BaseController trae apiResponseWarning y ya registra los errores en base
+- [validar-aps-y-descarga](validar-aps-y-descarga.md) — Las APS del usuario salen de ApsService.getLegacyByUser y el permiso de descarga de ValidacionPermisosService.validarPermisoDescarga
+- [exportar-excel-word](exportar-excel-word.md) — Excel con diseño va por el motor ServicioReporteExcel, Word por ExportsService.fnExportFilesServiceWord; no hay generador de PDF
+- [modulo-referencia-tipo-productividad](modulo-referencia-tipo-productividad.md) — TipoProductividad es el modulo de referencia de la capa nueva del backend, con archivo en cada una de las capas
