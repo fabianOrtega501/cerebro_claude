@@ -36,6 +36,7 @@ import { MAPPINGS as respelBranches } from "./modules/respel/branches/mappings.m
 import { MAPPINGS as respelClients } from "./modules/respel/clients/mappings.mjs";
 import { MAPPINGS as respelClientLoyalties } from "./modules/respel/client-loyalties/mappings.mjs";
 import { MAPPINGS as respelClientOperationCosts } from "./modules/respel/client-operation-costs/mappings.mjs";
+import { MAPPINGS as respelBillingPeriods } from "./modules/respel/billing-periods/mappings.mjs";
 import { MAPPINGS as respelServiceProvisions } from "./modules/respel/service-provisions/mappings.mjs";
 import { MAPPINGS as respelDashboards } from "./modules/respel/dashboards/mappings.mjs";
 import { MAPPINGS as respelProgrammings } from "./modules/respel/programmings/mappings.mjs";
@@ -45,7 +46,7 @@ import { MAPPINGS as settingsReports } from "./modules/settings/reports/mappings
 import { MAPPINGS as reportsGenerate } from "./modules/reports/generate/mappings.mjs";
 import { MAPPINGS as settingsNotificationsBell } from "./modules/settings/notifications-bell/mappings.mjs";
 
-const MAPPINGS_BY_VIEW = { ...authLogin, ...avl, ...avlRouteSearch, ...maintenanceIssues, ...maintenanceLogbook, ...maintenanceSystems, ...maintenanceWorkOrders, ...mobileVisits, ...operationsDispatches, ...operationsDispatchesOverview, ...operationsCheckpointCompliance,...operationsIssues, ...operationsPqrs, ...operationsRoutes, ...operationsTraining, ...respelBranches, ...respelClients, ...respelClientLoyalties, ...respelClientOperationCosts, ...respelServiceProvisions, ...respelDashboards, ...respelProgrammings, ...publicCitizenPortal, ...settingsCompanies, ...settingsReports, ...reportsGenerate, ...settingsNotificationsBell };
+const MAPPINGS_BY_VIEW = { ...authLogin, ...avl, ...avlRouteSearch, ...maintenanceIssues, ...maintenanceLogbook, ...maintenanceSystems, ...maintenanceWorkOrders, ...mobileVisits, ...operationsDispatches, ...operationsDispatchesOverview, ...operationsCheckpointCompliance,...operationsIssues, ...operationsPqrs, ...operationsRoutes, ...operationsTraining, ...respelBranches, ...respelClients, ...respelClientLoyalties, ...respelClientOperationCosts, ...respelBillingPeriods, ...respelServiceProvisions, ...respelDashboards, ...respelProgrammings, ...publicCitizenPortal, ...settingsCompanies, ...settingsReports, ...reportsGenerate, ...settingsNotificationsBell };
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
