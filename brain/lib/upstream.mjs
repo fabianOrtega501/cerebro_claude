@@ -100,7 +100,7 @@ export function listFiles(root) {
 
       const full = join(dir, entry);
 
-      statSync(full).isDirectory() ? walk(full) : out.push(relative(root, full));
+      statSync(full, { throwIfNoEntry: false })?.isDirectory() ? walk(full) : out.push(relative(root, full));
     }
   };
 
