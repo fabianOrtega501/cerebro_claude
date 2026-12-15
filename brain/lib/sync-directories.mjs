@@ -52,7 +52,7 @@ export function syncDirectories({ check = false } = {}) {
 }
 
 /**
- * Lado de cada repo del proyecto segun su `stack.json`; sin el, el nombre de la carpeta.
+ * Repos del proyecto por lado, con los que comparte segun su `stack.json`; sin el, por nombre de carpeta.
  * @param {string} key - Clave del proyecto en `projects.json`
  * @param {string[]} repos - Rutas de sus repos
  * @return {Object<string, string>}
@@ -60,8 +60,9 @@ export function syncDirectories({ check = false } = {}) {
 function projectPaths(key, repos) {
 	const stackFile = join(BRAIN_DIR, "projects", key, "stack", "stack.json");
 	const roles = existsSync(stackFile) ? JSON.parse(readFileSync(stackFile, "utf8")).repos : [];
+	const all = [...new Set([...repos, ...roles.map(item => item.path)])];
 
-	return Object.fromEntries(repos.map(repo => {
+	return Object.fromEntries(all.map(repo => {
 		const role = roles.find(item => item.path === repo)?.role;
 
 		return [PLUGIN_ROLES[role] ?? role ?? basename(repo), repo];
