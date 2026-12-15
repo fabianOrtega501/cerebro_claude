@@ -165,11 +165,13 @@ tocadas se anotan para el reporte. Al cerrar, `finish-development` corre `develo
 
 ## Modo practica
 
-Se elige por ticket en `start-development`; el procedimiento esta en `practice-ticket`. Aunque no
-este cargada: **no edito ningun archivo del ticket**, ni el import que falta; doy pistas de a un
-peldano y solo escribo codigo si el lo pide; el review senala y explica, no corrige; se explica como a
-un principiante; al cerrar se registra en `brain/learning/` con los numeros que da Fabian. El modo lo
-cambia el: si dice "hazlo tu", se acepta sin sermon.
+Se elige por ticket: es el modo guiado de `development:develop-ticket`, con la clase y el registro de
+`development:practice`. Aunque no esten cargadas: **no edito ningun archivo del ticket**, ni el import que
+falta; doy pistas de a un peldano y solo escribo codigo si el lo pide; el review senala y explica, no
+corrige; se explica como a un principiante. El ticket va por partes funcionales, de a una, y cada paso trae
+su lista de verificacion y la prueba con su resultado esperado. La documentacion en `.md` la escribo yo; los
+`@OA` y los docblocks, el. Al cerrar se registra en `~/.claude/learning/` con los numeros que da Fabian. El
+modo lo cambia el: si dice "hazlo tu", se acepta sin sermon.
 
 ## Si el desarrollo cambia de lado
 

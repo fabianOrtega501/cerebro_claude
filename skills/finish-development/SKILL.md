@@ -73,15 +73,15 @@ No adivinarlo.
 **¿Este ticket se hizo en modo práctica?**
 
 ```bash
-node ~/.claude/brain/learning/lib/practice-session.mjs status
+find ~/.claude/learning -path '*/sessions/*.json'
 ```
 
-Si hay una marca abierta y es de esta rama, **el temario todavía no sabe nada de este ticket** y
-este es el momento de registrarlo: cerrando el desarrollo ya se sabe cómo fue. Se hace la Fase 7
-de `practice-ticket` —bitácora, lecciones, un `--record` por tema y `close`— antes de seguir.
+Hay un archivo por práctica abierta. Si una es de esta rama, **el avance todavía no sabe nada de este
+ticket** y este es el momento de registrarlo: cerrando el desarrollo ya se sabe cómo fue. Se hace «El
+registro» de `development:practice` antes de seguir.
 
 Los números del registro **los da el usuario**: hay que preguntarle cómo le fue en cada tema. Un
-`--hint` inventado corrompe el temario, que es justo lo que este registro existe para evitar.
+`--hint` inventado corrompe el avance, que es justo lo que este registro existe para evitar.
 
 Si la marca es de otra rama, se deja como está y se sigue: pertenece a otro ticket.
 

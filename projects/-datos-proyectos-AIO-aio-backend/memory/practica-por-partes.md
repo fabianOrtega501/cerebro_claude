@@ -19,7 +19,7 @@ bloques `@OA` de Swagger y los docblocks los escribe Fabian, guiado.
 confundió los criterios (2026-11-23). La documentación en `.md` no es lo que quiere practicar.
 
 **How to apply:** al terminar la clase, mostrar la tabla de partes y abrir el encuadre solo de la
-primera. Ya está en la skill `practice-ticket` (regla dura y Fase 4).
+primera. Ya está en el modo guiado de `development:develop-ticket` y en el `CLAUDE.md` del cerebro.
 
 **Ritmo de cada paso** (pedido el 2026-11-23, tras cuatro vueltas de revisión del paso 1a del 11934):
 cada paso llega con una lista de verificación cerrada de todo lo que debe tener el archivo, y con la

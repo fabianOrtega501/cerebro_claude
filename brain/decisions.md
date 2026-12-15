@@ -163,6 +163,9 @@ fecha van aqui.
 
 - **2026-10-16 — Clase en HTML y solucion de referencia escrita antes del ejercicio**, para que cada
   paso llegue completo y con su ubicacion exacta.
+- **2026-12-15 — El modo practica paso a main-brain** (`development:practice` y el modo guiado de
+  `develop-ticket`). Se retiraron `practice-ticket`, `brain/learning/` y su hook; el avance, las bitacoras
+  y los planes quedaron en `~/.claude/learning/`.
 - Sin registro al cerrar, a la tercera sesion se repiten los mismos errores sin que nadie lo note.
 
 ## `pkill`

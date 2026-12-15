@@ -35,9 +35,9 @@ flowchart TD
 
     SD --> M{{"modo del ticket?<br/><i>lo elige el usuario</i>"}}
     M ==>|"entrega"| Q
-    M ==>|"practica"| PT["<b>practice-ticket</b><br/>1. clase de los temas<br/>2. el escribe, yo guio<br/>3. review exigente"]
+    M ==>|"practica"| PT["<b>development:develop-ticket</b><br/><i>modo guiado</i><br/>1. clase de los temas<br/>2. el escribe, yo guio<br/>3. review exigente"]
     PT ==> Q
-    PT <-.->|"lecciones, bitacora y temario"| LRN[("brain/learning<br/><i>el material y que sabe hacer</i>")]
+    PT <-.->|"clase y registro con development:practice"| LRN[("learning<br/><i>que sabe hacer</i>")]
 
     Q{{"que lado toca?<br/><i>lo declara el usuario</i>"}}
     Q ==>|"front"| DEVF["Desarrollo normal<br/><i>solo el repo del front</i>"]
@@ -114,12 +114,12 @@ flowchart TD
    │                              │   (subagente, Sonnet)  │
    │        4. enunciado + QUE LADO TOCA + QUE MODO        │
    │              │                                        │
-   │      modo practica ──► /practice-ticket               │
+   │      modo practica ──► develop-ticket, modo guiado    │
    │        1. CLASE de los temas del ticket               │
-   │           (material en learning/lessons/)             │
+   │           (con development:practice)                  │
    │        2. tu escribes, yo guio con pistas             │
    │        3. review exigente, tu corriges                │
-   │        4. bitacora y temario en learning/             │
+   │        4. bitacora y avance en learning/              │
    │              │                                        │
    │      front ──┼── back ── los dos / no lo se            │
    │        │     │     │           │                       │
@@ -171,7 +171,7 @@ flowchart TD
 4. **Te pide el contexto**: enunciado, recurso nuevo o ajuste, modulo de referencia.
 5. **Se detiene y enruta segun el lado que declaraste:** los dos o "no lo se" -> propone
    `fullstack-ticket`; un solo lado -> desarrollo normal en ese repo. **Propone; no arranca solo.**
-6. **Y segun el modo:** en `practica`, encadena `practice-ticket`, que conduce el desarrollo
+6. **Y segun el modo:** en `practica`, encadena `development:develop-ticket` en modo guiado, que conduce el desarrollo
    entero —clase primero, luego tu tecleas y yo guio y reviso—. En `entrega`, todo sigue como
    siempre.
 
@@ -186,7 +186,7 @@ Lo que **no** hace: no commitea, no empuja, no resuelve divergencias, no borra r
 | Antes de escribir codigo | `start-development` | La pides tu |
 | Hay que ubicarse en un modulo | `exploration-memory` | Se consulta al empezar; se actualiza al cerrar |
 | El modulo del ticket no esta mapeado | `explore-module` | La propone `start-development`, o la pides |
-| El ticket se hace como ejercicio (clase + desarrollo tuyo) | `practice-ticket` | Encadenada si elegiste modo practica |
+| El ticket se hace como ejercicio (clase + desarrollo tuyo) | `development:develop-ticket`, modo guiado | Encadenada si elegiste modo practica |
 | El ticket cruza front y back | `fullstack-ticket` | Encadenada, o la pides |
 | A mitad del desarrollo aparece el otro lado | `fullstack-ticket` | Reclasificacion: se avisa, se crea la rama que falta y se entra por la Fase 3 |
 | Cambio una regla de negocio del back | `update-tech-docs` | Hook del push, o la pides |

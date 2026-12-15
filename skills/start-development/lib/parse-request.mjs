@@ -27,7 +27,7 @@ import { readProjects, reposOf } from "../../../brain/lib/projects.mjs";
 /** Ramas que el equipo usa como base. Lo demás son ramas de trabajo, no orígenes válidos. */
 const BASE_BRANCHES = ["desa", "qa", "prod", "main", "master"];
 
-/** Como escribe la gente cada modo. `practice` encadena la skill `practice-ticket`. */
+/** Como escribe la gente cada modo. `practice` encadena el modo guiado de `development:develop-ticket`. */
 const MODES = {
 	practica: "practice", practice: "practice", practicar: "practice", estudio: "practice",
 	entrega: "delivery", delivery: "delivery", normal: "delivery", rapido: "delivery", urgente: "delivery",

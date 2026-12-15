@@ -1,0 +1,205 @@
+{
+  "laravel-migraciones": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11411",
+        "date": "2026-10-19",
+        "hint": 1,
+        "blocking": 2
+      },
+      {
+        "project": "sgh",
+        "ticket": "11542",
+        "date": "2026-11-11",
+        "hint": 2,
+        "blocking": 4
+      }
+    ],
+    "errors": [
+      "->change() sin comillas dobles en la tabla en MAYÚSCULAS; down() faltante"
+    ]
+  },
+  "laravel-eloquent": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11308",
+        "date": "2026-09-29",
+        "hint": 4,
+        "blocking": 0
+      },
+      {
+        "project": "aio",
+        "ticket": "11927",
+        "date": "2026-11-18",
+        "hint": 4,
+        "blocking": 3
+      }
+    ],
+    "errors": [
+      "ubico el filtro por estado derivado en el servicio y no en applyFilters del repositorio",
+      "Variable del use de un when sin definir y Carbon sobre un texto"
+    ]
+  },
+  "laravel-validacion": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11308",
+        "date": "2026-09-29",
+        "hint": 4,
+        "blocking": 0
+      },
+      {
+        "project": "aio",
+        "ticket": "11411",
+        "date": "2026-10-19",
+        "hint": 2,
+        "blocking": 2
+      }
+    ],
+    "errors": [
+      "creyo que pasar datos por constructor significa que la regla no valida"
+    ]
+  },
+  "laravel-servicios": {
+    "tickets": [
+      {
+        "project": "status",
+        "ticket": "11180",
+        "date": "2026-10-13",
+        "hint": 3,
+        "blocking": 0
+      },
+      {
+        "project": "aio",
+        "ticket": "11411",
+        "date": "2026-10-19",
+        "hint": 1,
+        "blocking": 1
+      },
+      {
+        "project": "aio",
+        "ticket": "11934",
+        "date": "2026-11-24",
+        "hint": 3,
+        "blocking": 1
+      }
+    ],
+    "errors": [
+      "El punto 3 del servicio (recorrer las unidades de negocio por empresa) necesitó el esqueleto"
+    ]
+  },
+  "permisos-y-gates": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11308",
+        "date": "2026-09-29",
+        "hint": 4,
+        "blocking": 0
+      }
+    ],
+    "errors": [
+      "penso en delete para anular; anular es update"
+    ]
+  },
+  "sql-consultas": {
+    "tickets": [
+      {
+        "project": "status",
+        "ticket": "11180",
+        "date": "2026-10-13",
+        "hint": 2,
+        "blocking": 0
+      },
+      {
+        "project": "aio",
+        "ticket": "11934",
+        "date": "2026-11-24",
+        "hint": 2,
+        "blocking": 0
+      }
+    ],
+    "errors": []
+  },
+  "depuracion": {
+    "tickets": [
+      {
+        "project": "ami",
+        "ticket": "11349",
+        "date": "2026-09-30",
+        "hint": 2,
+        "blocking": 0
+      },
+      {
+        "project": "aio",
+        "ticket": "11927",
+        "date": "2026-11-18",
+        "hint": 2,
+        "blocking": 0
+      }
+    ],
+    "errors": []
+  },
+  "lectura-de-codigo": {
+    "tickets": [
+      {
+        "project": "status",
+        "ticket": "11180",
+        "date": "2026-10-13",
+        "hint": 4,
+        "blocking": 0
+      }
+    ],
+    "errors": []
+  },
+  "offline-first-sincronizacion": {
+    "tickets": [
+      {
+        "project": "ami",
+        "ticket": "11349",
+        "date": "2026-09-30",
+        "hint": 2,
+        "blocking": 0
+      }
+    ],
+    "errors": [
+      "Pensó que cerrar sesión o reinstalar refresca los datos; lo que los refresca es volver a importar"
+    ]
+  },
+  "laravel-colas-jobs": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11411",
+        "date": "2026-10-19",
+        "hint": 2,
+        "blocking": 1
+      }
+    ],
+    "errors": []
+  },
+  "laravel-pruebas": {
+    "tickets": [
+      {
+        "project": "aio",
+        "ticket": "11411",
+        "date": "2026-10-19",
+        "hint": 3,
+        "blocking": 3
+      },
+      {
+        "project": "aio",
+        "ticket": "11927",
+        "date": "2026-11-18",
+        "hint": 4,
+        "blocking": 6
+      }
+    ],
+    "errors": [
+      "Escenario que no aislaba la regla: factory aleatoria, ids confundidos, caso faltante tapado con ?? null"
+    ]
+  }
+}

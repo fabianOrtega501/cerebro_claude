@@ -132,7 +132,7 @@ petición de texto con los dos datos libres.** Un solo intercambio, sin trampas.
 
 **Sobre el modo**: `entrega` es el flujo de siempre. `practica` significa que el ticket se hace
 como ejercicio —primero una clase de los temas que ejercita, después él teclea mientras yo guío
-con pistas graduadas y reviso— y lo desarrolla la skill `practice-ticket`. Se pregunta por ticket, no se deduce: un hotfix urgente no tiene por qué pagar
+con pistas graduadas y reviso— y lo desarrolla `development:develop-ticket` en modo guiado. Se pregunta por ticket, no se deduce: un hotfix urgente no tiene por qué pagar
 el costo de la práctica, y a la inversa, un ticket tranquilo es la ocasión de aprovecharlo.
 El modo **no** afecta el nombre de la rama ni ningún script.
 
@@ -260,7 +260,7 @@ de GitHub, porque sale de un documento del cliente):
 
 | Archivo | Para qué |
 |---|---|
-| `explicacion.html` | Primera lectura. Presentación autocontenida con el formato de `brain/learning/slides/laravel-colas-jobs.html`: flechas para avanzar, una idea por diapositiva, modo oscuro. Se abre con `xdg-open` |
+| `explicacion.html` | Primera lectura. Presentación autocontenida con el formato de las presentaciones de `development:practice` (`references/slides/laravel-colas-jobs.html`): flechas para avanzar, una idea por diapositiva, modo oscuro. Se abre con `xdg-open` |
 | `explicacion.md` | Consulta durante el desarrollo, con la vista previa de VS Code. Mismo contenido, diagramas en Mermaid |
 
 Estructura fija, en este orden:
@@ -337,11 +337,10 @@ después de que esta skill haya terminado.
 | Modo | Qué sigue |
 |---|---|
 | **Entrega** | Todo igual que siempre |
-| **Práctica** | Encadenar `practice-ticket`, que conduce el desarrollo entero. Si el lado es "los dos" o "no lo sé", el contrato lo sigue fijando `fullstack-ticket` y su resultado entra como insumo de la Fase 3 de `practice-ticket` |
+| **Práctica** | Encadenar `development:develop-ticket` en **modo guiado**, que conduce el desarrollo entero, incluido el contrato si toca los dos lados. La rama y la HU ya están: no se repiten. La clase y el registro los da `development:practice` |
 
 En modo práctica, el borrador del plan del paso 5 lo escribe **el usuario**; yo lo corrijo, dibujo
-el diagrama con sus decisiones ya corregidas y redacto el plan de construcción, como dice la Fase 4
-de `practice-ticket`.
+el diagrama con sus decisiones ya corregidas y redacto el plan de construcción.
 
 ## Lo que esta skill NO hace
 

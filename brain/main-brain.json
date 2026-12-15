@@ -1,8 +1,7 @@
 {
   "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": ["aio@0.8.0", "core@0.9.0", "development@0.25.0", "manuals@0.9.0"],
+  "installed": ["aio@0.8.0", "core@0.9.0", "development@0.26.0", "manuals@0.9.0"],
   "kept": {
-    "skills/practice-ticket": "Modo practica personal: registra en brain/learning. Decision del 2026-12-11.",
     "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
     "brain/lib/credentials.mjs": "credentialsFor() de los scripts propios.",
     "brain/lib/environments.mjs": "Guarda de ambientes de los conectores propios (assertEnvironment, dbConnection).",
@@ -40,6 +39,10 @@
       "skills/finish-development",
       "skills/review-overengineering",
       "skills/practice-ticket"
+    ],
+    "development:practice": [
+      "skills/practice-ticket",
+      "brain/learning"
     ],
     "development:peer-review": [
       "skills/peer-review"
@@ -122,6 +125,6 @@
     { "branch": "feature/fabian-peer-review-local-mode", "commit": "f2d2579", "plugin": "development", "version": "0.23.0", "piece": "skills/peer-review (lint por linea, modo propio sin pasos repetidos con HU vigente y MR existente, si antes de cambiar de rama y skip-worktree). Mezclada en qa en 43fa375", "status": "merged" },
     { "branch": "feature/fabian-fixed-config-paths", "commit": "9a0303a", "plugin": "development", "version": "0.24.0", "piece": "Rutas fijas: ~/.claude/projects.json en lugar de CREAR_HU_PROJECTS y cache/peer-reviews en lugar de PEER_REVIEW_PATH; un solo lector del mapa (tambien core 0.9.0). Mezclada en qa en 45e990f", "status": "merged" },
     { "branch": "feature/fabian-develop-ticket-closing", "commit": "5d52eac", "plugin": "development", "version": "0.25.0", "piece": "skills/start-development, skills/finish-development y skills/fullstack-ticket: base desde el nombre de la rama, plugins al dia, cierre seguido y control de cambios tras el push. Mezclada en qa en 1a9cea9", "status": "merged" },
-    { "branch": "feature/fabian-practice-mode", "commit": "d5416b7", "plugin": "development", "version": "0.26.0", "piece": "skills/practice-ticket, brain/learning y hooks/practice-unrecorded-notice.mjs: skill practice, avance en ~/.claude/learning y hook practice-notice", "status": "pending" }
+    { "branch": "feature/fabian-practice-mode", "commit": "d5416b7", "plugin": "development", "version": "0.26.0", "piece": "skills/practice-ticket, brain/learning y hooks/practice-unrecorded-notice.mjs: skill practice, avance en ~/.claude/learning y hook practice-notice. Mezclada en qa en 03db8b6; las piezas propias ya se retiraron", "status": "merged" }
   ]
 }

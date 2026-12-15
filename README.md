@@ -17,7 +17,7 @@ cerebro solo enlaza, no copia.
 |---|---|
 | Arrancar un desarrollo | `/start-development` (o con datos: `/start-development aio feature desa 10842 Descripcion`) |
 | Trabajar un ticket que toca front y back | `/fullstack-ticket aio` |
-| Hacer el ticket como ejercicio, con clase primero | `/practice-ticket` |
+| Hacer el ticket como ejercicio, con clase primero | `/development:develop-ticket`, en modo guiado |
 | Cerrar el desarrollo y subirlo | `/finish-development` |
 | Documentar una regla de negocio del back | `/development:update-tech-docs` |
 | Actualizar el manual de usuario | `/update-manual` |
@@ -65,7 +65,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | Skill | Para que | Perfil por proyecto |
 |---|---|---|
 | `start-development` | Checklist de arranque: proyecto, ramas al dia, crear rama, ticket y HU | usa `projects.json` |
-| `practice-ticket` | El ticket como ejercicio: clase primero, despues el usuario teclea y Claude guia | `brain/learning/` |
 | `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
@@ -86,7 +85,6 @@ tres `gen-*` son **manuales**: no se disparan solas nunca.
 |---|---|---|
 | `claude-upstream-notice` | Despues de `git pull`/`merge`/`rebase`, y de `fetch` en main-brain | Si el `.claude/` del repo, o la rama vigilada de main-brain, cambio, lo avisa y arranca `sync-brain` |
 | `brain-unpushed-notice` | Al terminar una respuesta | Avisa si el cerebro tiene algo sin commitear o sin subir a `backup`/`github`; calla si esa respuesta ya ofrecio el commit |
-| `practice-unrecorded-notice` | Al terminar una respuesta | Avisa si un ticket de practica se cerro sin registrar sus temas en el temario |
 | `standards-context` | Al abrir la sesion | Si el repo es de un proyecto con inventario (`brain/projects/<p>/standards/reuse.md`), pone en contexto su seccion **No se hace** y la ruta del inventario, para planear reutilizando. Si hay `standards/format.md` (herramientas de formato, que no se corre y como verificar solo la rama), tambien lo senala |
 
 Estas guardas ya no viven aqui: las traen los plugins de main-brain instalados. `core`: la de ambientes (`environment-guard`, `environment-activation`, `environment-start`) y `secrets-guard`. `development`: `standards-guard` (las reglas del equipo y las de cada repo en su `.claude/standards.json`), `bash-change-audit`, `co-author-guard`, `docs-on-push`, `sonar-read-only-guard`, `commit-message-guard`, `hu-pdf-guard`, `i18n-order-guard` (deniega la clave intercalada y la que repite un texto), `i18n-review-notice` (avisa de JSON roto, claves repetidas y paridad) y `bash-write-guard`, que actua en todos los repos porque `BASH_WRITES_GUARD=1` esta en `~/.claude/secrets.env`. El cerebro y main-brain quedan fuera de `commit-message-guard` con `"commit": false` en su `.claude/standards.json`. Los `.test.mjs` de `hooks/` son pruebas, no hooks.
@@ -143,7 +141,7 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `brain/upstream/` | Foto del `.claude/` de cada repo, y de los plugins de main-brain, en su ultima revision |
 | `brain/main-brain.json` | Plugins instalados, equivalencias entre skills del equipo y piezas propias, y aportes pendientes |
 | `brain/projects/<proy>/exploration/` | Mapa tecnico por modulo: donde esta cada endpoint, permiso y servicio |
-| `brain/learning/` | Modo practica: lecciones, temario, bitacoras y la marca de la practica en curso |
+| `learning/` | Avance del modo practica: temas y niveles, bitacoras, planes y presentaciones propias. Lo escribe `development:practice` |
 | `brain/testing/pending.md` | Cola de desarrollos cerrados con el set de pruebas pendiente |
 | `projects/<repo>/memory/` | Memorias **propias** del repo, mas enlaces a las del equipo. Las enlaza `plug.mjs` |
 | `<repo>/.claude/memory/` | Memorias **del equipo**: viven en el repo, versionadas. Unica cosa que el cerebro escribe ahi |
