@@ -242,9 +242,8 @@ En la misma interacción en que se presente el resumen de la HU, preguntar:
   escribir código. Proponer, no arrancar sola: para un ajuste puntual no compensa, y ahí se hace
   el ticket y se guarda lo aprendido al cerrar.
 
-**Y leer el inventario de lo reutilizable del proyecto**, si existe:
-`brain/projects/<proy>/standards/reuse.md`. Dice qué pieza ya resuelve cada necesidad común y qué no
-se hace en ese repo. Es lo que permite que el plan nazca reutilizando, en vez de corregirlo después
+**Y leer la memoria del repo** (`.claude/memory/`) y su `CLAUDE.md`: dicen qué pieza ya resuelve
+cada necesidad común y qué no se hace en ese repo. Es lo que permite que el plan nazca reutilizando, en vez de corregirlo después
 en la revisión.
 
 ## Paso 4b — Explicar la HU antes del plan

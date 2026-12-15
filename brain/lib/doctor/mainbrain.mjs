@@ -23,7 +23,7 @@ function readJson(path, fallback) {
 /**
  * Rutas existentes de una pieza del cerebro; admite un `*` por segmento.
  * @param {string} root - Raiz del cerebro
- * @param {string} piece - Ruta relativa, por ejemplo `brain/projects/*\/standards/rules.json`
+ * @param {string} piece - Ruta relativa, por ejemplo `brain/projects/*\/manual`
  * @returns {string[]}
  */
 function expandPiece(root, piece) {

@@ -16,7 +16,8 @@ se pida:
   el `.claude/standards.json` del repo (si vale para todos los proyectos, se propone como regla del
   equipo en `development` con `contribute-main-brain`), probada con casos que deben negarse y casos
   que deben pasar.
-- Lo que pide criterio: línea en «No se hace» de `brain/projects/aio/standards/reuse.md`.
+- Lo que pide criterio: una memoria en el `.claude/memory/` del repo, con su línea en `MEMORY.md`
+  (va con el commit del ticket).
 - Un punto en la lista de [[revision-de-pares-propia]], citando el ticket y el revisor.
 
 Después se pasan las reglas nuevas sobre todo el diff de la rama, para encontrar otros casos que el

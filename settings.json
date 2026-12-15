@@ -69,11 +69,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$HOME/.claude/hooks/standards-context.mjs\"",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "node \"$HOME/.claude/hooks/pending-memories.mjs\"",
             "timeout": 10
           }

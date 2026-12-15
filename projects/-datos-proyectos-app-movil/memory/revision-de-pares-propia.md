@@ -6,9 +6,9 @@ metadata:
 ---
 
 Antes de proponer el commit de un desarrollo en AMI se revisa el diff completo con esta lista. Cada
-punto salió de un comentario real; el detalle y el porqué están en «No se hace» de
-`brain/projects/ami/standards/reuse.md`, y lo mecánico lo niega `standards-guard` con
-el `.claude/standards.json` de app-movil.
+punto salió de un comentario real; el detalle y el porqué están en las memorias de app-movil
+(`.claude/memory/`; mientras no entren, en `brain/pending-memories/app-movil/`), y lo mecánico lo
+niega `standards-guard` con el `.claude/standards.json` de app-movil.
 
 Del MR 734 (ticket 12060, Steveen, 2026-12-10):
 

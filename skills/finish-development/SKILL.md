@@ -110,8 +110,8 @@ líneas **añadidas**. Revisar el diff completo, no solo esa lista: es una red d
 sustituto de leer lo que se escribió.
 
 Quitar lo que sobre y dar formato **solo a los archivos de la rama**. Antes se lee
-`~/.claude/brain/projects/<p>/standards/format.md`: dice qué formateador hay, qué no se corre y el
-comando que verifica sin corregir. Un script `lint` suele traer `--fix` sobre todo el repo. **No
+la memoria del repo (`.claude/memory/`): dice qué formateador hay, qué no se corre y el comando que
+verifica sin corregir. Un script `lint` suele traer `--fix` sobre todo el repo. **No
 reescribir de paso cosas que no son del ticket**: un cierre no es una refactorización.
 
 Después, **correr siempre** la skill `development:review-overengineering` sobre el diff de la rama: es
@@ -197,8 +197,8 @@ Corre el ESLint del repo (con la versión de Node de su `.nvmrc`) y sale con 1 s
 una línea propia. **Se juzga por línea tocada, no por el total del archivo**: en un archivo que ya
 arrastra errores, bajar el total no basta, porque los errores nuevos se esconden detrás de los que se
 quitaron. Así llegó al MR del 12029 un comentario por comillas dobles y una coma final que la
-comparación de totales había dado por buenas (lo pidió Fabian el 2026-12-10). Si `standards/format.md`
-del proyecto trae otro comando, ese manda. Si el repo no tiene ESLint, el script sale con 2: se dice
+comparación de totales había dado por buenas (lo pidió Fabian el 2026-12-10). Si la memoria del
+repo trae otro comando, ese manda. Si el repo no tiene ESLint, el script sale con 2: se dice
 y se sigue; no se instala nada en el cierre.
 
 ## Fase 2b — Prueba integral

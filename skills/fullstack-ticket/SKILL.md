@@ -76,7 +76,7 @@ marca el patrón a seguir; copiarlo vale más que inventar.
 
 El `NOTES.md` dice dónde mirar en cada lado y qué trampas de nombres tiene ese proyecto.
 
-**Leer el inventario de lo reutilizable**, `brain/projects/<proyecto>/standards/reuse.md`, si existe.
+**Leer la memoria de cada repo** (`.claude/memory/`): dice qué se reutiliza y qué no se hace.
 El contrato y el plan de la Fase 3 llevan la tabla **Se reutiliza / No se implementa / Se escribe
 nuevo** que describe `start-development` en su Paso 5.
 
