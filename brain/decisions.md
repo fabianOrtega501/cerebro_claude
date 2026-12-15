@@ -28,6 +28,13 @@ fecha van aqui.
   `docblock-void-return`; aio-app, aio-backend, app-movil, epsilon y epsilon-backend declaran sus
   reglas en su `.claude/standards.json`. Se acepto la regla del equipo de 3 parametros sin contar
   constructores. Status, SGH, SIPA y Ruta+ pierden `docblock-params` hasta tener su `standards.json`.
+- **2026-12-15 — Se retiro la `peer-review` propia a favor de `development:peer-review`.** `development`
+  0.23.0 trae el lint por linea, el modo propio sin pasos repetidos y el si antes de cambiar de rama.
+  `finish-development` revisa encima las reglas personales, que mandan si chocan.
+  `development` 0.24.0 fija las rutas en lugar de pedir claves: el mapa de proyectos en
+  `~/.claude/projects.json`, que genera `sync-directories.mjs` desde `brain/projects.json`, y los
+  informes en `cache/peer-reviews/`. Queda fuera la regla de constantes y propiedades sin docblock: se
+  propuso al equipo en el MR.
 - **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
   skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
   cada paso sigue en el CLAUDE.md hasta que entre al plugin.

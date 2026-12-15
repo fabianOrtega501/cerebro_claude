@@ -18,6 +18,11 @@ regla aqui, su historia va alla, no aqui.
   `sync-brain`, contra `upstream.ref` de `projects.json` (`origin/qa` mientras sea la base). Enviar:
   **solo con `contribute-main-brain`**, rama `feature/*` desde `origin/qa`, MR hacia `qa` que abre
   Fabian. Nunca se escribe en `qa` ni en `prod` ni se mergea; rama, commit y push piden cada uno su si.
+- **El objetivo es que `~/.claude` quede como lo deja la instalacion de main-brain**: la configuracion
+  de cada quien, `cache/` y lo de Claude Code. Cada pieza del cerebro se aporta a main-brain o se
+  retira; solo se queda lo personal (modo practica, el computador). main-brain se organiza por modulos,
+  entendible y facil de usar para el equipo: si algo exige configurar de mas o explicar mucho, se
+  simplifica antes de aportarlo.
 - Ningun plugin de main-brain lee `~/.claude/brain`. Una skill de plugin no pisa a una propia: no se
   instala un plugin que duplica una pieza propia sin decidir cual se retira.
 

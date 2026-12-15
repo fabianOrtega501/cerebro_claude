@@ -120,10 +120,11 @@ los que el usuario elija. No se pasa a la Fase 2 sin haberla corrido.
 
 ## Fase 1b — Revisión de pares propia
 
-Después de `development:review-overengineering`, **correr siempre** la skill `peer-review` en su **modo propio**
-sobre cada repo del ticket: la rama actual con lo que está sin commit, contra las reglas del repo, las
-del equipo y las del usuario, incluida la lista de la memoria del proyecto (en AIO,
-`revision-de-pares-propia`) punto por punto. Se le muestran a Fabian los hallazgos por nivel; **lo que
+Después de `development:review-overengineering`, **correr siempre** `development:peer-review` en su
+**modo propio** sobre cada repo del ticket: la rama actual con lo que está sin commit, contra las reglas
+del repo y las del equipo. Encima se revisan, punto por punto, las reglas personales que el plugin no
+conoce: el `~/.claude/CLAUDE.md` y la lista de la memoria del proyecto (en AIO,
+`revision-de-pares-propia`). Si una choca con la del plugin, manda la personal. Se le muestran a Fabian los hallazgos por nivel; **lo que
 «Impide aprobar» o «Debe corregirse» se corrige, o él lo acepta de forma explícita, antes de pasar a la
 Fase 2**. No se propone el commit sin esta revisión, aunque salga sin hallazgos.
 

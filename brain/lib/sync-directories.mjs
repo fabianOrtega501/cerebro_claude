@@ -13,11 +13,14 @@
  *   node sync-directories.mjs --check   no escribe; sale 1 si esta desincronizado
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { BRAIN_DIR } from "./upstream.mjs";
 
 const SETTINGS = join(BRAIN_DIR, "..", "settings.json");
+const PLUGIN_PROJECTS = join(BRAIN_DIR, "..", "projects.json");
+const NOT_APPS = new Set(["main-brain", "infra", "manuales"]);
+const PLUGIN_ROLES = { back: "api" };
 
 /** Repos de todos los proyectos registrados, en el orden en que estan declarados. */
 export function declaredRepos() {
@@ -48,10 +51,55 @@ export function syncDirectories({ check = false } = {}) {
 	return { changed, added, removed, total: wanted.length };
 }
 
+/**
+ * Lado de cada repo del proyecto segun su `stack.json`; sin el, el nombre de la carpeta.
+ * @param {string} key - Clave del proyecto en `projects.json`
+ * @param {string[]} repos - Rutas de sus repos
+ * @return {Object<string, string>}
+ */
+function projectPaths(key, repos) {
+	const stackFile = join(BRAIN_DIR, "projects", key, "stack", "stack.json");
+	const roles = existsSync(stackFile) ? JSON.parse(readFileSync(stackFile, "utf8")).repos : [];
+
+	return Object.fromEntries(repos.map(repo => {
+		const role = roles.find(item => item.path === repo)?.role;
+
+		return [PLUGIN_ROLES[role] ?? role ?? basename(repo), repo];
+	}));
+}
+
+/**
+ * Escribe `~/.claude/projects.json`, el mapa de proyectos de los plugins, desde `brain/projects.json`.
+ * @return {{changed: boolean, file: string}}
+ */
+export function syncPluginProjects() {
+	const registry = JSON.parse(readFileSync(join(BRAIN_DIR, "projects.json"), "utf8")).projects;
+	const apps = Object.entries(registry).filter(([key]) => !NOT_APPS.has(key));
+	const proyectos = Object.fromEntries(apps.map(([key, project]) => {
+		const paths = projectPaths(key, project.repos);
+
+		return [key, { label: project.label, components: Object.keys(paths), paths }];
+	}));
+	const manuales = Object.fromEntries((registry.manuales?.repos ?? []).map(repo => [basename(repo), repo]));
+	const content = `${JSON.stringify({ $comment: "Generado por brain/lib/sync-directories.mjs desde brain/projects.json; no se edita a mano.", manuales, proyectos }, null, 2)}\n`;
+	const changed = !existsSync(PLUGIN_PROJECTS) || readFileSync(PLUGIN_PROJECTS, "utf8") !== content;
+
+	if (changed)
+		writeFileSync(PLUGIN_PROJECTS, content);
+
+	return { changed, file: PLUGIN_PROJECTS };
+}
+
 // Como script suelto reporta; importado desde `plug.mjs` solo devuelve el resultado.
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const check = process.argv.includes("--check");
 	const result = syncDirectories({ check });
+
+	if (!check) {
+		const projects = syncPluginProjects();
+
+		console.log(`${projects.file}: ${projects.changed ? "actualizado" : "al dia"}.`);
+	}
 
 	if (!result.changed) console.log(`additionalDirectories al dia (${result.total} repos).`);
 	else if (check) console.log(`DESINCRONIZADO: sobran ${result.removed.length}, faltan ${result.added.length}. Corre sync-directories.mjs.`);

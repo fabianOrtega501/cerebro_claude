@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-03T16:47:36.251Z
 ---
 
-Cuando la revisión de pares propia (`peer-review` en modo propio) deja hallazgos y se corrigen, **se vuelve
+Cuando la revisión de pares propia (`development:peer-review` en modo propio) deja hallazgos y se corrigen, **se vuelve
 a correr la revisión completa** sobre el diff ya corregido, antes de la revisión de sobreingeniería, la
 prueba integral o el commit. Se repite hasta que una pasada no traiga hallazgos nuevos de «Impide aprobar»
 o «Debe corregirse».

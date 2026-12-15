@@ -26,7 +26,7 @@ cerebro solo enlaza, no copia.
 | Armar la diapositiva del sprint | `/development:gen-sprint-summary` |
 | Entender un modulo antes de tocarlo | `/explore-module` |
 | Guardar algo que no quiero repetir | `/manage-memory` |
-| Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/peer-review <ticket>` |
+| Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/development:peer-review <ticket>` |
 | Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/development:impact-test` |
 | Saber si el cerebro esta sano | `/brain-doctor` |
 | Saber por que el computador esta lento, o como van actualizaciones y componentes | `/diagnose-machine` |
@@ -69,7 +69,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
-| `peer-review` | Revision de pares: manual con el numero de ticket (Mantis o GLPI), sobre las ramas del companero, con informe para el; y modo propio, que `finish-development` corre siempre antes del commit de cierre. En GitLab solo lee | `brain/peer-reviews/` (fuera de git) |
 | `exploration-memory` | El mapa tecnico de un modulo, para no releer el mismo codigo cada ticket | `<proy>/exploration/` |
 | `explore-module` | Decide si vale la pena mapear un modulo y coordina al explorador | `<proy>/exploration/` |
 | `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
