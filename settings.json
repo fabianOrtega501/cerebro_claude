@@ -85,7 +85,8 @@
     "core@main-brain": true,
     "development@main-brain": true,
     "manuals@main-brain": true,
-    "aio@main-brain": true
+    "aio@main-brain": true,
+    "tabhands@main-brain": true
   },
   "extraKnownMarketplaces": {
     "main-brain": {
@@ -103,5 +104,12 @@
     }
   },
   "theme": "dark",
-  "switchModelsOnFlag": true
+  "switchModelsOnFlag": true,
+  "pluginConfigs": {
+    "tabhands@main-brain": {
+      "options": {
+        "headless": false
+      }
+    }
+  }
 }

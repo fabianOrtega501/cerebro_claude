@@ -62,7 +62,7 @@ flowchart TD
 
     PUSH -->|"hook<br/>docs-on-push"| H1{{"Quedo documentacion<br/>sin actualizar?"}}
     H1 ==>|"cambio regla de negocio"| UTD["<b>update-tech-docs</b><br/>docs/ del backend"]
-    H1 ==>|"cambio una pantalla"| UM["<b>update-manual</b><br/>manual web, capturas reales"]
+    H1 ==>|"cambio una pantalla"| UM["<b>manuals:update-manual</b><br/>manual web, capturas reales"]
 
     PULL -->|"hook<br/>claude-upstream-notice"| H2{{"Cambio el .claude/<br/>del repo?"}}
     H2 ==> SB["<b>sync-brain</b><br/>clasifica y recomienda"]
@@ -184,13 +184,13 @@ Lo que **no** hace: no commitea, no empuja, no resuelve divergencias, no borra r
 | Momento | Skill | Como llega |
 |---|---|---|
 | Antes de escribir codigo | `start-development` | La pides tu |
-| Hay que ubicarse en un modulo | `exploration-memory` | Se consulta al empezar; se actualiza al cerrar |
-| El modulo del ticket no esta mapeado | `explore-module` | La propone `start-development`, o la pides |
+| Hay que ubicarse en un modulo | `development:explore-module` | Se consulta al empezar; se actualiza al cerrar |
+| El modulo del ticket no esta mapeado | `development:explore-module` | La propone `start-development`, o la pides |
 | El ticket se hace como ejercicio (clase + desarrollo tuyo) | `development:develop-ticket`, modo guiado | Encadenada si elegiste modo practica |
 | El ticket cruza front y back | `fullstack-ticket` | Encadenada, o la pides |
 | A mitad del desarrollo aparece el otro lado | `fullstack-ticket` | Reclasificacion: se avisa, se crea la rama que falta y se entra por la Fase 3 |
 | Cambio una regla de negocio del back | `update-tech-docs` | Hook del push, o la pides |
-| Cambio algo que el usuario ve | `update-manual` | Hook del push, o al cerrar `fullstack-ticket` |
+| Cambio algo que el usuario ve | `manuals:update-manual` | Hook del push, o al cerrar `fullstack-ticket` |
 | Un pull trajo cambios en `.claude/` | `sync-brain` | Hook del pull |
 | Un `fetch` de main-brain trajo cambios en sus plugins | `sync-brain` | Hook del fetch, o la pides |
 | Algo del cerebro debe compartirse con el equipo | `contribute-main-brain` | La pides tu |

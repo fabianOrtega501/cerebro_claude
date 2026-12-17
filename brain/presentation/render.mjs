@@ -8,7 +8,7 @@
  *   node render.mjs --salida <dir>   donde dejar el PNG
  */
 
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { homedir } from "node:os";
@@ -41,8 +41,10 @@ process.env.CHROME_PATH ||= "/snap/bin/brave";
 process.env.TMPDIR ||= join(homedir(), "aio-shots", "tmp");
 mkdirSync(process.env.TMPDIR, { recursive: true });
 
+const installed = JSON.parse(readFileSync(join(HERE, "../../plugins/installed_plugins.json"), "utf8"));
+const core = installed.plugins["core@main-brain"].find(p => p.scope === "user");
 const { launchChrome, connectPage, setViewport, screenshot, closeBrowser, waitUntil } =
-	await import(join(HERE, "../../skills/update-manual/lib/browser.mjs"));
+	await import(join(core.installPath, "lib/browser.mjs"));
 
 let chrome = null;
 let cdp = null;

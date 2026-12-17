@@ -13,10 +13,8 @@ vive un nivel mas arriba.
 |---|---|
 | `projects.json` | Que repos componen cada proyecto. **Registro unico**, se edita a mano |
 | `lib/` | Motores compartidos: `projects`, `secrets`, `credentials`, `upstream`, `plug`, `sync-directories` |
-| `projects/<proy>/manual/` | Perfil del manual de usuario. Lo carga `update-manual` |
 | `projects/<proy>/stack/` | Perfil full-stack: repos, comandos, verificador. Lo carga `fullstack-ticket` |
 | `projects/<proy>/docs/` | Perfil de documentacion tecnica. Lo carga `update-tech-docs` |
-| `projects/<proy>/exploration/` | Mapa tecnico por modulo. Lo carga `exploration-memory` |
 | `projects/<proy>/skills/local-*` | Skills de un solo proyecto. Se enchufan con `plug.mjs` |
 | `projects/_template/` | Plantillas para agregar un proyecto |
 | `sprints/` | El texto de la retrospectiva de cada sprint, que escribe `gen-sprint-summary` |
@@ -29,8 +27,8 @@ vive un nivel mas arriba.
 un proyecto *trabaje* sobre un repo ajeno se declara en su `stack/stack.json`: AMI comparte
 `aio-backend`, que es de AIO.
 
-**Motor + perfil.** `update-manual`, `fullstack-ticket` y `update-tech-docs` son transversales pero
-necesitan saber de cada proyecto. Agregar un proyecto a cualquiera de ellas es **escribir su
+**Motor + perfil.** `fullstack-ticket` es transversal pero
+necesita saber de cada proyecto. Agregar un proyecto es **escribir su
 perfil**, nunca tocar el motor. Si hace falta tocar el motor, casi siempre significa que lo que
 estas metiendo ahi es conocimiento que va en el perfil.
 

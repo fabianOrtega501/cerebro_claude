@@ -1,0 +1,1 @@
+- [Mapa del repo soporte](mapa-repo-soporte.md) — ETL de SGH y scripts de base por aplicativo; trae credenciales escritas

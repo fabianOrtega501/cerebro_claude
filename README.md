@@ -20,11 +20,11 @@ cerebro solo enlaza, no copia.
 | Hacer el ticket como ejercicio, con clase primero | `/development:develop-ticket`, en modo guiado |
 | Cerrar el desarrollo y subirlo | `/finish-development` |
 | Documentar una regla de negocio del back | `/development:update-tech-docs` |
-| Actualizar el manual de usuario | `/update-manual` |
+| Actualizar el manual de usuario | `/manuals:update-manual` |
 | Redactar un control de cambios | `/development:gen-changes-controls` |
 | Armar el set de pruebas | `/development:gen-test-set` |
 | Armar la diapositiva del sprint | `/development:gen-sprint-summary` |
-| Entender un modulo antes de tocarlo | `/explore-module` |
+| Entender un modulo antes de tocarlo | `/development:explore-module` |
 | Guardar algo que no quiero repetir | `/manage-memory` |
 | Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/development:peer-review <ticket>` |
 | Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/development:impact-test` |
@@ -67,9 +67,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `start-development` | Checklist de arranque: proyecto, ramas al dia, crear rama, ticket y HU | usa `projects.json` |
 | `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
 | `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
-| `update-manual` | Manual de usuario: capturas reales con Chrome y copia al repo del manual | `<proy>/manual/` |
-| `exploration-memory` | El mapa tecnico de un modulo, para no releer el mismo codigo cada ticket | `<proy>/exploration/` |
-| `explore-module` | Decide si vale la pena mapear un modulo y coordina al explorador | `<proy>/exploration/` |
 | `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
 | `sync-brain` | Contrastar el `.claude/` de un repo, o los plugins de main-brain (rama de `projects.json`), contra el cerebro y decidir que absorber; cierra con Doctor | `brain/upstream/` |
 | `contribute-main-brain` | Llevar un aporte del cerebro a main-brain: rama desde `origin/qa`, limpieza de lo personal, version, validacion, commit y push con permiso, y el texto del MR | `brain/main-brain.json` |
@@ -108,7 +105,6 @@ transcript: el transcript se escribe de forma asincrona y puede no tener todavia
 | Agente | Modelo | Para que |
 |---|---|---|
 | `branch-starter` | Sonnet | La parte mecanica del arranque: actualizar ramas y crear la rama |
-| `module-explorer` | Sonnet | Mapea un modulo leyendo los dos repos, en solo lectura. Devuelve el veredicto; el mapa queda en el archivo |
 
 Una skill **no puede** cambiar el modelo de la sesion; solo `/model` lo hace. Un subagente si corre
 en el modelo que se le indique, y de ahi sale el reparto: lo mecanico en Sonnet, el analisis en la
@@ -137,10 +133,9 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `brain/lib/machine-check.mjs` | El diagnostico del computador, con sus modulos en `brain/lib/machine/`. Solo lee, sin sudo |
 | `brain/machine/history/` | Una foto por diagnostico, para comparar. **Fuera del control de versiones** |
 | `pc-linux/` | Manuales para instalar y configurar el computador. **Aparte de los desarrollos** |
-| `brain/projects/<proy>/` | Perfiles: `manual/`, `stack/`, `docs/`, `skills/local-*` |
+| `brain/projects/<proy>/` | Perfiles: `stack/`, `docs/`, `skills/local-*` |
 | `brain/upstream/` | Foto del `.claude/` de cada repo, y de los plugins de main-brain, en su ultima revision |
 | `brain/main-brain.json` | Plugins instalados, equivalencias entre skills del equipo y piezas propias, y aportes pendientes |
-| `brain/projects/<proy>/exploration/` | Mapa tecnico por modulo: donde esta cada endpoint, permiso y servicio |
 | `learning/` | Avance del modo practica: temas y niveles, bitacoras, planes y presentaciones propias. Lo escribe `development:practice` |
 | `brain/testing/pending.md` | Cola de desarrollos cerrados con el set de pruebas pendiente |
 | `projects/<repo>/memory/` | Memorias **propias** del repo, mas enlaces a las del equipo. Las enlaza `plug.mjs` |
@@ -176,11 +171,11 @@ reescribirla para quitarle lo especifico.
 
 ### El patron de "motor + perfil"
 
-`update-manual` y `fullstack-ticket` son transversales pero necesitan saber de
-cada proyecto (`development:update-tech-docs` ya lee el `.claude/tech-docs.json` de cada repo). En vez de duplicarlas: el procedimiento vive una vez en `skills/`, y lo especifico
+`fullstack-ticket` es transversal pero necesita saber de
+cada proyecto (`development:update-tech-docs` ya lee el `.claude/tech-docs.json` de cada repo). En vez de duplicarla: el procedimiento vive una vez en `skills/`, y lo especifico
 en un perfil bajo `brain/projects/<proy>/`.
 
-Agregar un proyecto a cualquiera de ellas es **escribir su perfil**. Si al hacerlo hace falta tocar
+Agregar un proyecto es **escribir su perfil**. Si al hacerlo hace falta tocar
 el motor, casi siempre significa que lo que estas metiendo ahi es conocimiento que va en el perfil.
 
 ---
@@ -326,7 +321,7 @@ sesion. Las skills si se recogen en caliente.
 9222 (con Chrome de snap no se pueden matar por senal):
 
 ```bash
-node ~/.claude/skills/update-manual/lib/close-orphans.mjs
+node "$R" close-orphans     # $R: el runner que indica manuals:update-manual
 ```
 
 **Que proyecto ve Claude desde aqui:** `node ~/.claude/brain/lib/projects.mjs`

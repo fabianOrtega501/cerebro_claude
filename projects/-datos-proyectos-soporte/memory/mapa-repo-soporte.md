@@ -1,4 +1,10 @@
-# Mapa del repo soporte
+---
+name: mapa-repo-soporte
+description: Qué guarda el repo soporte (ETL de SGH de AIO, scripts de base por aplicativo) y dónde está cada carpeta; trae credenciales escritas
+metadata:
+  type: reference
+---
+
 
 > Repo `devops/soporte` (GitLab interno), clonado en `/datos/proyectos/soporte`. Rama base `main`.
 > Explorado el 2026-11-10, a nivel de carpeta: dice dónde está cada cosa, no qué hace cada script.

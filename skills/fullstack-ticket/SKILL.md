@@ -127,7 +127,7 @@ ticket haya tocado, probar el endpoint de verdad y ver la pantalla real.
   no la skill.
 - Al describir cada MR, mencionar el del otro repo: son independientes para revisarlos, pero **la
   funcionalidad solo existe con los dos desplegados**. Hay que coordinar el orden de mezcla.
-- Si cambió algo que el usuario ve, **ofrecer la skill `update-manual`**.
+- Si cambió algo que el usuario ve, **ofrecer la skill `manuals:update-manual`**.
 - Lo demás específico del cierre está en el `NOTES.md`.
 - Si tocaste esta skill o el stack de un proyecto, **ofrece commitear el cerebro**: primero se
   corre `node ~/.claude/brain/lib/doctor.mjs` y su resultado se muestra con el mensaje propuesto;

@@ -8,7 +8,7 @@ metadata:
 > Copia identica en los `memory/` de **aio-app** y **aio-backend**, para que un ticket fullstack la
 > vea desde cualquiera de los dos. Si cambias una, cambia la otra.
 
-Cualquier script que use `launchChrome` de `~/.claude/skills/update-manual/lib/browser.mjs`
+Cualquier script que use `launchChrome` de `lib/browser.mjs` del plugin `core`
 —capturas del manual, humo test de `finish-development`, validaciones de UI a mano— necesita:
 
 ```bash

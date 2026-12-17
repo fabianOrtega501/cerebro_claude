@@ -35,6 +35,12 @@ fecha van aqui.
   `~/.claude/projects.json`, que genera `sync-directories.mjs` desde `brain/projects.json`, y los
   informes en `cache/peer-reviews/`. Queda fuera la regla de constantes y propiedades sin docblock: se
   propuso al equipo en el MR.
+- **2026-12-17 — Se retiraron `explore-module`, `exploration-memory`, `module-explorer` y `update-manual`
+  propios.** `development` 0.27.0 trae `explore-module` con los mapas en `mapas/` de manual-tecnico, y
+  `manuals` 0.10.0 lee los guiones de `capturas/` de manua-web y del `.claude/manual` de cada repo; los
+  dos MR ya estan en `qa`. Se compararon archivo por archivo antes de borrar: el unico guion sin copia,
+  `public/citizen-portal/capture-verification.mjs` de AIO, queda en `cache/pending-manual/` hasta
+  llevarlo a manua-web. El mapa del repo `soporte` no es de un aplicativo y paso a memoria propia.
 - **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
   skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
   cada paso sigue en el CLAUDE.md hasta que entre al plugin.

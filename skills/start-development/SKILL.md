@@ -231,16 +231,15 @@ En la misma interacción en que se presente el resumen de la HU, preguntar:
 2. **Módulo o pantalla de referencia**, si conoce alguno parecido. Copiar el patrón que ya existe
    vale más que inventar.
 
-**Con el módulo ya identificado, mirar si el cerebro lo tiene mapeado**:
-`brain/projects/<proy>/exploration/index.md`.
+**Con el módulo ya identificado, mirar si ya está mapeado** con `development:explore-module` (los
+mapas viven en `mapas/<aplicativo>/` de manual-tecnico).
 
-- Si está `explorado`, **leer su archivo antes de abrir el código**: ahí está qué endpoint atiende
-  cada acción, qué permiso la exige y qué servicio la resuelve. Eso ahorra media exploración.
-- Si está `importado, sin verificar`, sirve de punto de partida pero **hay que verificar lo que se
-  vaya a tocar**.
-- Si no está y el ticket va a recorrer el módulo entero, **proponer `explore-module`** antes de
-  escribir código. Proponer, no arrancar sola: para un ajuste puntual no compensa, y ahí se hace
-  el ticket y se guarda lo aprendido al cerrar.
+- Si está, **leer su mapa antes de abrir el código**: ahí está qué endpoint atiende cada acción, qué
+  permiso la exige y qué servicio la resuelve. Eso ahorra media exploración. Lo que se vaya a tocar
+  se verifica igual.
+- Si no está y el ticket va a recorrer el módulo entero, **proponer mapearlo** antes de escribir
+  código. Proponer, no arrancar sola: para un ajuste puntual no compensa, y ahí se hace el ticket y
+  se guarda lo aprendido al cerrar.
 
 **Y leer la memoria del repo** (`.claude/memory/`) y su `CLAUDE.md`: dicen qué pieza ya resuelve
 cada necesidad común y qué no se hace en ese repo. Es lo que permite que el plan nazca reutilizando, en vez de corregirlo después

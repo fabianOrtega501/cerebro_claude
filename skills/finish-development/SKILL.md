@@ -21,7 +21,7 @@ finish-development»), el cierre corre entero y en este orden, **sin pedir confi
 2b. Alertas de SonarQube, `development:sonar-check` en modo corrección (Fase 1c).
 3. Verificación: build, lint, pruebas y prueba integral (Fases 2 y 2b).
 4. Documentación técnica, `development:update-tech-docs` (Fase 7a).
-5. Actualización de manuales, `update-manual` (Fase 7a).
+5. Actualización de manuales, `manuals:update-manual` (Fase 7a).
 6. Commit, integrar la base, verificar de nuevo y push de todos los repos a la vez (Fases 3 a 6 y 8).
    **Es el único paso que se detiene**: el commit y el push los aprueba Fabian, siempre.
 7. Control de cambios con `development:gen-changes-controls`, contra lo que se subió (Fase 8b). Sin él no se
@@ -304,7 +304,7 @@ Van antes del commit para que todo se suba en un solo push. Se ejecutan sin preg
 | Si el desarrollo cambió | Se ejecuta |
 |---|---|
 | Una **regla de negocio, máquina de estados o integración** | `development:update-tech-docs`, en el mismo commit que el código |
-| **Lo que el usuario ve**: vistas, tablas, modales, textos, flujos | `update-manual` |
+| **Lo que el usuario ve**: vistas, tablas, modales, textos, flujos | `manuals:update-manual` |
 
 El manual vive en otro repo, en su propia rama nacida de `qa` (mismo nombre que esta, por
 defecto), lleva su propio commit y las capturas hay que revisarlas a ojo. No es automático y no
