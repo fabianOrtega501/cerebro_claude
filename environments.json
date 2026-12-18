@@ -7,20 +7,23 @@
   },
   "environments": {
     "desa": {
-      "hosts": ["172.17.10.15", "aioapidesa.datint.co"],
+      "hosts": ["172.17.10.15", "aioapidesa.datint.co", "aio-api-desa.datint.co", "aio-app-desa.datint.co", "status-api-desa.datint.co", "status-app-desa.datint.co", "sipa-app-desa.datint.co", "epsilon-api-desa.datint.co", "epsilon-app-desa.datint.co", "status-api-oracle-desa.datint.co", "status-app-oracle-desa.datint.co", "rutamas-desa.datint.co"],
       "ssh": [],
       "databases": [
         { "host": "172.17.10.14", "port": "5432", "db": "sgh-desa" },
-        { "host": "172.17.10.14", "port": "5432", "db": "corporativo-desa" }
+        { "host": "172.17.10.14", "port": "5432", "db": "corporativo-desa" },
+        { "host": "172.17.11.101", "port": "5432", "db": "aio_desa" },
+        { "host": "172.17.11.101", "port": "5432", "db": "status_desa" }
       ],
       "paths": [],
       "mcp": []
     },
     "qa": {
-      "hosts": ["status-api-qa.datint.co"],
+      "hosts": ["aio-api-qa.datint.co", "aio-app-qa.datint.co", "status-api-qa.datint.co", "status-app-qa.datint.co", "sipa-app-qa.datint.co", "epsilon-api-qa.datint.co", "epsilon-app-qa.datint.co", "status-api-oracle-qa.datint.co", "status-app-oracle-qa.datint.co", "docs-qa.datint.co", "manual-qa.datint.co", "gps-tracker-qa.datint.co", "rutamas-qa.datint.co"],
       "ssh": [],
       "databases": [
         { "host": "172.17.10.14", "port": "5432", "db": "status-qa" },
+        { "host": "172.17.11.101", "port": "5432", "db": "status_qa" },
         { "host": "172.17.10.14", "port": "5432", "db": "sgh-qa" }
       ],
       "paths": [],
@@ -28,7 +31,7 @@
     },
     "pre": { "hosts": [], "ssh": [], "databases": [], "paths": [], "mcp": [] },
     "prod": {
-      "hosts": [],
+      "hosts": ["aio-api.fabricadesoftware.co", "aio-app.fabricadesoftware.co", "status-api.fabricadesoftware.co", "status-app.fabricadesoftware.co", "status-api-acuagyr.fabricadesoftware.co", "status-app-acuagyr.fabricadesoftware.co", "epsilon-api.fabricadesoftware.co", "epsilon-app.fabricadesoftware.co", "docs.fabricadesoftware.co", "manual.fabricadesoftware.co", "gps-tracker.fabricadesoftware.co"],
       "ssh": [],
       "databases": [
         { "host": "192.168.100.206", "port": "5432", "db": "postgres" }
