@@ -24,14 +24,6 @@
 		"sipa": {
 			"path": "/datos/proyectos/sipa",
 			"baseline": "feature/11180-fabian-originDesa-AjusteCalculoPromedioToneladas"
-		},
-		"status-api": {
-			"path": "/datos/proyectos/status-full/status-api",
-			"baseline": "feature/12029-fabian-originDesa-CreacionResponsable"
-		},
-		"status-frontend": {
-			"path": "/datos/proyectos/status-full/status-frontend",
-			"baseline": "feature/12029-fabian-originDesa-CreacionResponsable"
 		}
 	}
 }
