@@ -1,19 +1,27 @@
 {
-  "_comment": "Registro de proyectos del cerebro. Un proyecto agrupa uno o varios repos (aio son dos: front y back). Las skills de brain/projects/<proyecto>/skills/ se enchufan a TODOS los repos del proyecto. Editar a mano y correr: node ~/.claude/brain/lib/plug.mjs",
+  "_comment": "Registro de proyectos del cerebro. Un proyecto agrupa uno o varios repos (aio son dos: front y back). Las skills de brain/projects/<proyecto>/skills/ se enchufan a TODOS los repos del proyecto. Editar a mano y correr: node ~/.claude/brain/lib/plug.mjs. paths (opcional) nombra cada repo para los plugins (front, api) y declara los ajenos con los que trabaja el proyecto; sin el, cada repo se nombra por su carpeta.",
   "projects": {
     "aio": {
       "label": "AIO — ERP de flotas y aseo",
       "repos": [
         "/datos/proyectos/AIO/aio-app",
         "/datos/proyectos/AIO/aio-backend"
-      ]
+      ],
+      "paths": {
+        "front": "/datos/proyectos/AIO/aio-app",
+        "api": "/datos/proyectos/AIO/aio-backend"
+      }
     },
     "ami": {
       "label": "AMI — app movil de campo del ecosistema AIO",
-      "//": "Su backend es aio-backend, que pertenece al proyecto aio. Aqui solo va el front; el backend compartido se declara en stack/stack.json.",
+      "//": "Su backend es aio-backend, que pertenece al proyecto aio. En repos solo va el front; el backend compartido se declara en paths.",
       "repos": [
         "/datos/proyectos/app-movil"
-      ]
+      ],
+      "paths": {
+        "front": "/datos/proyectos/app-movil",
+        "api": "/datos/proyectos/AIO/aio-backend"
+      }
     },
     "epsilon": {
       "label": "Epsilon",
@@ -34,7 +42,10 @@
       "label": "SGH — Sistema de Gestión Humana",
       "repos": [
         "/datos/proyectos/sgh"
-      ]
+      ],
+      "paths": {
+        "monolith": "/datos/proyectos/sgh"
+      }
     },
     "sipa": {
       "label": "SIPA",
@@ -71,7 +82,10 @@
       "//": "No es un aplicativo: versiona los objetos de base que se aplican a mano en cada ambiente (procedimientos del ETL de SGH de AIO, crontab de base, cargues y consultas de soporte). Rama base: main.",
       "repos": [
         "/datos/proyectos/soporte"
-      ]
+      ],
+      "paths": {
+        "scripts": "/datos/proyectos/soporte"
+      }
     },
     "infra": {
       "label": "Infraestructura — imagenes Docker y base de datos local",

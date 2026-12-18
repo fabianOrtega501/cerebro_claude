@@ -128,7 +128,7 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `brain/lib/machine-check.mjs` | El diagnostico del computador, con sus modulos en `brain/lib/machine/`. Solo lee, sin sudo |
 | `brain/machine/history/` | Una foto por diagnostico, para comparar. **Fuera del control de versiones** |
 | `pc-linux/` | Manuales para instalar y configurar el computador. **Aparte de los desarrollos** |
-| `brain/projects/<proy>/` | Perfiles: `stack/`, `docs/`, `skills/local-*` |
+| `brain/projects/<proy>/skills/local-*` | Skills de un solo proyecto, si alguna vez hace falta; hoy no hay ninguna |
 | `brain/upstream/` | Foto del `.claude/` de cada repo, y de los plugins de main-brain, en su ultima revision |
 | `brain/main-brain.json` | Plugins instalados, equivalencias entre skills del equipo y piezas propias, y aportes pendientes |
 | `learning/` | Avance del modo practica: temas y niveles, bitacoras, planes y presentaciones propias. Lo escribe `development:practice` |
@@ -173,8 +173,8 @@ reescribirla para quitarle lo especifico.
 Eso escribe las exclusiones locales, enchufa las skills que tenga y fija la linea base de upstream.
 Es idempotente: se puede repetir sin dano.
 
-Los perfiles (`manual/`, `stack/`, `docs/`) se agregan cuando hagan falta, no antes. Hay plantilla
-en `brain/projects/_template/`.
+Los nombres de cada repo para los plugins (`front`, `api`) y los repos ajenos con los que trabaja el
+proyecto van en `paths` de `brain/projects.json`.
 
 ---
 

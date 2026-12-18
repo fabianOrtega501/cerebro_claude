@@ -20,7 +20,6 @@ import { BRAIN_DIR } from "./upstream.mjs";
 const SETTINGS = join(BRAIN_DIR, "..", "settings.json");
 const PLUGIN_PROJECTS = join(BRAIN_DIR, "..", "projects.json");
 const NOT_APPS = new Set(["main-brain", "infra", "manuales"]);
-const PLUGIN_ROLES = { back: "api" };
 
 /** Repos de todos los proyectos registrados, en el orden en que estan declarados. */
 export function declaredRepos() {
@@ -52,21 +51,12 @@ export function syncDirectories({ check = false } = {}) {
 }
 
 /**
- * Repos del proyecto por lado, con los que comparte segun su `stack.json`; sin el, por nombre de carpeta.
- * @param {string} key - Clave del proyecto en `projects.json`
- * @param {string[]} repos - Rutas de sus repos
+ * Repos del proyecto por componente: su `paths` de `projects.json` o, sin el, cada repo por su carpeta.
+ * @param {{repos: string[], paths?: Object<string, string>}} project - Entrada del proyecto en `projects.json`
  * @return {Object<string, string>}
  */
-function projectPaths(key, repos) {
-	const stackFile = join(BRAIN_DIR, "projects", key, "stack", "stack.json");
-	const roles = existsSync(stackFile) ? JSON.parse(readFileSync(stackFile, "utf8")).repos : [];
-	const all = [...new Set([...repos, ...roles.map(item => item.path)])];
-
-	return Object.fromEntries(all.map(repo => {
-		const role = roles.find(item => item.path === repo)?.role;
-
-		return [PLUGIN_ROLES[role] ?? role ?? basename(repo), repo];
-	}));
+function projectPaths(project) {
+	return project.paths ?? Object.fromEntries(project.repos.map(repo => [basename(repo), repo]));
 }
 
 /**
@@ -77,7 +67,7 @@ export function syncPluginProjects() {
 	const registry = JSON.parse(readFileSync(join(BRAIN_DIR, "projects.json"), "utf8")).projects;
 	const apps = Object.entries(registry).filter(([key]) => !NOT_APPS.has(key));
 	const proyectos = Object.fromEntries(apps.map(([key, project]) => {
-		const paths = projectPaths(key, project.repos);
+		const paths = projectPaths(project);
 
 		return [key, { label: project.label, components: Object.keys(paths), paths }];
 	}));

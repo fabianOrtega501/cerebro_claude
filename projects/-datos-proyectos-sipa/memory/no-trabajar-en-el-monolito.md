@@ -15,6 +15,5 @@ codigo siga duplicado en el monolito.
 **Why:** lo decidio Fabian el 2026-10-08 (ticket 11180): el monolito quedo congelado tras la
 migracion a status-api.
 
-**How to apply:** al crear ramas del proyecto `status`, crearla solo en status-api, a mano o con
-`--side`: `create-branch.mjs` la crearia en los dos repos porque el proyecto no tiene `stack.json`
-con roles. No proponer replicar un cambio en el monolito. Ver [[sipa-roto-por-la-migracion]].
+**How to apply:** al crear ramas del proyecto `status`, crearla solo en status-api, a mano: el arranque de `develop-ticket` recibe los repos explicitos.
+No proponer replicar un cambio en el monolito. Ver [[sipa-roto-por-la-migracion]].

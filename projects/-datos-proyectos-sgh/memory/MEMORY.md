@@ -4,3 +4,4 @@
 - [pruebas-contra-la-base-del-env](pruebas-contra-la-base-del-env.md) — Las pruebas corren contra la base del .env dentro de una transacción; nunca apuntarlo a un ambiente compartido
 - [rollback-sin-step](rollback-sin-step.md) — En Laravel 5.2 migrate:rollback no tiene --step; cada ejecución deshace un lote completo
 - [seeder-desde-migracion](seeder-desde-migracion.md) — Un seeder nuevo llamado desde una migración no se encuentra sin composer dump-autoload
+- [SGH en local](sgh-en-local.md) — imagen sgh-php71, contenedor sgh-app en el 8091, base, composer como root, captcha y colas

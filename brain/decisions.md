@@ -48,6 +48,11 @@ fecha van aqui.
   adopto el criterio del plugin: Fabian confirma los niveles y aprueba la lista antes de redactar.
   `update-branches.mjs` paso a `sync-brain/lib/`; la cola `brain/testing/pending.md` paso al
   `pendiente-desa.md` de cada ticket. `brain/projects/*/stack/` sigue: lo lee `sync-directories`.
+- **2026-12-18 — Se retiro `brain/projects/`.** Las notas de AIO y AMI ya estaban en el `CLAUDE.md`, el
+  contrato y las memorias de sus repos. Las de SGH son de esta maquina (contenedor PHP 7.1) y pasaron a
+  la memoria propia `projects/-datos-proyectos-sgh/`, con su `Dockerfile`. De los `stack.json` solo se
+  usaba el nombre de cada repo y el backend que AMI comparte: quedo en `paths` de `brain/projects.json`,
+  y el `projects.json` de los plugins sale identico.
 - **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
   skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
   cada paso sigue en el CLAUDE.md hasta que entre al plugin.

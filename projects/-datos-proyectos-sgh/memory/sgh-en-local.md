@@ -1,9 +1,15 @@
-# SGH en local (esta máquina)
+---
+name: sgh-en-local
+description: Cómo corre SGH (Laravel 5.2) en este computador: imagen sgh-php71, contenedor sgh-app en el 8091, base, composer, captcha y colas
+metadata:
+  type: project
+---
+
 
 Montado el 2026-11-09. Laravel 5.2 no corre en el PHP 8.5 del sistema: se usa un contenedor PHP 7.1 que
 solo sirve de intérprete y monta el repo.
 
-- **Imagen**: `sgh-php71`, construida con `docker build -t sgh-php71 ~/.claude/brain/projects/sgh/stack/docker`.
+- **Imagen**: `sgh-php71`, construida con `docker build -t sgh-php71 -f ~/.claude/projects/-datos-proyectos-sgh/memory/sgh-php71.Dockerfile ~/.claude/projects/-datos-proyectos-sgh/memory`.
   Debian buster está archivado: el `Dockerfile` apunta apt a `archive.debian.org`.
 - **Contenedor**: `sgh-app` en **http://localhost:8091** (el 8090 lo ocupa Status). Después de reiniciar:
   `docker start sgh-app`. Para crearlo de nuevo:

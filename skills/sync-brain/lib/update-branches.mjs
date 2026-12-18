@@ -22,29 +22,18 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { homedir } from "node:os";
-import { projectOf, reposOf } from "../../../brain/lib/projects.mjs";
+import { existsSync } from "node:fs";
+import { projectOf, readProjects, reposOf } from "../../../brain/lib/projects.mjs";
 
 /**
- * Repos que hay que poner al dia para un proyecto: los suyos mas los ajenos con los que trabaja.
- * AMI comparte `aio-backend`; sin esto su base quedaria atrasada y la rama naceria mal.
+ * Repos del proyecto que existen en disco, mas los ajenos que declara en su `paths`.
+ * @param {string} project - Clave del proyecto en `brain/projects.json`
+ * @return {string[]}
  */
 function reposToUpdate(project) {
-	const own = reposOf(project);
-	const stackFile = join(homedir(), ".claude", "brain", "projects", project, "stack", "stack.json");
+	const declared = Object.values(readProjects()[project]?.paths ?? {}).filter(existsSync);
 
-	if (!existsSync(stackFile)) return own;
-
-	try {
-		const declared = (JSON.parse(readFileSync(stackFile, "utf8")).repos ?? []).map(r => r.path).filter(existsSync);
-
-		return [...new Set([...own, ...declared])];
-	}
-	catch {
-		return own;
-	}
+	return [...new Set([...reposOf(project), ...declared])];
 }
 
 /**
