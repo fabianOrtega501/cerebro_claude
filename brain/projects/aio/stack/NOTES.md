@@ -1,7 +1,7 @@
 # AIO — notas del stack full-stack
 
 Lo específico del AIO para trabajar un ticket que cruza `aio-app` y `aio-backend`. El
-procedimiento general está en `~/.claude/skills/fullstack-ticket/SKILL.md`.
+procedimiento general está en `development:develop-ticket`.
 
 El contrato entre los dos repos —los tres ejes, el mapa de carpetas, las trampas de nombres—
 está en `docs/contrato-backend.md`, **dentro de cada repo** (hay dos copias idénticas).

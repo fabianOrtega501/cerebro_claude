@@ -9,7 +9,7 @@ metadata:
 > vea desde cualquiera de los dos. Si cambias una, cambia la otra.
 
 Cualquier script que use `launchChrome` de `lib/browser.mjs` del plugin `core`
-—capturas del manual, humo test de `finish-development`, validaciones de UI a mano— necesita:
+—capturas del manual, humo test del cierre de `develop-ticket`, validaciones de UI a mano— necesita:
 
 ```bash
 TMPDIR=/home/fabian-ortega/aio-shots/tmp CHROME_PATH=/snap/bin/brave node <script>

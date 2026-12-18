@@ -32,5 +32,5 @@ Del MR 734 (ticket 12060, Steveen, 2026-12-10):
 **Why:** Fabian pidió el 2026-12-11 alimentar las reglas de AMI con los 14 comentarios del MR 734,
 para que no vuelvan en el siguiente MR ([[comentarios-mr-alimentan-reglas]]).
 
-**How to apply:** en la Fase 1b de `finish-development` (revisión de pares propia) sobre un repo de
+**How to apply:** en la revisión del cierre de `develop-ticket` (pares en modo propio) sobre un repo de
 AMI, se recorre la lista punto por punto; cada comentario nuevo de un MR de AMI agrega un punto aquí.

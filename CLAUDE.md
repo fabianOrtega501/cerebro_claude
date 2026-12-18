@@ -18,6 +18,8 @@ regla aqui, su historia va alla, no aqui.
   `sync-brain`, contra `upstream.ref` de `projects.json` (`origin/qa` mientras sea la base). Enviar:
   **solo con `contribute-main-brain`**, rama `feature/*` desde `origin/qa`, MR hacia `qa` que abre
   Fabian. Nunca se escribe en `qa` ni en `prod` ni se mergea; rama, commit y push piden cada uno su si.
+- **Al arrancar un ticket** se corre `sync-brain` sobre main-brain antes de `development:develop-ticket`,
+  para no trabajar con plugins viejos ni pasar por alto lo que trajo el equipo.
 - **El objetivo es que `~/.claude` quede como lo deja la instalacion de main-brain**: la configuracion
   de cada quien, `cache/` y lo de Claude Code. Cada pieza del cerebro se aporta a main-brain o se
   retira; solo se queda lo personal (modo practica, el computador). main-brain se organiza por modulos,
@@ -57,7 +59,7 @@ regla aqui, su historia va alla, no aqui.
   --repo <repo> --base origin/<base>`. Si quedaron claves propias que aun no estan en la base por
   encima de las que llegaron, `--fix`. Las que ya estan en la base no se mueven. **El `--fix` se
   corre siempre, sin pedir confirmacion**, tambien cuando Fabian resolvio el conflicto a mano.
-- **El MR** se entrega siempre con titulo y descripcion para pegar (`finish-development`, Fase 8).
+- **El MR** se entrega siempre con titulo y descripcion para pegar (`development:develop-ticket`, Fase 5).
 - **Credenciales en ningun archivo versionado**: van a `~/.claude/secrets.env`, que leen tambien los
   plugins de main-brain. No se lee ni se edita desde aqui; Fabian lo llena.
 - **Rutas absolutas**: en el cerebro si; en un repo de trabajo, jamas. La lista de
@@ -67,7 +69,7 @@ regla aqui, su historia va alla, no aqui.
 
 | Trabajo | Modelo |
 |---|---|
-| Mecanico, con procedimiento fijo y exito conocido: scripts, builds, migraciones, tests, logs largos, busquedas | **Sonnet**, en un subagente (`~/.claude/agents/` o `Agent(model: "sonnet")`) |
+| Mecanico, con procedimiento fijo y exito conocido: scripts, builds, migraciones, tests, logs largos, busquedas | **Sonnet**, en un subagente (los del plugin `development` o `Agent(model: "sonnet")`) |
 | Lo normal: entender el ticket, leer codigo, escribir, revisar un diff | **Opus**, la sesion principal |
 | Genuinamente complejo: arquitectura, contrato entre repos, falla que resistio dos intentos | **Fable**, para esa pieza, diciendo por que |
 
@@ -148,9 +150,9 @@ no este cargada:
 ## Alertas de Sonar
 
 Una alerta de Sonar sobre una linea escrita en esa edicion se corrige en el momento; las de lineas no
-tocadas se anotan para el reporte. Al cerrar, `finish-development` corre `development:sonar-check`.
+tocadas se anotan para el reporte. Al cerrar, `development:develop-ticket` corre `development:sonar-check`.
 
-## Antes de finish-development
+## Antes del cierre de develop-ticket
 
 1. Se prueba en pantalla todo lo que el cambio toca, con datos propios o con lo existente respaldado y
    restaurado.
@@ -162,6 +164,9 @@ tocadas se anotan para el reporte. Al cerrar, `finish-development` corre `develo
 4. Se espera su confirmacion. Con ese si, el cierre corre entero sin preguntar entre pasos; **commit y
    push siguen pidiendo su si**. El control de cambios va al final, despues del push; el set de
    pruebas y los comentarios para QA, cuando Fabian avisa «Ticket en desa».
+5. **En la revision del cierre mandan las reglas propias**: encima de lo que revisa
+   `development:peer-review`, se revisan punto por punto las de este archivo y la lista de la memoria
+   del proyecto (en AIO, `revision-de-pares-propia`). Si una choca con la del plugin, manda la personal.
 
 ## Modo practica
 
@@ -178,9 +183,8 @@ modo lo cambia el: si dice "hazlo tu", se acepta sin sermon.
 Si aparece que hace falta el otro repo (un campo que persistir, una accion que pide permiso, un dato
 que la API no trae; o una respuesta que cambia de forma), **pararse y decirlo**: que se encontro, por
 que obliga al otro lado y que faltaria. Esperar confirmacion; puede preferir partir el ticket. Luego
-crear la rama con el mismo nombre
-(`node ~/.claude/skills/start-development/lib/create-branch.mjs --project <p> --side <lado> ...`) y
-seguir con `fullstack-ticket` desde su Fase 3.
+crear la rama con el mismo nombre en el otro repo (subagente `development:branch-starter`) y fijar el
+contrato antes de seguir, como manda `development:develop-ticket`.
 
 ## Antes de escribir codigo: lo minimo que resuelve
 

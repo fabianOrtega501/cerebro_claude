@@ -13,12 +13,11 @@ vive un nivel mas arriba.
 |---|---|
 | `projects.json` | Que repos componen cada proyecto. **Registro unico**, se edita a mano |
 | `lib/` | Motores compartidos: `projects`, `secrets`, `credentials`, `upstream`, `plug`, `sync-directories` |
-| `projects/<proy>/stack/` | Perfil full-stack: repos, comandos, verificador. Lo carga `fullstack-ticket` |
+| `projects/<proy>/stack/` | Repos por lado (`stack.json`, lo lee `sync-directories`) y notas del stack, que pasaran a la memoria de cada repo |
 | `projects/<proy>/docs/` | Perfil de documentacion tecnica. Lo carga `update-tech-docs` |
 | `projects/<proy>/skills/local-*` | Skills de un solo proyecto. Se enchufan con `plug.mjs` |
 | `projects/_template/` | Plantillas para agregar un proyecto |
 | `sprints/` | El texto de la retrospectiva de cada sprint, que escribe `gen-sprint-summary` |
-| `testing/pending.md` | Cola de desarrollos cerrados con el set de pruebas pendiente |
 | `upstream/` | Foto del `.claude/` de cada repo en su ultima revision. **No se versiona** |
 
 ## Lo que hay que saber para tocar esto
@@ -26,11 +25,6 @@ vive un nivel mas arriba.
 **Un repo pertenece a un solo proyecto** en `projects.json`; ahi se declara quien es el dueno. Que
 un proyecto *trabaje* sobre un repo ajeno se declara en su `stack/stack.json`: AMI comparte
 `aio-backend`, que es de AIO.
-
-**Motor + perfil.** `fullstack-ticket` es transversal pero
-necesita saber de cada proyecto. Agregar un proyecto es **escribir su
-perfil**, nunca tocar el motor. Si hace falta tocar el motor, casi siempre significa que lo que
-estas metiendo ahi es conocimiento que va en el perfil.
 
 **Proyecto nuevo:** agregarlo a `projects.json` y correr `node ~/.claude/brain/lib/plug.mjs <proy>`.
 Es idempotente.

@@ -1,6 +1,6 @@
 ---
 name: sync-brain
-description: Usar cuando el `.claude/` de un repo de trabajo o los plugins de main-brain traen cambios que no se han contrastado contra el cerebro propio (~/.claude) — tipicamente despues de un `git pull` de `desa` o de un `fetch` de main-brain, cuando el hook lo avisa, al arrancar cualquier desarrollo (lo corre `start-development`), o cuando el usuario pide revisar que trajo el equipo ("sincroniza el cerebro", "que hay nuevo en main-brain"). Siempre incluye main-brain, con su `qa` local puesta al dia antes de comparar. Baja los cambios de main-brain, clasifica lo que llego, recomienda que vale la pena absorber y solo mezcla lo que el usuario apruebe. Para enviar cambios propios a main-brain esta `contribute-main-brain`.
+description: Usar cuando el `.claude/` de un repo de trabajo o los plugins de main-brain traen cambios que no se han contrastado contra el cerebro propio (~/.claude) — tipicamente despues de un `git pull` de `desa` o de un `fetch` de main-brain, cuando el hook lo avisa, al arrancar cualquier desarrollo (antes de `development:develop-ticket`), o cuando el usuario pide revisar que trajo el equipo ("sincroniza el cerebro", "que hay nuevo en main-brain"). Siempre incluye main-brain, con su `qa` local puesta al dia antes de comparar. Baja los cambios de main-brain, clasifica lo que llego, recomienda que vale la pena absorber y solo mezcla lo que el usuario apruebe. Para enviar cambios propios a main-brain esta `contribute-main-brain`.
 ---
 
 # sync-brain
@@ -32,7 +32,7 @@ lo dice despues de ver la comparacion.
 despues se compara. El repo que se pida (o el actual) se revisa ademas.
 
 ```bash
-node ~/.claude/skills/start-development/lib/update-branches.mjs --project main-brain
+node ~/.claude/skills/sync-brain/lib/update-branches.mjs --project main-brain
 node ~/.claude/skills/sync-brain/lib/report.mjs main-brain        # baja y revisa main-brain
 node ~/.claude/skills/sync-brain/lib/report.mjs [ruta-del-repo]   # el .claude/ de un repo
 ```

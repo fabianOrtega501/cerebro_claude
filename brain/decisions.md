@@ -41,6 +41,13 @@ fecha van aqui.
   dos MR ya estan en `qa`. Se compararon archivo por archivo antes de borrar: el unico guion sin copia,
   `public/citizen-portal/capture-verification.mjs` de AIO, queda en `cache/pending-manual/` hasta
   llevarlo a manua-web. El mapa del repo `soporte` no es de un aplicativo y paso a memoria propia.
+- **2026-12-18 — Se retiraron `start-development`, `fullstack-ticket`, `finish-development` y `branch-starter`
+  a favor de `development:develop-ticket`** (0.27.0), que ya cubre arranque, contrato entre repos y cierre.
+  Pasaron a `CLAUDE.md` lo que el plugin no trae: las reglas propias mandan en la revision del cierre y
+  `sync-brain` sobre main-brain al arrancar un ticket. En el control de cambios y el set de pruebas se
+  adopto el criterio del plugin: Fabian confirma los niveles y aprueba la lista antes de redactar.
+  `update-branches.mjs` paso a `sync-brain/lib/`; la cola `brain/testing/pending.md` paso al
+  `pendiente-desa.md` de cada ticket. `brain/projects/*/stack/` sigue: lo lee `sync-directories`.
 - **2026-12-07 — Se retiro `prueba-integral` a favor de `development:impact-test`**, que es la misma
   skill con el inventario mejorado y el ciclo del dato. La regla de verificar en el codigo el camino de
   cada paso sigue en el CLAUDE.md hasta que entre al plugin.

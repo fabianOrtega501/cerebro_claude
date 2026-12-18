@@ -21,7 +21,7 @@ este orden, sin pedir confirmación entre pasos:
 7. Control de cambios, contra lo que se subió.
 
 **Set de pruebas y comentarios para QA** se generan y entregan, sin preguntar y en ese orden, cuando
-Fabian avisa «Ticket en desa» (Fase 9 de `finish-development`), aunque sea en otra sesión. El pendiente
+Fabian avisa «Ticket en desa» (Fase 6 de `develop-ticket`), aunque sea en otra sesión. El pendiente
 queda en `~/.claude/cache/tickets/<clave>/pendiente-desa.md`.
 
 El commit del cerebro va aparte, una sola vez al terminar todo el desarrollo.
@@ -30,6 +30,6 @@ El commit del cerebro va aparte, una sola vez al terminar todo el desarrollo.
 los textos para QA salieran solo con el ticket en desa, contra lo que de verdad quedó desplegado. El
 2026-11-25, en el 11786, movió el control de cambios al cierre: sin él no se puede pasar el ticket a desa.
 
-**How to apply:** es la sección «El orden del cierre», la Fase 8b y la Fase 9 de `finish-development`. El
+**How to apply:** son las Fases 4 a 6 de `develop-ticket` (cierre, control de cambios y «Ticket en desa»). El
 cierre solo se detiene ante un hallazgo que impida aprobar, un check que falla, un conflicto o un archivo
 dudoso en el `git add`.

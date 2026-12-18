@@ -9,13 +9,13 @@ metadata:
 ---
 
 Antes de cerrar un desarrollo, se confirma que cada repo del ticket sigue en **la rama del ticket**
-(`git branch --show-current` contra el nombre que creó `start-development`). Varias sesiones trabajan
+(`git branch --show-current` contra el nombre con que se creó la rama). Varias sesiones trabajan
 sobre el mismo clon: si otra hace checkout de su rama, los cambios sin commitear de este ticket quedan
 encima de la rama equivocada, sin ningún aviso.
 
 **Why:** en el 11786 (2026-11-25), otra sesión hizo checkout de la rama del 11934 en aio-backend justo
 después de crear la del 11786. Todo el desarrollo se hizo sobre la rama del 11934 y solo se notó en el
-preflight de `finish-development`. Se pasó con un parche guardado en el scratchpad, sin stash (ver
+preflight del cierre. Se pasó con un parche guardado en el scratchpad, sin stash (ver
 [[no-usar-stash-para-comparar-con-la-base]]).
 
 **How to apply:** al retomar un ticket y en el preflight del cierre, mirar la rama de cada repo. Si no es

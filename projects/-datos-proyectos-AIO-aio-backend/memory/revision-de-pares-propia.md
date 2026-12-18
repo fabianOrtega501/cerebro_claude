@@ -124,7 +124,7 @@ correcciones y 4 mejoras, aunque las 119 pruebas pasaban. Fabian lo pidió el 20
 podemos permitir un desarrollo que presente tantas novedades, se debe ser más exigente y
 exhaustivo con las pruebas».
 
-**How to apply:** en `finish-development`, después de `review-overengineering` y antes de proponer el
+**How to apply:** en el cierre de `develop-ticket`, después de `review-overengineering` y antes de proponer el
 commit, se recorre esta lista sobre el diff y se dice qué punto se verificó y cómo. Lo que falte se
 corrige o se le muestra a Fabian antes del commit. Relacionado: [[error-logging-rompe-aislamiento-tests]],
 [[cada-consulta-en-su-entidad]].

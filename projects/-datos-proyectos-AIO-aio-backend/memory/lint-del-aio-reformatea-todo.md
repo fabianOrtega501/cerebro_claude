@@ -12,7 +12,7 @@ hace sobre **todo el arbol**, no sobre lo que tocaste. Al correrlo durante el ci
 10810 (2026-08-31) el repo paso de 5 archivos modificados a 266: 261 reformateos ajenos que hubo
 que descartar con `git stash push -- <mios>` + `git checkout -- .` + `git stash pop`.
 
-**Why:** el checklist de `finish-development` dice "pasar el formateador del proyecto", y aqui eso
+**Why:** el cierre de `develop-ticket` dice "pasar el formateador del proyecto", y aqui eso
 contamina el arbol con cambios de otros modulos que no se pueden commitear ni distinguir a ojo.
 Peor: si hubiera habido trabajo sin commitear de otro ticket, se habria mezclado.
 

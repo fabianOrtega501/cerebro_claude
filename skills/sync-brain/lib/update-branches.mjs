@@ -103,7 +103,6 @@ function updateRepo(repo) {
 		return result;
 	}
 
-	// Solo las ramas que siguen a una remota: una rama puramente local no tiene con qué compararse.
 	const listed = git(repo, ["for-each-ref", "--format=%(refname:short)\t%(upstream:short)", "refs/heads"]);
 
 	for (const line of listed.out.split("\n").filter(Boolean)) {
@@ -114,9 +113,6 @@ function updateRepo(repo) {
 			continue;
 		}
 
-		// El `--prune` del fetch borra las referencias remotas que ya no existen, pero la rama
-		// local conserva su upstream apuntando al vacío. Sin esta comprobación, el `rev-list` de
-		// abajo falla y el motivo que se reporta es el error crudo de git, ilegible.
 		if (!git(repo, ["rev-parse", "--verify", "--quiet", upstream]).ok) {
 			result.skipped.push({ branch, reason: `su rama remota (${upstream}) ya no existe; seguramente se mezcló y se borró` });
 			continue;

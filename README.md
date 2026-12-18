@@ -15,10 +15,10 @@ cerebro solo enlaza, no copia.
 
 | Quiero... | Escribe |
 |---|---|
-| Arrancar un desarrollo | `/start-development` (o con datos: `/start-development aio feature desa 10842 Descripcion`) |
-| Trabajar un ticket que toca front y back | `/fullstack-ticket aio` |
+| Arrancar un desarrollo | `/sync-brain` y luego `/development:develop-ticket <ticket>` |
+| Trabajar un ticket (uno o varios repos), de la HU al push | `/development:develop-ticket` |
 | Hacer el ticket como ejercicio, con clase primero | `/development:develop-ticket`, en modo guiado |
-| Cerrar el desarrollo y subirlo | `/finish-development` |
+| Cerrar el desarrollo y subirlo | `/development:develop-ticket` (su cierre, Fases 3 a 5) |
 | Documentar una regla de negocio del back | `/development:update-tech-docs` |
 | Actualizar el manual de usuario | `/manuals:update-manual` |
 | Redactar un control de cambios | `/development:gen-changes-controls` |
@@ -64,17 +64,13 @@ escribe codigo ni documentacion; avisa y se aparta.
 
 | Skill | Para que | Perfil por proyecto |
 |---|---|---|
-| `start-development` | Checklist de arranque: proyecto, ramas al dia, crear rama, ticket y HU | usa `projects.json` |
-| `fullstack-ticket` | Ticket que cruza front y back, con contrato fijado antes de codificar | `<proy>/stack/` |
-| `finish-development` | Cierre: limpiar, verificar, commitear, integrar la base y hacer push | usa `projects.json` |
 | `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
 | `sync-brain` | Contrastar el `.claude/` de un repo, o los plugins de main-brain (rama de `projects.json`), contra el cerebro y decidir que absorber; cierra con Doctor | `brain/upstream/` |
 | `contribute-main-brain` | Llevar un aporte del cerebro a main-brain: rama desde `origin/qa`, limpieza de lo personal, version, validacion, commit y push con permiso, y el texto del MR | `brain/main-brain.json` |
 | `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos, ambientes, duplicados con main-brain, peso del contexto y, a pedido, consumo de tokens. No corrige nada | — |
 | `diagnose-machine` | Diagnostico del computador: rendimiento, actualizaciones, bateria, disco y espacio; compara con la medicion anterior. Solo lee | `brain/machine/history/` |
 
-`start-development` y `finish-development` son pareja: abren y cierran el mismo desarrollo. Las
-tres `gen-*` son **manuales**: no se disparan solas nunca.
+Las tres `gen-*` son **manuales**: no se disparan solas nunca.
 
 ### Hooks
 
@@ -104,7 +100,6 @@ transcript: el transcript se escribe de forma asincrona y puede no tener todavia
 
 | Agente | Modelo | Para que |
 |---|---|---|
-| `branch-starter` | Sonnet | La parte mecanica del arranque: actualizar ramas y crear la rama |
 
 Una skill **no puede** cambiar el modelo de la sesion; solo `/model` lo hace. Un subagente si corre
 en el modelo que se le indique, y de ahi sale el reparto: lo mecanico en Sonnet, el analisis en la
@@ -137,7 +132,6 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `brain/upstream/` | Foto del `.claude/` de cada repo, y de los plugins de main-brain, en su ultima revision |
 | `brain/main-brain.json` | Plugins instalados, equivalencias entre skills del equipo y piezas propias, y aportes pendientes |
 | `learning/` | Avance del modo practica: temas y niveles, bitacoras, planes y presentaciones propias. Lo escribe `development:practice` |
-| `brain/testing/pending.md` | Cola de desarrollos cerrados con el set de pruebas pendiente |
 | `projects/<repo>/memory/` | Memorias **propias** del repo, mas enlaces a las del equipo. Las enlaza `plug.mjs` |
 | `<repo>/.claude/memory/` | Memorias **del equipo**: viven en el repo, versionadas. Unica cosa que el cerebro escribe ahi |
 
@@ -168,15 +162,6 @@ el `.gitignore` al equipo.
 
 **En la duda, transversal.** Bajar una skill a un proyecto es mover una carpeta; subirla es
 reescribirla para quitarle lo especifico.
-
-### El patron de "motor + perfil"
-
-`fullstack-ticket` es transversal pero necesita saber de
-cada proyecto (`development:update-tech-docs` ya lee el `.claude/tech-docs.json` de cada repo). En vez de duplicarla: el procedimiento vive una vez en `skills/`, y lo especifico
-en un perfil bajo `brain/projects/<proy>/`.
-
-Agregar un proyecto es **escribir su perfil**. Si al hacerlo hace falta tocar
-el motor, casi siempre significa que lo que estas metiendo ahi es conocimiento que va en el perfil.
 
 ---
 
@@ -269,7 +254,7 @@ va en una sola direccion: repo -> cerebro. La unica cosa que viaja al reves son 
 equipo, y para eso esta `manage-memory`.
 
 **main-brain** entra en toda sincronizacion y se revisa al arrancar cada desarrollo
-(`start-development`, Paso 1b): primero se adelanta su `qa` local con `update-branches.mjs`, sin
+(antes de `development:develop-ticket`): primero se adelanta su `qa` local con `update-branches.mjs`, sin
 cambiar de rama, y despues `node ~/.claude/skills/sync-brain/lib/report.mjs main-brain` hace
 `fetch` y compara `plugins/` y `.claude-plugin/` de la rama de `upstream.ref` en `brain/projects.json`
 (`origin/qa` mientras sea la base, despues `origin/prod`). Lo que va del cerebro a main-brain lo lleva
