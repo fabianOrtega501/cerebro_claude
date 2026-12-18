@@ -39,8 +39,8 @@ fecha van aqui.
   propios.** `development` 0.27.0 trae `explore-module` con los mapas en `mapas/` de manual-tecnico, y
   `manuals` 0.10.0 lee los guiones de `capturas/` de manua-web y del `.claude/manual` de cada repo; los
   dos MR ya estan en `qa`. Se compararon archivo por archivo antes de borrar: el unico guion sin copia,
-  `public/citizen-portal/capture-verification.mjs` de AIO, queda en `cache/pending-manual/` hasta
-  llevarlo a manua-web. El mapa del repo `soporte` no es de un aplicativo y paso a memoria propia.
+  `public/citizen-portal/capture-verification.mjs` de AIO, resulto obsoleto el 2026-12-18: sus dos capturas
+  las toman `capture-requests.mjs` de aio-app. El mapa del repo `soporte` paso a memoria propia.
 - **2026-12-18 — Se retiraron `start-development`, `fullstack-ticket`, `finish-development` y `branch-starter`
   a favor de `development:develop-ticket`** (0.27.0), que ya cubre arranque, contrato entre repos y cierre.
   Pasaron a `CLAUDE.md` lo que el plugin no trae: las reglas propias mandan en la revision del cierre y
