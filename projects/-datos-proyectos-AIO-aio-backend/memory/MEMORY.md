@@ -50,3 +50,4 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [grep-es-ugrep](grep-es-ugrep.md) — En esta maquina grep es ugrep: un patron con - inicial se lee como opcion y, en una tuberia, corta el push sin aviso
 - [rama-del-ticket-antes-del-cierre](rama-del-ticket-antes-del-cierre.md) — Antes del cierre, confirmar que cada repo sigue en la rama del ticket; otra sesión puede haber hecho checkout en el mismo clon
 - [ajustes-pendientes](ajustes-pendientes.md) — Ajustes sin rama propia (los `@` del CLAUDE.md) que se agregan en el próximo desarrollo del repo
+- [memorias-del-repo-viajan-en-el-mr](memorias-del-repo-viajan-en-el-mr.md) — Las memorias de .claude/memory/ pendientes al cerrar un ticket van en su MR, en su commit o en uno aparte
