@@ -20,10 +20,6 @@
 		"sgh": {
 			"path": "/datos/proyectos/sgh",
 			"baseline": "feature/11542-fabian-originDesa-ColumnaUnidadNegocio"
-		},
-		"sipa": {
-			"path": "/datos/proyectos/sipa",
-			"baseline": "feature/11180-fabian-originDesa-AjusteCalculoPromedioToneladas"
 		}
 	}
 }
