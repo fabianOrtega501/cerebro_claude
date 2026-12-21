@@ -1,6 +1,6 @@
 {
   "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": ["aio@0.8.0", "core@0.10.1", "development@0.30.0", "manuals@0.10.0", "tabhands@0.2.0"],
+  "installed": ["aio@0.8.1", "core@0.10.1", "development@0.31.0", "manuals@0.10.1", "tabhands@0.2.0"],
   "kept": {
     "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
     "brain/lib/credentials.mjs": "credentialsFor() de los scripts propios.",
@@ -136,6 +136,6 @@
     { "branch": "feature/fabian-sprint-slide-editable", "commit": "fc53692", "plugin": "development", "version": "0.28.0", "piece": "gen-sprint-summary (correccion directa del plugin): titulo por desarrollo, nota en la cabecera y una sola Retrospectivas.pptx editable con todos los sprints. Mezclada en qa en d9bd564", "status": "merged" },
     { "branch": "feature/fabian-gen-test-set-datos-v2", "commit": "fbb60ea", "plugin": "development", "version": "0.29.0", "piece": "Fase 9 de la finish-development retirada: gen-test-set con set de datos, fichas de ejecucion y estado del despliegue (deploy-status.mjs); tambien core 0.10.0 con core:consulta y db-query.mjs. Mezclada en qa en 24d420b", "status": "merged" },
     { "branch": "feature/fabian-auditoria-seguridad", "commit": "53fcead", "plugin": "core", "version": "0.10.1", "piece": "Auditoria de main-brain: guarda de db-query con comillas, db-query sin SET y secrets-guard contra comodines y busquedas recursivas", "status": "merged" },
-    { "branch": "feature/fabian-auditoria-funcionalidad", "commit": "0ffecf3", "plugin": "development, aio, manuals", "version": "development 0.31.0, aio 0.8.1, manuals 0.10.1", "piece": "Auditoria de main-brain: check-contract con {id?}, collect-changes con merge-base, crear-hu en la carpeta de datos y coherencia de development y manuals", "status": "pending" }
+    { "branch": "feature/fabian-auditoria-funcionalidad", "commit": "0ffecf3", "plugin": "development, aio, manuals", "version": "development 0.31.0, aio 0.8.1, manuals 0.10.1", "piece": "Auditoria de main-brain: check-contract con {id?}, collect-changes con merge-base, crear-hu en la carpeta de datos y coherencia de development y manuals", "status": "merged" }
   ]
 }
