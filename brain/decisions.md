@@ -94,6 +94,10 @@ fecha van aqui.
   `src/` y la prueba unitaria quedo llamando un nombre que ya no existia.
 - **2026-10-05 — La escalera de lo minimo.** Se tomo de Ponytail sin instalar el plugin, que choca con
   el modo plan, con la regla de comentarios y con las suites de pruebas.
+- **2026-12-28 — Visibilidad minima y empresa decidida por el servidor.** La revision del MR de la
+  devolucion del 11789 devolvio una constante publica sin uso externo, un Crear que no validaba la
+  empresa del cuerpo y un `include_ids` que volvia a abrir el listado a otras empresas. Fabian pidio
+  que todo comentario de GitLab se vuelva una regla general para cada desarrollo.
 
 ## Documentar funciones
 
@@ -111,6 +115,8 @@ fecha van aqui.
 - **2026-11-20 — Docblock de clase en toda clase nueva.** La revision del 11730 devolvio tres.
 - **2026-12-03 — Las clases de prueba quedan exentas** del docblock de clase, por el punto 40 de las
   reglas del equipo, al retirar el `update-tech-docs` del cerebro.
+- **2026-12-28 — Las clases de prueba no llevan docblock**, no solo quedan exentas: el revisor del MR
+  del 11789 pidio quitar el de `BillingPeriodCompanyScopeTest` por la regla del equipo.
 - **2026-12-07 — `@param` y `@return void` pasan al hook.** En la revision de pares propia del 12027
   salieron tres pruebas sin `@return void` (regla del AIO desde el 11787) y cuatro ayudantes sin
   `@param` (regla de 2026-11-05): estaban escritas y se escaparon porque nada las revisaba al
@@ -140,6 +146,10 @@ fecha van aqui.
   estaban bien, pero se informo que `users.document` era bigint (lo decia un comentario; una
   migracion lo paso a varchar), se llamo «operario» a un tripulante sin pedir su cargo, se dio por
   hecha una consecuencia sin seguir el codigo y se exagero lo que la HU preferia.
+- **2026-12-28 — El cierre cubre la rama entera.** En el 12114 Sergio dejo 39 puntos que la revision
+  propia no vio: Sonar y lint corrieron solo sobre la ultima tanda, el encargo a los revisores no llevaba
+  los criterios de la HU ni las reglas, se probo la pantalla pero no la API y lo distinto a la HU no quedo
+  en el MR. Fabian pidio que no se repita en ningun aplicativo.
 
 ## Cierre y entrega
 
@@ -160,6 +170,9 @@ fecha van aqui.
   un commit con un mensaje que no los describia.
 - **2026-11-19 — Aviso del cerebro callado durante un desarrollo**; el commit se ofrece una vez al
   terminar.
+- **2026-12-29 — Commit y push, un si por tanda.** Un solo desarrollo toca main-brain, el cerebro y a
+  veces un repo de trabajo, y pedir cada commit y cada push por separado (cinco o seis preguntas por
+  tanda) interrumpia sin dar mas control. El si sigue siendo explicito; solo cubre la tanda completa.
 
 ## Ambientes y red
 

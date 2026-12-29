@@ -17,7 +17,8 @@ regla aqui, su historia va alla, no aqui.
 - **main-brain** (`/datos/proyectos/main-brain`) es el marketplace de plugins del equipo. Bajar:
   `sync-brain`, contra `upstream.ref` de `projects.json` (`origin/qa` mientras sea la base). Enviar:
   **solo con `contribute-main-brain`**, rama `feature/*` desde `origin/qa`, MR hacia `qa` que abre
-  Fabian. Nunca se escribe en `qa` ni en `prod` ni se mergea; rama, commit y push piden cada uno su si.
+  Fabian. Nunca se escribe en `qa` ni en `prod` ni se mergea; rama, commit y push piden su si; commit y
+  push, uno por tanda para todos los repos.
 - **Al arrancar un ticket** se corre `sync-brain` sobre main-brain antes de `development:develop-ticket`,
   para no trabajar con plugins viejos ni pasar por alto lo que trajo el equipo.
 - **El objetivo es que `~/.claude` quede como lo deja la instalacion de main-brain**: la configuracion
@@ -99,7 +100,9 @@ buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo.
 
 ## El cerebro se commitea y se respalda
 
-- **Commit y push en `~/.claude` se piden siempre**, uno por uno; aprobar uno no autoriza el siguiente.
+- **Commit y push se piden una vez por tanda**: un si al commit cubre los commits de esa tanda en todos
+  los repos que toco (main-brain, el cerebro, un repo de trabajo) y un si al push cubre todos sus push,
+  `backup` y `github` del cerebro incluidos. La tanda siguiente pide su si otra vez.
 - Antes de proponerlo se corre `node ~/.claude/brain/lib/doctor.mjs` y se muestra con el mensaje; los
   errores se dicen antes de pedir nada.
 - Solo los archivos de ese trabajo, **nunca `git add -A`**. Despues, `push backup main` y
@@ -140,6 +143,10 @@ no este cargada:
 - Primero lo que QA prueba primero: el primer registro, el estado abierto, la entidad sin datos, el
   campo vacio.
 - Toda correccion lleva una prueba que se vio fallar sin ella.
+- **El cierre cubre la rama entera, no la ultima tanda.** Lint, Sonar y revision de pares se corren contra
+  la base y dicen cuantos archivos cubrieron del total. Cada criterio de la HU se marca como cumple, no
+  cumple o distinto, y lo distinto va en el MR. Toda regla de estado, empresa o permiso se prueba tambien
+  contra la API, sin la pantalla.
 - Nada de "verificado" sin evidencia al lado; lo no ejecutado es **"no lo probe"**, nunca "deberia
   funcionar". Un conteo se cuenta antes de decirlo. Lo no probado va en la tabla.
 - Todo lo que se le informa a Fabian —contrato, explicacion de la HU, descripcion de datos,
@@ -200,6 +207,11 @@ reutiliza y que se escribe nuevo.
 - Al renombrar o quitar algo, el nombre viejo se busca **en todo el repo, `tests/` incluida**.
 - Lo minimo nunca recorta validacion, manejo de errores, permisos ni lo que pide la HU, ni pasa por
   encima del estandar del repo (`BaseService`, `CommonFormRequest`).
+- **Visibilidad minima**: constantes, propiedades y metodos son privados salvo que otra clase los use.
+- **En un sistema multiempresa la empresa la decide el servidor** en toda accion (crear, listar,
+  select, ver, editar, eliminar, exportar): se valida que sea del usuario con el permiso de esa
+  accion, un filtro del cliente nunca la quita ni la amplia, y cada accion lleva su prueba con una
+  empresa ajena.
 
 ## Documentar funciones
 
@@ -207,8 +219,8 @@ Rige en el cerebro y en todos los repos, aunque el `CLAUDE.md` de un repo pida P
 larga; el limite de renglones lo hace cumplir el hook. Lo que el hook no ve:
 
 - Se documenta solo la funcion, el metodo o la clase. **Toda clase nueva lleva su docblock** de un
-  renglon con su responsabilidad; las clases de prueba quedan exentas. Constantes y propiedades no
-  llevan docblock.
+  renglon con su responsabilidad; las clases de prueba no lo llevan (sus metodos si). Constantes y
+  propiedades no llevan docblock.
 - El renglon dice **que hace**, concreto (que devuelve o que cambia), y entradas y salidas solo si la
   firma no las explica (que significa un `null`, la unidad, si lanza). Ningun porque: eso va a `docs/`.
 - `@param` siempre, `@return` si devuelve algo. **Ningun numero de ticket ni referencia a la HU**.

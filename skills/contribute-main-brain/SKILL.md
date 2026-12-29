@@ -23,7 +23,8 @@ Llevar un aporte del cerebro a main-brain por merge request hacia `qa`, sin que 
   existe algo parecido, se mejora eso. La correccion de un motor va al plugin que lo tiene.
 - **Plan antes que archivos.** Como todo desarrollo: que se aporta, a que plugin, que se limpia y
   que version sube, y se espera el si.
-- **Cada paso de git con su si**: crear la rama, el commit y el push son tres permisos distintos.
+- **Cada paso de git con su si**: crear la rama, el commit y el push son tres permisos distintos. El
+  commit y el push se piden una vez por tanda y cubren tambien los del cerebro de esa tanda.
   Nunca se escribe en `qa` ni en `prod`, nunca se mergea y nunca se abre el MR por el usuario.
 
 ## Procedimiento
