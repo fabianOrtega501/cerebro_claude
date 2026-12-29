@@ -82,7 +82,8 @@ usuario**: o se limpia, o se explica por que es legitimo (un ejemplo en la docum
 - `plugins/<plugin>/.claude-plugin/plugin.json`: la `version` del plan. Sin subirla nadie recibe el cambio.
 - `plugins/<plugin>/CHANGELOG.md`: una seccion `## <version> — <AAAA-MM-DD>` con viñetas en español
   que digan que cambia para quien usa el plugin.
-- `README.md` de la raiz: la fila del catalogo si la skill es nueva. El dueño lo decide el usuario.
+- `README.md` de la raiz: la fila del catalogo si la skill es nueva (plugin, skill y para que). Sin dueño:
+  el equipo cambia, y un nombre en el catalogo envejece (Fabian, 2026-12-29).
 - `.claude-plugin/marketplace.json`: solo si el plugin es nuevo o cambia su descripcion.
 
 ### 5. Validar y probar
