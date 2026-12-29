@@ -71,8 +71,10 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
     contando las consultas con `DB::enableQueryLog` antes y después (Victor, 11787).
 22. **Un prospecto que pasa a cliente se valida como cliente nuevo**: la regla «al editar, solo si
     cambió» no aplica cuando cambia el tipo del registro (11787).
-23. **Toda clase nueva con su docblock**: servicio, query builder, controlador, request y prueba. Lo
-    revisa `undocumented-functions.mjs`, que se corre y se lee completo (11730).
+23. **Toda clase nueva con su docblock**: servicio, query builder, controlador y request. Lo
+    revisa `undocumented-functions.mjs`, que se corre y se lee completo (11730). **Las clases de prueba
+    no lo llevan**, solo sus métodos (regla 40 del equipo; Victor, 11877): ningún script lo revisa, se
+    mira arriba de cada `class …Test` nueva del diff. Memoria del repo: `pruebas-sin-docblock-de-clase`.
 24. **Visibilidad mínima**: por cada `public const` o método público nuevo se busca su uso fuera de la
     clase (`grep "Clase::NOMBRE"`); sin uso externo, va `private` (11730).
 25. **Un cambio de regla se busca en todo el documento técnico**, incluida «Casos borde y deuda
