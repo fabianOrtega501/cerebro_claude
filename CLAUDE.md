@@ -100,10 +100,12 @@ buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo. En esta m
 del repo se enlazan con `node ~/.claude/brain/lib/plug.mjs <proyecto>` (el indice propio separa las
 del equipo de las propias) y en las propias los enlaces van como `[[nombre]]`.
 
-**Los comentarios de un MR se vuelven regla, en cualquier repo y sin que se pida**: al resolverlos,
-cada uno se guarda de forma generica (no el caso puntual) como memoria del repo y como punto de la lista
-`revision-de-pares-propia` del proyecto; lo mecanico, como regla de `standards.json` con su si. Despues
-se pasa la regla nueva por toda la rama. El detalle esta en la memoria `comentarios-mr-alimentan-reglas`.
+**Toda revision deja reglas, en cualquier repo y sin que se pida**: la propia, la de un compañero, los
+comentarios de git de un MR y los que llegan en un archivo pasan por «Que se aprende» de
+`development:peer-review` (`references/learn-from-reviews.md`). Lo del equipo se redacta de una vez como
+regla generica (regla del equipo, lente, `standards.json` o convencion del repo) y va a main-brain con
+`contribute-main-brain`; lo que no parezca del equipo se pregunta: personal o equipo. Sin personas,
+tickets ni fechas. El detalle esta en la memoria `comentarios-mr-alimentan-reglas`.
 
 ## El cerebro se commitea y se respalda
 
@@ -179,8 +181,8 @@ tocadas se anotan para el reporte. Al cerrar, `development:develop-ticket` corre
    push siguen pidiendo su si**. El control de cambios va al final, despues del push; el set de
    pruebas y los comentarios para QA, cuando Fabian avisa «Ticket en desa».
 5. **En la revision del cierre mandan las reglas propias**: encima de lo que revisa
-   `development:peer-review`, se revisan punto por punto las de este archivo y la lista de la memoria
-   del proyecto (en AIO, `revision-de-pares-propia`). Si una choca con la del plugin, manda la personal.
+   `development:peer-review` (reglas del equipo y lentes), se revisan punto por punto las de este
+   archivo. Si una choca con la del plugin, manda la personal.
 
 ## Modo practica
 

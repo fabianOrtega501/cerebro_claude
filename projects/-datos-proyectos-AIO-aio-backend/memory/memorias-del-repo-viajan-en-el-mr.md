@@ -13,4 +13,4 @@ rama. No se dejan en el disco para «después».
 
 **How to apply:** en el cierre de `develop-ticket`, al armar la lista del commit, incluir los archivos
 de `.claude/memory/` que estén pendientes y nombrarlos en la propuesta. El commit y el push siguen
-pidiendo su sí, uno por uno. Relacionado: [[revision-de-pares-propia]].
+pidiendo su sí, uno por uno. Relacionado: [[comentarios-mr-alimentan-reglas]].

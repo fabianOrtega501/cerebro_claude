@@ -12,4 +12,4 @@ Cuando lo que agrega un ticket choca con un manejo que ya existía y que usan ot
 
 **Why:** en el ticket 11488 cambié `CustomCompanyService.ts` del front para que todo campo vacío viajara como cadena vacía. La revisión de pares lo marcó como cambio global fuera de la HU, y Fabian pidió el 2026-10-23 «no modifiquemos el manejo actual, adaptemos lo nuestro a lo que estaba».
 
-**How to apply:** antes de corregir algo en un servicio, interceptor o componente compartido, preguntarse si la corrección alcanza a casos fuera del ticket. Si es así, se propone resolverlo solo para lo del ticket; el arreglo global se deja anotado como propuesta aparte. Relacionado: [[estandar-intacto]], [[solo-lo-pedido]], [[revision-de-pares-propia]].
+**How to apply:** antes de corregir algo en un servicio, interceptor o componente compartido, preguntarse si la corrección alcanza a casos fuera del ticket. Si es así, se propone resolverlo solo para lo del ticket; el arreglo global se deja anotado como propuesta aparte. Relacionado: [[estandar-intacto]], [[solo-lo-pedido]], [[comentarios-mr-alimentan-reglas]].

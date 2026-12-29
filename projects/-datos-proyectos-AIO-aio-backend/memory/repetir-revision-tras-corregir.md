@@ -20,4 +20,4 @@ volver a realizar la revisión de pares propia para confirmar que no se encuentr
 
 **How to apply:** después de aplicar las correcciones y correr las pruebas, se lanza otra vez la revisión
 independiente con el mismo encargo, sin contarle lo que ya se encontró, y se informa si salió limpia o qué
-trajo. Aplica a todo ticket del AIO. Relacionado: [[revision-de-pares-propia]].
+trajo. Aplica a todo ticket del AIO. Relacionado: [[comentarios-mr-alimentan-reglas]].

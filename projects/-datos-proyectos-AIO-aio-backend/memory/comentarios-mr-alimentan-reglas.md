@@ -1,36 +1,33 @@
 ---
 name: comentarios-mr-alimentan-reglas
-description: "Después de resolver los comentarios de un MR, cada comentario se convierte en regla de los desarrollos para que no se repita"
+description: "Toda revisión (propia, de terceros, comentarios de git o en archivo) se evalúa y lo del equipo se vuelve regla genérica de una vez"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: a3aa6fbf-6bb2-456a-984b-2fe9fe8169f1
-  modified: 2026-11-27T16:15:28.783Z
+  modified: 2026-12-29T21:00:00.000Z
 ---
 
-Después de resolver los comentarios de revisión de un MR (de Andrés, Steveen o quien sea), **siempre**
-se alimentan las reglas de los desarrollos con cada comentario, en el mismo turno y sin esperar a que
-se pida:
+Al cerrar cualquier revisión se sigue «Qué se aprende» de `development:peer-review`
+(`references/learn-from-reviews.md`), en el mismo turno y sin esperar a que se pida. Las cuatro fuentes:
 
-- Lo mecánico (un patrón que se puede reconocer en la línea): regla nueva en
-  el `.claude/standards.json` del repo (si vale para todos los proyectos, se propone como regla del
-  equipo en `development` con `contribute-main-brain`), probada con casos que deben negarse y casos
-  que deben pasar.
-- Lo que pide criterio: una memoria en el `.claude/memory/` del repo, con su línea en `MEMORY.md`
-  (va con el commit del ticket).
-- Un punto en la lista de [[revision-de-pares-propia]], citando el ticket y el revisor.
+- **Propia**: los hallazgos del modo propio antes del commit.
+- **De terceros**: lo que se confirma al revisar el MR de un compañero, y lo que otro revisor vio y nosotros no.
+- **Comentarios de git**: los de un MR propio devuelto o de uno que se revisa.
+- **Comentarios en archivo**: un informe de revisión entregado como archivo o pegado, como pasó con el
+  front de Status.
 
-Después se pasan las reglas nuevas sobre todo el diff de la rama, para encontrar otros casos que el
-revisor no marcó.
+Cada punto: ¿es válido en el código? ¿ya lo cubre una regla del equipo, una lente, el repo o su
+`standards.json`? Si no, se redacta de una vez en forma genérica (sin personas, tickets ni fechas) y va a
+su lugar: regla del equipo o lente en main-brain con `contribute-main-brain`, regla mecánica en
+`standards.json`, convención en la documentación o memoria del repo. Lo que no parezca del equipo se le
+pregunta a Fabian: personal o equipo. Después se pasa la regla por toda la rama.
 
-Aplica a todo comentario de Git que proceda, de cualquier revisor y en cualquier ronda, también cuando
-solo se atiende una parte de los comentarios. Fabian lo reiteró el 2026-11-27 (ticket 11787): lo que se
-corrige y no queda en las reglas o memorias de la aplicación vuelve a aparecer en el siguiente MR. Un
-comentario que choca con una regla del AIO no se vuelve regla: predomina la del AIO
-([[no-usar-pint-en-aio]]).
+Un comentario que choca con una regla escrita del repo no se vuelve regla: predomina el repo
+([[no-usar-pint-en-aio]]). Ya no se agregan puntos a `revision-de-pares-propia`: las lentes la reemplazan.
 
-**Why:** Fabian lo pidió el 2026-11-25, con los comentarios de los MR 3004 y 2403 del ticket 11934: los
-mismos comentarios no deben volver en otro MR.
+**Why:** Fabian lo pidió el 2026-11-25 y lo reiteró el 2026-11-27; el 2026-12-29 pidió unificarlo para
+todas las revisiones, en forma genérica y como reglas del equipo, para que los comentarios no vuelvan.
 
-**How to apply:** es el último paso de resolver comentarios de un MR, antes de proponer el commit. Una regla
-nueva en `standards.json` es un archivo del equipo dentro del repo: va con el sí de Fabian.
+**How to apply:** último paso de toda revisión y de resolver comentarios, antes de proponer el commit. Los
+pasos de git (rama, commit, push) siguen pidiendo su sí.

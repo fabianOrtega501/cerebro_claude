@@ -162,6 +162,12 @@ fecha van aqui.
 - **2026-12-29 — Los comentarios de un MR se vuelven regla en todos los repos.** La regla vivia solo en
   la memoria de aio-backend y no se aplico en el MR 758 de app-movil; Fabian pidio que desde ahora se
   guarden de forma generica para que no se repitan.
+- **2026-12-29 — Toda revision deja reglas del equipo, con cuatro fuentes** (propia, de terceros,
+  comentarios de git y comentarios en archivo, como el informe del front de Status). El proceso paso a
+  `development:peer-review` 0.38.0 («Que se aprende»): lo del equipo se redacta de una vez en forma
+  generica; lo que no parezca del equipo se pregunta. Las listas `revision-de-pares-propia` dejan de
+  crecer: las lentes las reemplazan. Lo pidio Fabian despues de que Victor devolviera cinco comentarios
+  del 12090 que la revision no vio.
 
 ## El cerebro como repo
 

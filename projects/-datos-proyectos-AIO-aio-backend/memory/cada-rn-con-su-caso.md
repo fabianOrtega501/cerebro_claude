@@ -12,4 +12,4 @@ Al planear y al armar el set de pruebas, una fila por cada regla de negocio (RN)
 
 **Why:** en el 10680 la RN07 ("mismo comportamiento en consulta y en edición de la ruta") quedó sin cumplir: el ocultamiento de acciones en modo Ver venía del 10462, el desarrollo se armó desde la falla visible y ningún caso de prueba revisó las acciones al abrir la ruta con Ver. QA lo vio y lo anotó como comportamiento, no como diferencia con la HU.
 
-**How to apply:** en el plan, tabla RN → dónde se cumple; en `gen-test-set`, al menos un caso por RN. Relacionado con [[revision-de-pares-propia]].
+**How to apply:** en el plan, tabla RN → dónde se cumple; en `gen-test-set`, al menos un caso por RN. Relacionado con [[comentarios-mr-alimentan-reglas]].
