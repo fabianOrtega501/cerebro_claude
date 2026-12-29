@@ -17,3 +17,4 @@
 - [El storage:link falla en silencio](storage-link-falla-en-silencio.md) — si la ruta ya está ocupada no crea el enlace, y toda descarga pública da 404 sin un error en el log.
 - [SIPA arma la URL de descarga](sipa-arma-la-url-de-descarga.md) — el enlace de la API es relativo al servidor, no al prefijo /api; recortar con replace es frágil.
 - [Contexto del ticket 7433](contexto-del-ticket-7433.md) — no hay HU; se valida contra la separación del monolito, Laravel 13 y la estandarización tipo AIO.
+- [Reversión del 11520 preparada](reversion-11520-preparada.md) — no se aplicó (2026-12-29); se conserva sin commit en las copias status-*-reversion-11520, sin subir a ningún ambiente

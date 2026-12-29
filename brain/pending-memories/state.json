@@ -1,10 +1,6 @@
 {
 	"created": "2026-12-15",
 	"repos": {
-		"app-movil": {
-			"path": "/datos/proyectos/app-movil",
-			"baseline": "feature/12060-fabian-originDesa-EjecucionOrdenesTrabajo"
-		},
 		"epsilon": {
 			"path": "/datos/proyectos/Epsilon/epsilon",
 			"baseline": "desa"
