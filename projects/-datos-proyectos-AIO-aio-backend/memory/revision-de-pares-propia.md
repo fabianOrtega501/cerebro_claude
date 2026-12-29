@@ -16,6 +16,10 @@ revisión de pares, con esta lista. Cada punto salió de una devolución real de
    usuario con el permiso de esa acción, reutilizando el bloqueo que ya use el método vecino (en PQR,
    `lockEditablePqr`). Y cada endpoint nuevo o reescrito lleva su prueba «de otra empresa»
    (11411, 11789; [[empresa-la-decide-el-servidor]] en la memoria del repo).
+   La regla 60 del equipo (no exigir el filtro por empresa cuando el `show` no lo hace) no se aplica
+   aquí: se sigue pidiendo la validación de empresa y su prueba con una empresa ajena, y un `show` sin
+   ella es un hallazgo, no la referencia. Si el revisor del equipo la invoca, se le dice a Fabian que hay
+   choque. Decidido el 2026-12-29.
 2. **Lo que otro canal ya descargó.** Si una acción inactiva algo que el AMI pudo bajar sin conexión
    (una prestación, una visita), revisar qué hace la sincronización cuando llega ese registro
    inactivo, y probarlo. Un rechazo hace que el celular lo reenvíe para siempre: se confirma el id.
