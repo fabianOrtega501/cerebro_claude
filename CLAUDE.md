@@ -100,6 +100,11 @@ buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo. En esta m
 del repo se enlazan con `node ~/.claude/brain/lib/plug.mjs <proyecto>` (el indice propio separa las
 del equipo de las propias) y en las propias los enlaces van como `[[nombre]]`.
 
+**Los comentarios de un MR se vuelven regla, en cualquier repo y sin que se pida**: al resolverlos,
+cada uno se guarda de forma generica (no el caso puntual) como memoria del repo y como punto de la lista
+`revision-de-pares-propia` del proyecto; lo mecanico, como regla de `standards.json` con su si. Despues
+se pasa la regla nueva por toda la rama. El detalle esta en la memoria `comentarios-mr-alimentan-reglas`.
+
 ## El cerebro se commitea y se respalda
 
 - **Commit y push se piden una vez por tanda**: un si al commit cubre los commits de esa tanda en todos

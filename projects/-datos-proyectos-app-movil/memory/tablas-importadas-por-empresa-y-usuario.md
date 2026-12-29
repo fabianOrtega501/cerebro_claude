@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/tablas-importadas-por-empresa-y-usuario.md

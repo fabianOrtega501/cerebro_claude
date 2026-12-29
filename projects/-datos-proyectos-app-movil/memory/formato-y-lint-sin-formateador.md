@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/formato-y-lint-sin-formateador.md

@@ -159,6 +159,9 @@ fecha van aqui.
   de verdad quedo en desa.
 - **2026-11-25 — Control de cambios al final del cierre, despues del push**: sin el no se pasa el
   ticket a desa.
+- **2026-12-29 — Los comentarios de un MR se vuelven regla en todos los repos.** La regla vivia solo en
+  la memoria de aio-backend y no se aplico en el MR 758 de app-movil; Fabian pidio que desde ahora se
+  guarden de forma generica para que no se repitan.
 
 ## El cerebro como repo
 

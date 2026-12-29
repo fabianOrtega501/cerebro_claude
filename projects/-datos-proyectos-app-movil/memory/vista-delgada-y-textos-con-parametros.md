@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/vista-delgada-y-textos-con-parametros.md

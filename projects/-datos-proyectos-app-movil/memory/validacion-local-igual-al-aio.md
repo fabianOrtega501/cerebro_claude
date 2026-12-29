@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/validacion-local-igual-al-aio.md

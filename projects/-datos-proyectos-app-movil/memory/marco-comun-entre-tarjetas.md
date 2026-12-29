@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/marco-comun-entre-tarjetas.md

@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/acciones-del-tecnico-sin-promesas-sueltas.md

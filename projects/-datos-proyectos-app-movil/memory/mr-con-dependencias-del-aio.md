@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/mr-con-dependencias-del-aio.md

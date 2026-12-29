@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/android-se-regenera-desde-la-raiz.md

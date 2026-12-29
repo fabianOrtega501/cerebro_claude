@@ -29,6 +29,14 @@ Del MR 734 (ticket 12060, Steveen, 2026-12-10):
 12. **La descripción del MR** nombra los MR de aio-backend y aio-app de los que depende y el orden de
     mezcla.
 
+Del MR 758 (ticket 12060, Sergio Cifuentes, 2026-12-29):
+
+13. **Un aviso por causa.** Si un botón se oculta por varias razones, el texto que lo explica se elige
+    por causa, con una prueba por cada una ([[un-aviso-por-cada-causa]]).
+14. **`runOnce` también en las páginas**, para los botones de las tarjetas, no solo en los modales.
+15. **Nada de copiar el marco de otra tarjeta** ni colores fijos: componente común y el naranja del
+    módulo en variable ([[marco-comun-entre-tarjetas]]).
+
 **Why:** Fabian pidió el 2026-12-11 alimentar las reglas de AMI con los 14 comentarios del MR 734,
 para que no vuelvan en el siguiente MR ([[comentarios-mr-alimentan-reglas]]).
 

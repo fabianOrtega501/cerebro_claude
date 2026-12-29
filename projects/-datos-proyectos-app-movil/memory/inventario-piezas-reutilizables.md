@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/inventario-piezas-reutilizables.md

@@ -1,0 +1,1 @@
+/datos/proyectos/app-movil/.claude/memory/un-aviso-por-cada-causa.md
