@@ -57,7 +57,7 @@ function checkDir(dir, ctx, out) {
 	if (index === null) {
 		if (files.length)
 			out.push(finding("aviso", AREA, `${where}: hay ${files.length} memoria(s) y ningun MEMORY.md: no se cargan.`,
-				"Crea el indice con una linea por memoria (skill manage-memory)."));
+				"Crea el indice con una linea por memoria (skill development:manage-memory)."));
 		return { names, links };
 	}
 

@@ -92,11 +92,13 @@ proyecto**: en un sistema multiempresa es mirar datos de otro cliente. Si falta,
 ## Que se aprende, y donde va
 
 Cuando aparezca algo que seguira siendo cierto la proxima vez, **proponerlo con el texto redactado**
-y esperar el si; el procedimiento esta en `manage-memory`. Hecho del repo para todos →
+y esperar el si; el procedimiento esta en `development:manage-memory`. Hecho del repo para todos →
 `<repo>/.claude/memory/`; correccion o algo de esta maquina → `projects/<repo>/memory/` propia;
 convencion de todos los proyectos → este archivo; procedimiento repetible → skill. No se guarda lo que
 el repo ya dice, lo de un solo ticket ni lo que se averigua en diez segundos. Antes de escribir,
-buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo.
+buscar si ya existe. Al cerrar la sesion, ofrecer lo que no se guardo. En esta maquina las memorias
+del repo se enlazan con `node ~/.claude/brain/lib/plug.mjs <proyecto>` (el indice propio separa las
+del equipo de las propias) y en las propias los enlaces van como `[[nombre]]`.
 
 ## El cerebro se commitea y se respalda
 

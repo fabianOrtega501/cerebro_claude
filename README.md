@@ -25,7 +25,7 @@ cerebro solo enlaza, no copia.
 | Armar el set de pruebas | `/development:gen-test-set` |
 | Armar la diapositiva del sprint | `/development:gen-sprint-summary` |
 | Entender un modulo antes de tocarlo | `/development:explore-module` |
-| Guardar algo que no quiero repetir | `/manage-memory` |
+| Guardar algo que no quiero repetir | `/development:manage-memory` |
 | Revisar el desarrollo de un companero (o el mio) con las reglas del equipo | `/development:peer-review <ticket>` |
 | Probar un desarrollo a fondo, archivo por archivo y flujo por flujo | `/development:impact-test` |
 | Saber si el cerebro esta sano | `/brain-doctor` |
@@ -64,7 +64,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 
 | Skill | Para que | Perfil por proyecto |
 |---|---|---|
-| `manage-memory` | Decide si un hecho se guarda, si es del equipo o propio, y donde | — |
 | `sync-brain` | Contrastar el `.claude/` de un repo, o los plugins de main-brain (rama de `projects.json`), contra el cerebro y decidir que absorber; cierra con Doctor | `brain/upstream/` |
 | `contribute-main-brain` | Llevar un aporte del cerebro a main-brain: rama desde `origin/qa`, limpieza de lo personal, version, validacion, commit y push con permiso, y el texto del MR | `brain/main-brain.json` |
 | `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos, ambientes, duplicados con main-brain, peso del contexto y, a pedido, consumo de tokens. No corrige nada | — |
@@ -251,7 +250,7 @@ Las rutas y puertos si siguen en el `settings.local.json` de cada repo, que es d
 El hook `claude-upstream-notice` lo detecta y arranca `sync-brain`, que clasifica cada cambio en
 **Aporta / Mejora / Choca / Del repo / Ruido** y recomienda. Absorber es siempre decision tuya, y
 va en una sola direccion: repo -> cerebro. La unica cosa que viaja al reves son las memorias del
-equipo, y para eso esta `manage-memory`.
+equipo, y para eso esta `development:manage-memory`.
 
 **main-brain** entra en toda sincronizacion y se revisa al arrancar cada desarrollo
 (antes de `development:develop-ticket`): primero se adelanta su `qa` local con `update-branches.mjs`, sin
