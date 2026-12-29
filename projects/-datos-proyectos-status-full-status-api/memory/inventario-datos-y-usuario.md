@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/inventario-datos-y-usuario.md

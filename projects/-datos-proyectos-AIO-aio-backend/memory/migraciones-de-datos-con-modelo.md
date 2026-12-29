@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-backend/.claude/memory/migraciones-de-datos-con-modelo.md

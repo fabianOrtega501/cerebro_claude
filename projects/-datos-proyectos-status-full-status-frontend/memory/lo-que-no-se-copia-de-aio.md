@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-frontend/.claude/memory/lo-que-no-se-copia-de-aio.md

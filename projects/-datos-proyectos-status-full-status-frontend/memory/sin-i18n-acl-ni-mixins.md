@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-frontend/.claude/memory/sin-i18n-acl-ni-mixins.md

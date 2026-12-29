@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/pruebas-crean-sus-propios-datos.md

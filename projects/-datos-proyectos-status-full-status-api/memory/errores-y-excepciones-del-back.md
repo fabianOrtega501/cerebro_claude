@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/errores-y-excepciones-del-back.md

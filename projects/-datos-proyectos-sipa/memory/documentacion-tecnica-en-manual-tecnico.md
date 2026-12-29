@@ -1,0 +1,1 @@
+/datos/proyectos/sipa/.claude/memory/documentacion-tecnica-en-manual-tecnico.md

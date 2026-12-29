@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-backend/.claude/memory/centros-del-usuario-ya-resueltos.md

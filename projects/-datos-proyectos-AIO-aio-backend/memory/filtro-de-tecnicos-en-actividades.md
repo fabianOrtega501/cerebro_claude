@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-backend/.claude/memory/filtro-de-tecnicos-en-actividades.md

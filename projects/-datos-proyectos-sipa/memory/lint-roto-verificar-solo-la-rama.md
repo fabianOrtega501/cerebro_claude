@@ -1,0 +1,1 @@
+/datos/proyectos/sipa/.claude/memory/lint-roto-verificar-solo-la-rama.md

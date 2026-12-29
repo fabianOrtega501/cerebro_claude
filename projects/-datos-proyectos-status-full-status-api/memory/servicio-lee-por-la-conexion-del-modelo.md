@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/servicio-lee-por-la-conexion-del-modelo.md

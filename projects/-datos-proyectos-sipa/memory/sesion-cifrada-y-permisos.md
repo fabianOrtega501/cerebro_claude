@@ -1,0 +1,1 @@
+/datos/proyectos/sipa/.claude/memory/sesion-cifrada-y-permisos.md

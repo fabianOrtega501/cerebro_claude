@@ -18,3 +18,14 @@
 - [SIPA arma la URL de descarga](sipa-arma-la-url-de-descarga.md) — el enlace de la API es relativo al servidor, no al prefijo /api; recortar con replace es frágil.
 - [Contexto del ticket 7433](contexto-del-ticket-7433.md) — no hay HU; se valida contra la separación del monolito, Laravel 13 y la estandarización tipo AIO.
 - [Reversión del 11520 preparada](reversion-11520-preparada.md) — no se aplicó (2026-12-29); se conserva sin commit en las copias status-*-reversion-11520, sin subir a ningún ambiente
+
+## Del equipo (enlaces al repo)
+
+- [errores-y-excepciones-del-back](errores-y-excepciones-del-back.md) — Para traducir y registrar errores ya existen Controller::verificarExcepciones, CustomException, ErrorService::logError y ManejoErrores::capturarError
+- [form-request-sobre-common-form-request](form-request-sobre-common-form-request.md) — Los Form Requests extienden CommonFormRequest, sobrescriben su failedValidation (responde HTTP 200) con ApiResponse::warning y llevan un mensaje por regla
+- [inventario-datos-y-usuario](inventario-datos-y-usuario.md) — Piezas ya hechas para parámetros, periodos y tasas, empresas del usuario, superusuario, auditoría en migraciones y filtro de transacciones bloqueadas
+- [inventario-exportes-y-documentos](inventario-exportes-y-documentos.md) — Excel, PDF, Word y archivos a binario o base64 ya tienen pieza: CustomExport/EstilosExcel, ActaService, DocumentosDeReversionService y FileBinaryService
+- [pint-con-test-por-sail](pint-con-test-por-sail.md) — Pint se corre solo con --test, por Sail y sobre los archivos PHP de la rama; nada en el repo lo hace cumplir
+- [pruebas-crean-sus-propios-datos](pruebas-crean-sus-propios-datos.md) — Una prueba no depende de datos que la base de pruebas no trae; crea los suyos con los traits de tests/Support o se salta con markTestSkipped
+- [servicio-lee-por-la-conexion-del-modelo](servicio-lee-por-la-conexion-del-modelo.md) — Un servicio no usa DB::table ni DB::select ni el literal de la conexión; consulta por el modelo y por una sola conexión, y su prueba inserta por esa misma
+- [status-bases-en-es-co](status-bases-en-es-co.md) — Las bases de Status deben estar en lc_numeric es_CO.UTF-8; en en_US fallan resúmenes y el dashboard y Epsilon calculan mal

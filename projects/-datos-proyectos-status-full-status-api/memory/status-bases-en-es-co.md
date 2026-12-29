@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/status-bases-en-es-co.md

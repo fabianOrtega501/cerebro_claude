@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-backend/.claude/memory/pdf-de-ot-en-storage-publico.md

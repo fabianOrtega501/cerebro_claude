@@ -11,6 +11,10 @@ hay un enlace: **no se editan desde el cerebro, se editan en el repo**. Las mant
 - [run-artisan-via-sail](run-artisan-via-sail.md) — En los repos del AIO, ejecutar comandos artisan con sail, no con php artisan del host ni docker exec
 - [typecheck-del-aio-no-sirve](typecheck-del-aio-no-sirve.md) — En aio-app `pnpm typecheck` no sirve como control; hay que comparar los errores de los archivos del ticket contra desa
 - [esquinas-ocupadas-de-los-mapas](esquinas-ocupadas-de-los-mapas.md) — En aio-app varios mapas ya ocupan la esquina superior derecha con controles propios; un control de Leaflet nuevo ahí los tapa o queda tapado
+- [acciones-de-actividad-en-editar](acciones-de-actividad-en-editar.md) — En el detalle de una OT de mantenimiento, Iniciar, Anular, Finalizar y Reemplazo de Componente solo se activan al entrar por Editar
+- [formularios-con-app-text-field](formularios-con-app-text-field.md) — En los formularios de aio-app se usan AppTextField y AppTextarea con la etiqueta arriba, persistent-placeholder y el placeholder "Ingrese <etiqueta>
+- [mapa-leaflet-en-shallowref](mapa-leaflet-en-shallowref.md) — Un mapa de Leaflet, sus controles y sus capas van en shallowRef, markRaw o una variable, nunca en ref; con ref el fondo quitado sigue escuchando el zoom
+- [skeleton-loader-desde-labs](skeleton-loader-desde-labs.md) — En aio-app VSkeletonLoader está en labs de Vuetify 3.3 y se importa a mano; sin el import el build pasa y en pantalla no aparece
 
 **Propias** — se quedan aqui porque no le sirven a nadie mas: preferencias de como quiero que se
 trabaje, o hechos que solo valen en esta maquina o en este clon.

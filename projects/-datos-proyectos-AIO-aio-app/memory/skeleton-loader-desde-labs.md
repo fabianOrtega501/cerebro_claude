@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-app/.claude/memory/skeleton-loader-desde-labs.md

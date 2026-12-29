@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-api/.claude/memory/pint-con-test-por-sail.md

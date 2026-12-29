@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-app/.claude/memory/mapa-leaflet-en-shallowref.md

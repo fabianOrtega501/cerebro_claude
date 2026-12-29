@@ -15,6 +15,18 @@ hay un enlace: **no se editan desde el cerebro, se editan en el repo**. Las mant
 - [buscar-antes-de-crear](buscar-antes-de-crear.md) — Antes de escribir una función, buscarla en CustomCompanyService, BaseService, BaseRepository, CommonFormRequest y traits
 - [fecha-de-la-empresa](fecha-de-la-empresa.md) — Nunca now() para una fecha de negocio; la fecha de la empresa sale de CustomCompanyService
 - [estandar-intacto](estandar-intacto.md) — El Service, la interfaz y el Controller del estándar no se modifican; la lógica va en Custom* o applyFilters()
+- [booleanos-ya-llegan-de-postgres](booleanos-ya-llegan-de-postgres.md) — En el AIO no se fuerza (bool) ni se rearma la fila con map; PostgreSQL ya entrega boolean, exists() y coalesce como bool de PHP
+- [catch-llama-al-gancho](catch-llama-al-gancho.md) — Un catch genérico del AIO (trait, middleware, clase base) que no relanza llama al gancho de la clase, como $this->failed($e)
+- [centros-del-usuario-ya-resueltos](centros-del-usuario-ya-resueltos.md) — Para acotar por los centros operativos del usuario se usa DispatchOverviewService::getUserCenterIds, no otro join sobre user_operational_centers
+- [constante-de-texto-en-su-dueno](constante-de-texto-en-su-dueno.md) — En el AIO un texto que se usa en dos clases va una sola vez, como constante pública de la clase dueña del mensaje
+- [el-servidor-calcula-sus-valores](el-servidor-calcula-sus-valores.md) — En el AIO un valor que el servidor puede calcular (un costo, un total) lo calcula el servicio, aunque el front ya lo calcule
+- [filtro-de-tecnicos-en-actividades](filtro-de-tecnicos-en-actividades.md) — Un usuario con cargo técnico solo ve las actividades de OT donde su personal está asignado; para ver una OT ajena hace falta un cargo no técnico
+- [form-request-consulta-una-vez](form-request-consulta-una-vez.md) — En un Form Request del AIO el registro que se usa en rules() y withValidator() se consulta una vez y se guarda en una propiedad, también si es nulo
+- [migraciones-de-datos-con-modelo](migraciones-de-datos-con-modelo.md) — Las migraciones de datos del AIO (menús, permisos, módulos) usan el modelo, no DB::table; las de esquema siguen con Schema y DB::statement
+- [pdf-de-ot-en-storage-publico](pdf-de-ot-en-storage-publico.md) — El PDF de una OT de mantenimiento queda público en <api>/storage/pdfs/workOrders/Orden No.<n>.pdf y se puede bajar con curl
+- [permiso-de-una-casilla-con-read](permiso-de-una-casilla-con-read.md) — Un menú con crud = false es un permiso de una sola casilla (Leer); toda ruta que dependa de él, también las que escriben, se protege con Permissions::READ
+- [pruebas-sin-docblock-de-clase](pruebas-sin-docblock-de-clase.md) — Una clase de prueba nueva no lleva docblock de clase; solo sus métodos (setUp, test_*, ayudantes) llevan el suyo
+- [request-sin-nullable-en-not-null](request-sin-nullable-en-not-null.md) — En el AIO una columna NOT NULL no se declara nullable en el Form Request; si es opcional pero con valor, va sometimes
 
 **Propias** — se quedan aqui porque no le sirven a nadie mas: preferencias de como quiero que se
 trabaje, o hechos que solo valen en esta maquina o en este clon.

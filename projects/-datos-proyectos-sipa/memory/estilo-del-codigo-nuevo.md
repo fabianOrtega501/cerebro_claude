@@ -1,0 +1,1 @@
+/datos/proyectos/sipa/.claude/memory/estilo-del-codigo-nuevo.md

@@ -1,0 +1,1 @@
+/datos/proyectos/AIO/aio-backend/.claude/memory/permiso-de-una-casilla-con-read.md

@@ -1,0 +1,1 @@
+/datos/proyectos/status-full/status-frontend/.claude/memory/lint-no-se-hace-cumplir.md
