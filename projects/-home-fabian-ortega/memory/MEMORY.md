@@ -1,3 +1,4 @@
 - [Commit del cerebro con ruta](commit-cerebro-con-ruta.md) — `git commit -- <archivos>` en ~/.claude: el índice trae staged de otras sesiones
 - [Actualizar plugin en alcance de proyecto](plugin-update-alcance-proyecto.md) — `claude plugin update <p>@main-brain --scope project` desde la carpeta del repo, no /plugin
+- [main-brain coherente y liviano](main-brain-coherente-y-liviano.md) — en cada cambio, revisar coherencia entre skills y medir su peso
 - [Olas pendientes del 12114 (Status)](status-12114-olas-pendientes.md) — al 2026-12-29: segunda revisión de Sergio corregida y Secuencias retirado, todo con push; falta el CA-5 en Mantis, Localidades y los tickets aparte
