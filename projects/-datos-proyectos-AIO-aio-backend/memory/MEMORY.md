@@ -40,7 +40,6 @@ trabaje, o hechos que solo valen en esta maquina o en este clon.
 - [no-usar-pint-en-aio](no-usar-pint-en-aio.md) — No correr pint en aio-backend: el formato lo pone Intelephense y sus defaults contradicen el CLAUDE.md; los comentarios de revisión que vienen de Pint no se atienden; si una herramienta o un revisor choca con una regla del AIO, predomina la del AIO y se avisa
 - [no-usar-stash-para-comparar-con-la-base](no-usar-stash-para-comparar-con-la-base.md) — No usar git stash para comparar la rama contra su base; aplica stashes ajenos y deja conflictos en archivos de otros tickets
 - [solo-lo-pedido](solo-lo-pedido.md) — No agregar trabajo, validaciones ni protecciones que no se pidieron; lo que parezca necesario se propone, no se agrega
-- [repetir-revision-tras-corregir](repetir-revision-tras-corregir.md) — Si la revisión de pares propia lleva a corregir algo, se vuelve a correr completa antes de seguir
 - [comentarios-mr-alimentan-reglas](comentarios-mr-alimentan-reglas.md) — Tras resolver comentarios de un MR, cada uno se vuelve regla (guarda, reuse.md y revisión propia) sin que se pida
 - [vscode-autoguardado-pisa-cambios](vscode-autoguardado-pisa-cambios.md) — El autoguardado de VS Code deshace los cambios hechos con git checkout o git apply; confirmar con git diff antes del add
 - [glpi-es-el-codigo-glpi-de-mantis](glpi-es-el-codigo-glpi-de-mantis.md) — El GLPI de un ticket es solo el campo "Codigo GLPI" de Mantis; el id de un adjunto es un docid, no un caso
