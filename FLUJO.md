@@ -40,7 +40,7 @@ flowchart TD
 ```
 
 Lo que manda encima del plugin, en `CLAUDE.md`: las pruebas en pantalla y el informe antes del
-cierre, las reglas propias en la revision, `i18n-tail --fix` despues de cada merge y que el ambiente
+cierre, las reglas propias en la revision, el `--fix` que pide `i18n-merge-tail-notice` despues de cada merge y que el ambiente
 lo activa Fabian.
 
 ---

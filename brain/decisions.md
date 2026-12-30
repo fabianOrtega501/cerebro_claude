@@ -88,6 +88,8 @@ fecha van aqui.
 - **2026-12-07 — El `--fix` de `i18n-tail` no espera confirmacion.** En el merge de desa del 11629 las
   claves del ticket quedaron encima de las de desa al resolver el conflicto a mano, y se pregunto antes
   de ordenarlas. Fabian pidio que siempre se corrija sin esperar su si.
+- **2026-12-30 — Se retira `brain/lib/i18n-tail.mjs`.** development 0.39.0 trae el hook
+  `i18n-merge-tail-notice`, que revisa el orden despues de cada merge y da el `--fix`; la regla queda igual.
 - **2026-10-08 — Lo que queda sin uso se borra en el mismo cambio.** Dos comentarios del MR del 11254:
   un `getAllNoPagination` y una clave de traduccion huerfanos.
 - **2026-11-12 — Buscar el nombre viejo tambien en `tests/`.** En el 11549 la busqueda se limito a

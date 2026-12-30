@@ -56,10 +56,10 @@ regla aqui, su historia va alla, no aqui.
   palabras como maximo (`test_` no cuenta), 3 parametros como maximo (los constructores no cuentan),
   docblocks de 2 renglones, sin comentarios sueltos, commit sin coautoria y, en los repos de trabajo, con
   titulo corto (prefijo, ticket y 5 palabras) mas cuerpo, claves i18n al final del archivo y sin textos repetidos.
-- **Despues de cada merge con la base**, con locales en el diff: `node ~/.claude/brain/lib/i18n-tail.mjs
-  --repo <repo> --base origin/<base>`. Si quedaron claves propias que aun no estan en la base por
-  encima de las que llegaron, `--fix`. Las que ya estan en la base no se mueven. **El `--fix` se
-  corre siempre, sin pedir confirmacion**, tambien cuando Fabian resolvio el conflicto a mano.
+- **Despues de cada merge con la base**, si el hook `i18n-merge-tail-notice` avisa de claves propias
+  por encima de las que llegaron, se corre el `--fix` que trae el aviso. Las que ya estan en la base no
+  se mueven. **El `--fix` se corre siempre, sin pedir confirmacion**, tambien cuando Fabian resolvio
+  el conflicto a mano.
 - **El MR** se entrega siempre con titulo y descripcion para pegar (`development:develop-ticket`, Fase 5).
 - **Credenciales en ningun archivo versionado**: van a `~/.claude/secrets.env`, que leen tambien los
   plugins de main-brain. No se lee ni se edita desde aqui; Fabian lo llena.

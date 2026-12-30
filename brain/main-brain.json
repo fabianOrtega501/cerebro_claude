@@ -1,11 +1,10 @@
 {
   "_comment": "Relacion del cerebro con main-brain. installed: plugins instalados en esta maquina (se actualizan, no se absorben). equivalents: que pieza del cerebro corresponde a cada skill o agente del equipo (plugin:nombre). contributions: aportes propios enviados por contribute-main-brain, para reconocerlos cuando vuelvan en la rama vigilada. kept: piezas propias con equivalente que se quedan a proposito, con el porque. La rama vigilada esta en projects.json (main-brain.upstream.ref).",
-  "installed": ["aio@0.8.1", "core@0.10.1", "development@0.38.0", "manuals@0.10.1", "tabhands@0.3.0"],
+  "installed": ["aio@0.8.1", "core@0.10.1", "development@0.40.0", "manuals@0.10.1", "tabhands@0.3.0"],
   "kept": {
     "brain/lib/secrets.mjs": "La usan los scripts propios del cerebro (secret(), setting()).",
     "brain/lib/credentials.mjs": "credentialsFor() de los scripts propios.",
-    "brain/lib/environments.mjs": "Guarda de ambientes de los conectores propios (assertEnvironment, dbConnection).",
-    "brain/lib/i18n-tail.mjs": "La regla del CLAUDE.md la corre despues de cada merge; el del plugin vive en una ruta con version."
+    "brain/lib/environments.mjs": "Guarda de ambientes de los conectores propios (assertEnvironment, dbConnection)."
   },
   "equivalents": {
     "core:ping": [],
@@ -87,8 +86,7 @@
       "brain/projects/*/standards/rules.json"
     ],
     "development:i18n-order-guard": [
-      "hooks/i18n-keys-guard.mjs",
-      "brain/lib/i18n-tail.mjs"
+      "hooks/i18n-keys-guard.mjs"
     ],
     "development:commit-message-guard": [
       "hooks/commit-message-guard.mjs"
@@ -143,7 +141,7 @@
     { "branch": "feature/fabian-manage-memory", "commit": "d977204", "plugin": "development", "version": "0.35.0", "piece": "skills/manage-memory (sin plug.mjs ni vocabulario del cerebro, con el indice @.claude/memory/MEMORY.md para el equipo); tambien el catalogo sin columna de dueño y gen-test-set reconoce tabhands como plugin. Mezclada en qa en b89a310", "status": "merged" },
     { "branch": "feature/fabian-revision-lentes", "commit": "948fa78", "plugin": "development", "version": "0.37.0", "piece": "Correccion directa del plugin, montada sobre feature/fabian-cierre-rama-completa: lentes generales de peer-review (review-lenses.md), documento del repo por tipo de archivo, review-history.mjs de solo lectura y el paso «Lo que se nos pasó». Mezclada en qa en 2273e70", "status": "merged" },
     { "branch": "feature/fabian-aprender-de-revisiones", "commit": "4cb7942", "plugin": "development", "version": "0.38.0", "piece": "Correccion directa del plugin: «Que se aprende de una revision» con cuatro fuentes (learn-from-reviews.md), develop-ticket entra por comentarios de MR, reglas del equipo 62 a 67; reemplaza las listas revision-de-pares-propia", "status": "merged" },
-    { "branch": "feature/fabian-i18n-merge-tail", "commit": "b553026", "plugin": "development", "version": "0.39.0", "piece": "brain/lib/i18n-tail.mjs: hook i18n-merge-tail-notice que corre el i18n-tail del plugin tras cada merge con la base; al entrar se retira el script propio y su entrada en kept. Tambien el nombre de la sesion al crear la rama (session-title-notice con sessionTitle), que se perdio al retirar start-development", "status": "pending" },
+    { "branch": "feature/fabian-i18n-merge-tail", "commit": "b553026", "plugin": "development", "version": "0.39.0", "piece": "brain/lib/i18n-tail.mjs: hook i18n-merge-tail-notice que corre el i18n-tail del plugin tras cada merge con la base; al entrar se retira el script propio y su entrada en kept. Tambien el nombre de la sesion al crear la rama (session-title-notice con sessionTitle), que se perdio al retirar start-development", "status": "merged" },
     { "branch": "feature/fabian-pint-por-linea", "commit": "76e575b", "plugin": "development", "version": "0.40.0", "piece": "Correccion directa del plugin, desde el prototipo pint-changed-lines.mjs del scratchpad: Pint por linea solo en repos con \"pint\": \"changed-lines\" en standards.json, branch-check lo suma, regla del equipo 68 (status-api); aio-backend no se ve afectado (regla 56)", "status": "pending" }
   ]
 }
