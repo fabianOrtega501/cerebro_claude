@@ -1,6 +1,7 @@
 /** Doctor, modulo consumo: tokens leidos por sesion segun las transcripciones; solo corre con --only consumo. */
-import { readFileSync, statSync } from "node:fs";
+import { closeSync, openSync, readSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { StringDecoder } from "node:string_decoder";
 import { finding, list } from "./context.mjs";
 
 const AREA = "consumo";
@@ -11,6 +12,35 @@ const LARGE_CONTEXT = 400_000;
 const LARGE_SHARE_LIMIT = 0.3;
 const INITIAL_CONTEXT_LIMIT = 100_000;
 const COMPACTIONS_LIMIT = 3;
+const CHUNK_BYTES = 8 * 1024 * 1024;
+
+/**
+ * Renglones de un archivo leido por bloques: una transcripcion puede pasar del tamano maximo de un texto en Node.
+ * @param {string} path - Ruta del archivo
+ * @param {number} [chunkBytes] - Tamano de cada bloque
+ * @returns {Generator<string>}
+ */
+export function* linesOf(path, chunkBytes = CHUNK_BYTES) {
+	const file = openSync(path, "r");
+	const buffer = Buffer.alloc(chunkBytes);
+	const decoder = new StringDecoder("utf8");
+	let rest = "";
+
+	try {
+		for (let size = readSync(file, buffer); size > 0; size = readSync(file, buffer)) {
+			const lines = (rest + decoder.write(buffer.subarray(0, size))).split("\n");
+
+			rest = lines.pop();
+			yield* lines;
+		}
+
+		if (rest)
+			yield rest;
+	}
+	finally {
+		closeSync(file);
+	}
+}
 
 /**
  * Mediana de una lista de numeros; 0 si esta vacia.
@@ -41,15 +71,26 @@ function relevantEntry(line) {
 }
 
 /**
- * Suma una entrada a las cifras de la sesion.
+ * Tokens de contexto que leyo la llamada de una entrada; `null` si no es una respuesta de la sesion principal.
+ * @param {object} entry - Entrada de la transcripcion
+ * @returns {number|null}
+ */
+function contextOf(entry) {
+	const usage = entry.type === "assistant" && !entry.isSidechain ? entry.message?.usage : null;
+
+	return usage ? (usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) : null;
+}
+
+/**
+ * Suma una entrada a las cifras de la sesion; los renglones de una misma respuesta cuentan una vez.
  * @param {object} stats - Cifras acumuladas
  * @param {object} entry - Entrada de la transcripcion
  */
 function addEntry(stats, entry) {
-	const usage = entry.type === "assistant" && !entry.isSidechain ? entry.message?.usage : null;
+	const context = contextOf(entry);
 
-	if (usage)
-		stats.contexts.push((usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0));
+	if (context !== null)
+		stats.calls.set(entry.message.id ?? entry.uuid, context);
 
 	if (entry.type === "system" && entry.subtype === "compact_boundary")
 		stats.compactions++;
@@ -63,19 +104,28 @@ function addEntry(stats, entry) {
 /**
  * Cifras de una transcripcion: contexto de cada llamada, compactaciones y bloqueos de los hooks de cierre.
  * @param {string} path - Ruta del .jsonl de la sesion
- * @returns {{contexts: number[], compactions: number, blocks: string[]}}
+ * @param {number} [since] - Momento en milisegundos desde el que se cuentan las entradas; `initial` es siempre el de la primera
+ * @returns {{initial: number|null, contexts: number[], compactions: number, blocks: string[]}}
  */
-export function sessionStats(path) {
-	const stats = { contexts: [], compactions: 0, blocks: [] };
+export function sessionStats(path, since = 0) {
+	const stats = { calls: new Map(), compactions: 0, blocks: [] };
+	let initial = null;
 
-	for (const line of readFileSync(path, "utf8").split("\n")) {
+	for (const line of linesOf(path)) {
 		const entry = relevantEntry(line);
 
-		if (entry)
+		if (!entry)
+			continue;
+
+		initial ??= contextOf(entry);
+
+		const at = Date.parse(entry.timestamp);
+
+		if (Number.isNaN(at) || at >= since)
 			addEntry(stats, entry);
 	}
 
-	return stats;
+	return { initial, contexts: [...stats.calls.values()], compactions: stats.compactions, blocks: stats.blocks };
 }
 
 /**
@@ -92,7 +142,7 @@ function recentSessions(root, days) {
 		.filter(file => file.endsWith(".jsonl"))
 		.map(file => join(base, project, file))
 		.filter(path => statSync(path).mtimeMs >= since)
-		.map(path => ({ project: project.replace(/^-/, ""), stats: sessionStats(path) }))
+		.map(path => ({ project: project.replace(/^-/, ""), stats: sessionStats(path, since) }))
 		.filter(s => s.stats.contexts.length));
 }
 
@@ -106,7 +156,7 @@ function initialContextFindings(sessions) {
 	const out = [];
 
 	for (const [project, group] of byProject) {
-		const initial = median(group.map(s => s.stats.contexts[0]));
+		const initial = median(group.map(s => s.stats.initial));
 
 		if (initial > INITIAL_CONTEXT_LIMIT)
 			out.push(finding("aviso", AREA, `${project}: sus ${group.length} sesion(es) arrancan con ~${Math.round(initial / 1000)} mil tokens de contexto (mediana).`,

@@ -184,6 +184,10 @@ fecha van aqui.
 - **2026-12-29 — Commit y push, un si por tanda.** Un solo desarrollo toca main-brain, el cerebro y a
   veces un repo de trabajo, y pedir cada commit y cada push por separado (cinco o seis preguntas por
   tanda) interrumpia sin dar mas control. El si sigue siendo explicito; solo cubre la tanda completa.
+- **2026-12-30 — `docker compose *` sale de la lista blanca.** Aprobaba solo un `down -v`, que borra las
+  bases locales. Quedan los subcomandos de consulta y de encender o apagar; `exec` y `down` ya no van preaprobados.
+- **2026-12-30 — `credentials.mjs`, `secrets.mjs` y `environments.mjs` se quedan** aunque casi nadie los importe
+  dentro del repo: los usan los scripts del scratchpad. Antes de retirar un motor se busca tambien ahi.
 
 ## Ambientes y red
 

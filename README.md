@@ -1,6 +1,6 @@
 # El cerebro
 
-Configuracion propia de Claude Code. Vive en `~/.claude`, es un **repo git local** (sin GitLab) y
+Configuracion propia de Claude Code. Vive en `~/.claude`, es un **repo git** con dos respaldos (sin GitLab) y
 la comparten **todos los proyectos**: AIO, AMI, Epsilon, Status, SIPA, Ruta+, manuales.
 
 **Principio unico: el cerebro manda.** Los repos de trabajo traen su propio `.claude/` con skills
@@ -69,8 +69,6 @@ escribe codigo ni documentacion; avisa y se aparta.
 | `brain-doctor` | Diagnostico del cerebro: hooks, README, secretos, memorias, repos, ambientes, duplicados con main-brain, peso del contexto y, a pedido, consumo de tokens. No corrige nada | — |
 | `diagnose-machine` | Diagnostico del computador: rendimiento, actualizaciones, bateria, disco y espacio; compara con la medicion anterior. Solo lee | `brain/machine/history/` |
 
-Las tres `gen-*` son **manuales**: no se disparan solas nunca.
-
 ### Hooks
 
 | Hook | Cuando | Que hace |
@@ -97,8 +95,8 @@ transcript: el transcript se escribe de forma asincrona y puede no tener todavia
 
 ### Agentes
 
-| Agente | Modelo | Para que |
-|---|---|---|
+Hoy no hay agentes propios: los trae `development` (`branch-starter`, `build-runner`,
+`module-explorer`, `ticket-reader`). Uno propio iria en `agents/`, con su fila en una tabla aqui.
 
 Una skill **no puede** cambiar el modelo de la sesion; solo `/model` lo hace. Un subagente si corre
 en el modelo que se le indique, y de ahi sale el reparto: lo mecanico en Sonnet, el analisis en la
@@ -120,7 +118,6 @@ Muestra **modelo │ proyecto │ rama**. Opus sale en amarillo y Sonnet en verd
 | `statusline.mjs` | La barra de estado: modelo, proyecto y rama. La invoca `settings.json` |
 | `secrets.env` | Credenciales. Permisos 600 y **fuera del control de versiones** |
 | `skills/` | Skills transversales |
-| `agents/` | Subagentes |
 | `hooks/` | Disparadores |
 | `brain/projects.json` | Que repos componen cada proyecto. **Registro unico** |
 | `brain/lib/` | Motores compartidos: proyectos, secretos, upstream, enchufe |
@@ -179,7 +176,7 @@ proyecto van en `paths` de `brain/projects.json`.
 
 ## 6. Versionamiento
 
-Git normal, solo que **local**. Historial, diffs, ramas y revert; lo unico que no hay es servidor.
+Git normal: historial, diffs, ramas y revert, con respaldo en dos remotos.
 
 ```bash
 alias cerebro='git -C ~/.claude'    # comodo para el dia a dia

@@ -3,8 +3,7 @@
  * El registro sale de `environments.json` mas las credenciales `DB_*` de secrets.env; el estado por sesion y la
  * bitacora van en `cache/state/`, donde los escribe el plugin core.
  */
-import { spawnSync } from "node:child_process";
-import { appendFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -19,21 +18,7 @@ export const PATHS = {
 	log: join(BASE, "cache", "state", "environment-log.jsonl"),
 };
 
-const STATE_MAX_AGE_DAYS = 15;
-
 export const ENVIRONMENTS = ["local", "desa", "qa", "pre", "prod"];
-
-/** Nombres con que el usuario puede referirse a cada ambiente. */
-const ALIASES = {
-	local: "local",
-	desa: "desa", desarrollo: "desa", dev: "desa",
-	qa: "qa", pruebas: "qa", calidad: "qa",
-	pre: "pre", preproduccion: "pre", "preproducción": "pre",
-	prod: "prod", produccion: "prod", "producción": "prod", production: "prod",
-};
-
-/** Alternativa de regex con todos los alias, para reconocerlos en un mensaje. */
-export const ALIAS_PATTERN = Object.keys(ALIASES).sort((a, b) => b.length - a.length).join("|");
 
 /** Hosts que siempre son este equipo, aunque no esten en el registro. */
 const FIXED_LOCAL = ["localhost", "127.0.0.1", "::1", "0.0.0.0", "host.docker.internal"];
@@ -48,11 +33,6 @@ const SERVER_KEY = /^DB_([A-Z0-9]+)_(HOST|PORT|USERNAME|PASSWORD)$/;
 const NAME_KEY = /^DB_([A-Z0-9]+)_([A-Z0-9]+)$/;
 
 const ENV_CODES = new Set(["DESA", "QA", "PRE", "PROD"]);
-
-/** Nombre canonico de un ambiente (`local`, `desa`, `qa`, `pre`, `prod`); `null` si no lo es. */
-export function normalizeEnvironment(text) {
-	return ALIASES[String(text ?? "").toLowerCase()] ?? null;
-}
 
 /** Pares [clave, valor] de secrets.env sin comentarios; conserva los duplicados, en orden. */
 export function secretEntries() {
@@ -199,36 +179,6 @@ export function readState(session = process.env.CLAUDE_CODE_SESSION_ID) {
 	return { environment: "local", mode: "escritura" };
 }
 
-/** Saves the session's active environment; `false` without a session. Only the activation hook calls it. */
-export function saveState(state, session) {
-	const file = stateFile(session);
-
-	if (!file)
-		return false;
-
-	mkdirSync(PATHS.states, { recursive: true, mode: 0o700 });
-	writeFileSync(file, JSON.stringify({ ...state, session, updated: new Date().toISOString() }, null, 2), { mode: 0o600 });
-
-	return true;
-}
-
-/** Deletes session states unused for 15 days. Never throws. */
-export function cleanOldStates() {
-	const limit = Date.now() - STATE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
-
-	try {
-		for (const name of readdirSync(PATHS.states)) {
-			const file = join(PATHS.states, name);
-
-			if (name.endsWith(".json") && statSync(file).mtimeMs < limit)
-				rmSync(file, { force: true });
-		}
-	}
-	catch {
-		return;
-	}
-}
-
 /** Texto sin contrasenas ni tokens: valores de secrets.env, `X_PASSWORD=`, `user:pass@` y `mysql -p`. */
 export function redact(text) {
 	let out = String(text ?? "");
@@ -287,22 +237,6 @@ function matches(host, list = []) {
 
 		return host === value || host.endsWith(`.${value}`);
 	});
-}
-
-/**
- * Host real de un alias de ~/.ssh/config (`ssh -G`, no conecta). Sin alias, el mismo host.
- *
- * @param {string} host - Lo que se escribio despues de `ssh`
- * @returns {string}
- */
-export function resolveSshHost(host) {
-	if (!host || host.includes(".") || FIXED_LOCAL.includes(host))
-		return host;
-
-	const r = spawnSync("ssh", ["-G", host], { encoding: "utf8", timeout: 3000 });
-	const real = r.status === 0 ? r.stdout.match(/^hostname\s+(\S+)/m)?.[1] : null;
-
-	return real || host;
 }
 
 /**

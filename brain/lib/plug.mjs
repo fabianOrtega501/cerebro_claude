@@ -23,7 +23,7 @@
  *   `node plug.mjs --status`   no toca nada, solo reporta como esta cada repo
  */
 
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { BRAIN_DIR, currentTree, git, inspect, markReviewed, watchOf } from "./upstream.mjs";
 import { syncDirectories } from "./sync-directories.mjs";
