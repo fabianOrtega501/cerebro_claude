@@ -20,6 +20,7 @@ hay un enlace: **no se editan desde el cerebro, se editan en el repo**. Las mant
 - [centros-del-usuario-ya-resueltos](centros-del-usuario-ya-resueltos.md) — Para acotar por los centros operativos del usuario se usa DispatchOverviewService::getUserCenterIds, no otro join sobre user_operational_centers
 - [constante-de-texto-en-su-dueno](constante-de-texto-en-su-dueno.md) — En el AIO un texto que se usa en dos clases va una sola vez, como constante pública de la clase dueña del mensaje
 - [el-servidor-calcula-sus-valores](el-servidor-calcula-sus-valores.md) — En el AIO un valor que el servidor puede calcular (un costo, un total) lo calcula el servicio, aunque el front ya lo calcule
+- [empresa-la-decide-el-servidor](empresa-la-decide-el-servidor.md) — En el AIO toda acción sobre datos de una empresa valida en el servidor que la empresa sea del usuario con el permiso de la pantalla
 - [filtro-de-tecnicos-en-actividades](filtro-de-tecnicos-en-actividades.md) — Un usuario con cargo técnico solo ve las actividades de OT donde su personal está asignado; para ver una OT ajena hace falta un cargo no técnico
 - [form-request-consulta-una-vez](form-request-consulta-una-vez.md) — En un Form Request del AIO el registro que se usa en rules() y withValidator() se consulta una vez y se guarda en una propiedad, también si es nulo
 - [migraciones-de-datos-con-modelo](migraciones-de-datos-con-modelo.md) — Las migraciones de datos del AIO (menús, permisos, módulos) usan el modelo, no DB::table; las de esquema siguen con Schema y DB::statement
