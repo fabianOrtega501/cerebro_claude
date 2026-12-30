@@ -25,7 +25,7 @@
 
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { BRAIN_DIR, currentTree, inspect, markReviewed, watchOf } from "./upstream.mjs";
+import { BRAIN_DIR, currentTree, git, inspect, markReviewed, watchOf } from "./upstream.mjs";
 import { syncDirectories } from "./sync-directories.mjs";
 
 /** Prefijo obligatorio de toda skill privada. Es lo que la hace invisible para git. */
@@ -43,6 +43,10 @@ ${EXCLUDE_MARK}
 .claude/hooks/local-*
 .claude/local/
 `;
+
+const MEMORY_IMPORT = "@.claude/memory/MEMORY.md";
+
+const MEMORY_BASE = "origin/desa";
 
 const registry = JSON.parse(readFileSync(join(BRAIN_DIR, "projects.json"), "utf8")).projects;
 const args = process.argv.slice(2);
@@ -158,6 +162,34 @@ function linkMemories(repo) {
   return out;
 }
 
+/**
+ * Dice si el CLAUDE.md de origin/desa ya importa el indice de memorias del repo.
+ * @param {string} repo Ruta del repo
+ * @returns {boolean} false si el repo no tiene origin/desa o su CLAUDE.md no lo importa
+ */
+function baseImportsMemory(repo) {
+  return git(repo, ["show", `${MEMORY_BASE}:CLAUDE.md`])?.includes(MEMORY_IMPORT) ?? false;
+}
+
+/**
+ * Borra los enlaces del cerebro que apuntan a la carpeta de memorias del repo.
+ * @param {string} repo Ruta del repo
+ * @returns {number} Cuantos enlaces se borraron
+ */
+function unlinkMemories(repo) {
+  const source = join(repo, ".claude", "memory");
+  const dest = join(BRAIN_DIR, "..", "projects", repo.replaceAll("/", "-"), "memory");
+  if (!existsSync(dest)) return 0;
+  let removed = 0;
+  for (const entry of readdirSync(dest)) {
+    const link = join(dest, entry);
+    if (!isSymlink(link) || !readlinkSync(link).startsWith(`${source}/`)) continue;
+    rmSync(link);
+    removed++;
+  }
+  return removed;
+}
+
 /** Si la ruta es un enlace simbolico, este o no roto. `existsSync` solo no basta: da false en los rotos. */
 function isSymlink(path) {
   try {
@@ -215,7 +247,11 @@ for (const [project, config] of entries) {
     }
 
     if (!statusOnly) {
-      const mem = linkMemories(repo);
+      const imported = baseImportsMemory(repo);
+      const unlinked = imported ? unlinkMemories(repo) : 0;
+      const mem = imported ? { linked: 0, broken: [], conflicts: [] } : linkMemories(repo);
+      if (imported) notes.push("memorias del repo: las carga su CLAUDE.md");
+      if (unlinked) notes.push(`${unlinked} enlace(s) de memoria borrados: quita sus lineas de «Del equipo» del indice propio`);
       if (mem.linked) notes.push(`${mem.linked} memoria(s) del repo enlazadas`);
       if (mem.broken.length)
         notes.push(`OJO: ${mem.broken.length} enlace(s) de memoria apuntan a archivos que no existen (${mem.broken.join(", ")}). No se borraron: revisa en que rama esta el repo.`);

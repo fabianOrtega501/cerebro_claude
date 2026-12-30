@@ -38,7 +38,7 @@ const IGNORED = ["settings.local.json", "node_modules", ".DS_Store"];
  *   (no es repo, la referencia no existe, `.claude/` no esta versionado). Nunca lanza:
  *   quien llama esta casi siempre en un hook, donde reventar seria peor que no avisar.
  */
-function git(repoPath, args, { raw = false } = {}) {
+export function git(repoPath, args, { raw = false } = {}) {
   try {
     const out = execFileSync("git", ["-C", repoPath, ...args], {
       encoding: "utf8",
